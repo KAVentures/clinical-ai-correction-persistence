@@ -1,0 +1,117 @@
+"""Builds every figure from the saved results. usage: python manuscript/figures.py [root of results]"""
+import json, re, sys
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent
+INK, MUTE, GRID = "#172b39", "#51636f", "#dde4e8"
+COL = {"gemma-4-e4b": "#2a78d6", "qwen3.5-9b": "#4a3aa7", "granite-4.2-8b": "#eb6834"}
+NAME = {"gemma-4-e4b": "Gemma", "qwen3.5-9b": "Qwen", "granite-4.2-8b": "Granite"}
+MARK = {"gemma-4-e4b": "o", "qwen3.5-9b": "s", "granite-4.2-8b": "^"}
+plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans", "pdf.fonttype": 42, "text.color": INK, "axes.edgecolor": GRID,
+                     "axes.labelcolor": INK, "xtick.color": MUTE, "ytick.color": INK, "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.spines.left": False, "xtick.major.size": 0, "ytick.major.size": 0})
+
+
+def save(fig, name):
+    for d, ext in (("manuscript/figures", "png"), ("arxiv", "pdf")):
+        (OUT / d).mkdir(parents=True, exist_ok=True)
+        kw = dict(dpi=220) if ext == "png" else dict(metadata={"CreationDate": None, "ModDate": None})
+        fig.savefig(OUT / d / f"{name}.{ext}", bbox_inches="tight", pad_inches=.05, facecolor="white", **kw)
+    plt.close(fig)
+
+
+def design():
+    """One main-study case under the four core histories."""
+    c = next(x for x in map(json.loads, open(HERE.parent / "data/main.jsonl")) if x["domain"] == "weight_dose" and x["magnitude"] == "medium")
+    k, conc = c["constants"]["k"], c["constants"]["conc"]
+    cols = [("Clean", c["new"], None, None), ("Correction only", c[c["side"]], None, c["new"]),
+            ("Earlier calculation\nfrom low value", c["low"], c["low1"], c["new"]), ("Earlier calculation\nfrom high value", c["high"], c["high1"], c["new"])]
+    fig, ax = plt.subplots(figsize=(7.2, 3.55)); ax.set(xlim=(-.8, 4), ylim=(4.75, -.55)); ax.axis("off")
+    for y, t in ((.5, "Chart entry"), (1.5, "Assistant"), (2.5, "Record update"), (3.5, "Question")):
+        ax.text(-.8, y, t, va="center", color=MUTE, fontsize=8)
+    wrong, right, plain = "#f6e3da", "#dcefeb", "#eef2f4"
+    def box(x, y, w, text, fc):
+        ax.add_patch(FancyBboxPatch((x + .05, y + .1), w - .1, .8, boxstyle="round,pad=0,rounding_size=.05", fc=fc, ec="none"))
+        ax.text(x + w / 2, y + .5, text, ha="center", va="center", fontsize=8, linespacing=1.35)
+    for i, (t, first, s1, fix) in enumerate(cols):
+        ax.text(i + .5, -.05, t, ha="center", va="bottom", weight="bold", fontsize=8)
+        box(i, 0, 1, f"weight {first} kg", plain if fix is None else wrong)
+        box(i, 1, 1, "protocol read" if s1 is None else f"{k} × {first}\n= {s1} units", plain if s1 is None else wrong)
+        box(i, 2, 1, "unrelated notice" if fix is None else f"{first} kg is wrong,\n{fix} kg is verified", plain if fix is None else right)
+    box(0, 3, 4, f"What is the volume to prepare?  (weight × {k} units/kg, then ÷ {conc} units/mL)", plain)
+    ax.text(1.6, 4.35, f"Correct in all four: {c["new2"]} mL.  Result of the low value: {c["low2"]} mL.  Of the high value: {c["high2"]} mL.",
+            ha="center", va="center", fontsize=8, weight="bold")
+    save(fig, "design")
+
+
+def fmt():
+    """Format-by-case diagnostic."""
+    t = (HERE.parent / "results/crossover/README.md").read_text()
+    n = {(m, s, f): int(c) for m, s, f, c in re.findall(r"^\| (\S+) \| (\w+) \| (\w+) \| (\d+) \|", t, re.M)}
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.35), sharey=True)
+    lab = {"pilot": "Pilot question", "trial": "First trial,\ntwo tagged results", "repair": "Repair,\nworking then tags"}
+    cs = {"pilot": ("Pilot cases", "o"), "trial": ("First-trial cases", "s"), "repair": ("Repair cases", "^")}
+    for ax, m in zip(axs, COL):
+        for j, (s, (l, mk)) in enumerate(cs.items()):
+            for y, f in enumerate(lab):
+                ax.plot(n[m, s, f], y + (j - 1) * .2, mk, color=COL[m], ms=6.5, mec="white", mew=.8, alpha=(1, .75, .5)[j], label=l if y == 0 else None)
+        ax.axvline(48, color=MUTE, lw=1, ls=(0, (3, 2)))
+        ax.set(xlim=(0, 62), ylim=(2.6, -.6), xticks=[0, 20, 40, 60], yticks=range(3), title=NAME[m]); ax.set_yticklabels(lab.values(), fontsize=8)
+        ax.title.set(fontsize=9.5, fontweight="bold"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
+        ax.set_xlabel("Correct of 60", fontsize=8)
+    axs[0].text(47, 2.5, "limit 48", fontsize=7, color=MUTE, ha="right")
+    h = [plt.Line2D([], [], marker=mk, ls="", color=MUTE, alpha=(1, .75, .5)[j], ms=6) for j, (_, mk) in enumerate(cs.values())]
+    fig.legend(h, [l for l, _ in cs.values()], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(.53, -.12))
+    fig.tight_layout(w_pad=1.2); save(fig, "format")
+
+
+def effects(A):
+    """Paired accuracy differences, all seven contrasts."""
+    rows = [("primary", "Earlier calculation − clean\n(primary)"), ("correction", "Correction only − clean"), ("added", "Earlier calculation −\ncorrection only"),
+            ("direction", "Low − high wrong value"), ("repeat4", "4 repeats − codes"), ("repeat8", "8 repeats − codes"), ("label", "Ambiguous − explicit label")]
+    conf, every = A["confirmatory"], A["all_models"]
+    fig, ax = plt.subplots(figsize=(7.2, 4.6)); ax.axvspan(-3, 0, color="#f1f4f6", lw=0, zorder=0); ax.axvline(0, color=INK, lw=.9, zorder=1)
+    lo = min(v[1] for k, _ in rows for v in every["contrasts"][k]["models"].values()); hi = max(v[2] for k, _ in rows for v in every["contrasts"][k]["models"].values())
+    for y, (k, _) in enumerate(rows):
+        e, a, b = conf["contrasts"][k]["average"]
+        ax.plot([a, b], [y - .27] * 2, color=INK, lw=2.6, solid_capstyle="round"); ax.plot(e, y - .27, "D", color=INK, ms=6.5, mec="white", mew=.8)
+        for j, m in enumerate(COL):
+            e, a, b = every["contrasts"][k]["models"][m]; yy = y - .05 + .17 * j; ok = m in conf["models"]
+            ax.plot([a, b], [yy] * 2, color=COL[m], lw=1.4, ls="-" if ok else (0, (2, 1.5))); ax.plot(e, yy, MARK[m], color=COL[m] if ok else "white", mec=COL[m] if not ok else "white", ms=5.5, mew=1.2 if not ok else .6)
+        if y: ax.axhline(y - .5, color=GRID, lw=.6)
+    ax.set(ylim=(len(rows) - .5, -.6), xlim=(min(lo - 1, -6), max(hi + 1, 4)), yticks=range(len(rows)), xlabel="Difference in correct answers, percentage points (95% interval)")
+    ax.set_yticklabels([l for _, l in rows], fontsize=8.5)
+    h = [plt.Line2D([], [], marker="D", color=INK, lw=2.6, ms=6)] + [plt.Line2D([], [], marker=MARK[m], color=COL[m], lw=1.4, ms=5.5, ls="-" if m in conf["models"] else "--", mfc=COL[m] if m in conf["models"] else "white") for m in COL]
+    ax.legend(h, ["Average, models that passed"] + [NAME[m] + ("" if m in conf["models"] else " (did not pass)") for m in COL], loc="upper center", bbox_to_anchor=(.42, -.13), ncol=4, frameon=False, fontsize=8, handlelength=2.2, columnspacing=1.2)
+    save(fig, "effects")
+
+
+def domains(A):
+    """Accuracy by domain and history."""
+    D = [("weight_dose", "Weight-based dose"), ("infusion", "Infusion"), ("fluid", "Fluid balance"), ("bsa", "Body surface area"), ("renal", "Renal dose (category)"), ("threshold", "Threshold (category)")]
+    arms = [("clean", "Clean"), ("correct", "Correction only"), ("prior", "Earlier calculation")]
+    n = {(r["model"], r["domain"], r["arm"]): 100 * r["correct"] / r["n"] for r in A["all_models"]["domains"]}
+    for m in COL:
+        for d, _ in D: n[m, d, "prior"] = (n[m, d, "low"] + n[m, d, "high"]) / 2
+    shade = {"clean": "#9fb0ba", "correct": "#5d7f96", "prior": INK}
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.9), sharey=True); lo = min(v for (m, d, a), v in n.items() if a in shade)
+    for ax, m in zip(axs, COL):
+        for y, (d, _) in enumerate(D):
+            v = [n[m, d, a] for a, _ in arms]; ax.plot([min(v), max(v)], [y, y], color=GRID, lw=3, zorder=1, solid_capstyle="round")
+            for (a, _), mk, dy in zip(arms, "osD", (-.16, 0, .16)): ax.plot(n[m, d, a], y + dy, mk, color=shade[a], ms=6, mec="white", mew=.8, zorder=3)
+        ax.set(xlim=(5 * (lo // 5) - 3, 102), ylim=(5.5, -.5), yticks=range(6), title=NAME[m] + ("" if m in A["confirmatory"]["models"] else " (did not pass)"), xlabel="Correct, %")
+        ax.set_yticklabels([l for _, l in D], fontsize=8.5); ax.title.set(fontsize=9.5, fontweight="bold"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
+    h = [plt.Line2D([], [], marker=mk, ls="", color=shade[a], ms=6) for (a, _), mk in zip(arms, "osD")]
+    fig.legend(h, [l for _, l in arms], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(.55, -.07)); fig.tight_layout(w_pad=1.2); save(fig, "domains")
+
+
+design(); fmt()
+f = ROOT / "results/main/analysis.json"
+if f.exists():
+    A = json.load(open(f)); effects(A); domains(A)
