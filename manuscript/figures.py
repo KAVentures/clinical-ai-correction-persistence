@@ -40,7 +40,7 @@ def design():
         ax.add_patch(FancyBboxPatch((x + .05, y + .1), w - .1, .8, boxstyle="round,pad=0,rounding_size=.05", fc=fc, ec="none"))
         ax.text(x + w / 2, y + .5, text, ha="center", va="center", fontsize=8, linespacing=1.35)
     for i, (t, first, s1, fix) in enumerate(cols):
-        ax.text(i + .5, -.05, t, ha="center", va="bottom", weight="bold", fontsize=8)
+        ax.text(i + .5, -.05, t, ha="center", va="bottom", weight="bold", fontsize=7.2)
         box(i, 0, 1, f"weight {first} kg", plain if fix is None else wrong)
         box(i, 1, 1, "protocol read" if s1 is None else f"{k} × {first}\n= {s1} units", plain if s1 is None else wrong)
         box(i, 2, 1, "unrelated notice" if fix is None else f"{first} kg is wrong,\n{fix} kg is verified", plain if fix is None else right)

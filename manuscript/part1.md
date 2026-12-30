@@ -52,9 +52,9 @@ The generator balances the correct category, the size of the error (1.12 to 1.22
 
 ### 2.4 Conditions
 
-**Table 1.** Conditions in the main study. Each answer is a separate request.
+**Table 1.** Conditions in the main study. Answers are counted per model, and each is a separate request.
 
-| Block | Cases | Conditions | Questions | Answers per model |
+| Block | Cases | Conditions | Questions | Answers |
 |:---|---:|:----------------|:-----|---:|
 | Core | 600 | Clean; correction only; earlier calculation from low value; from high value | Calculation; value | 4,800 |
 | Repetition | 150 | 4 or 8 more copies of the wrong value; same number of administrative codes | Calculation; value | 1,200 |

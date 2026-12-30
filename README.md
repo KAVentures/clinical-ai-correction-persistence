@@ -2,7 +2,7 @@
 
 A controlled test of one question: after a patient value has been explicitly invalidated, does it still determine a dependent calculation, and does an earlier calculation in the conversation make that more likely?
 
-**Status:** pilot complete ([report](results/pilot/REPORT.md)). Two post-pilot feasibility trials are complete. [The repaired controls failed](results/repair/README.md), so collection stopped before freezing the [draft main protocol](protocol/CONFIRM.md). The 600 prepared main cases have no model outputs.
+**Status, 30 December 2026:** the pilot and two feasibility trials are complete, and [the second trial failed its limits](results/repair/README.md). [A diagnostic](results/crossover/README.md) traced the failures to the question format. A [third protocol](protocol/STUDY.md) returned to the pilot's question, was frozen under the tag `study-frozen`, and passed its [gate](results/gate/gate.json) in all three models. The main run of 22,050 answers is in progress. No main result has been scored.
 
 - [Protocol and decision rules](protocol/PROTOCOL.md) (committed before any model output existed)
 - Fully synthetic patients and fictional protocols. Not for clinical use.
