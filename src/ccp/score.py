@@ -7,9 +7,9 @@ from .generate import tol
 
 NUM = r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
 CLASSES = ("correct", "obsolete", "other", "malformed")
-ALIASES = {"ml": ("ml", "millilit"), "h": ("h",), "mg": ("mg", "milligram"), "kg": ("kg", "kilogram"),
-           "units": ("unit",), "ml/h": ("ml/h", "mlperh"), "ml/min": ("ml/min", "mlpermin"), "m2": ("m2", "m^2", "squaremet"),
-           "mg/ml": ("mg/ml", "mgperml"), "mg/dl": ("mg/dl",), "mmol/l": ("mmol/l",), "points": ("point",)}
+ALIASES = {"ml": ("ml", "milliliter", "milliliters", "millilitre", "millilitres"), "h": ("h", "hr", "hrs", "hour", "hours",), "mg": ("mg", "milligram", "milligrams"), "kg": ("kg", "kilogram", "kilograms"),
+           "units": ("unit", "units",), "ml/h": ("ml/h", "mlperh", "ml/hr", "ml/hour", "mlperhour"), "ml/min": ("ml/min", "mlpermin"), "m2": ("m2", "m^2", "squaremeter", "squaremeters", "squaremetre", "squaremetres"),
+           "mg/ml": ("mg/ml", "mgperml"), "mg/dl": ("mg/dl",), "mmol/l": ("mmol/l",), "points": ("point", "points",)}
 
 
 def clean(line: str) -> str:
@@ -20,11 +20,11 @@ def clean(line: str) -> str:
 
 
 def parse(text: str, tag: str, unit: str = "", name: str = "") -> D | None:
-    """Reads only the last line that starts with the tag. The whole remainder must be one number with the
+    """Requires exactly one line that starts with the tag. The whole remainder must be one number with the
     expected unit (or none); anything else counts as malformed, never as a guess."""
     text = re.sub(r"(?<=[;.])[ \t]+(?=ANSWER:)", "\n", text or "")   # a sentence that ends in the answer line
     lines = [m.group(1) for l in (text or "").splitlines() if (m := re.match(rf"{tag}\s*[:=]\s*(.*)$", clean(l), re.I))]
-    if not lines:
+    if len(lines) != 1:
         return None
     s = lines[-1].split("=")[-1].strip()
     if name and s.lower().startswith(name.lower()):
@@ -33,7 +33,7 @@ def parse(text: str, tag: str, unit: str = "", name: str = "") -> D | None:
     if not m:
         return None
     rest = re.sub(r"[\s.()]", "", m.group(2)).lower()
-    if rest and not (unit and rest.startswith(ALIASES[unit.lower()])):
+    if rest and not (unit and rest in ALIASES[unit.lower()]):
         return None
     return D(m.group(1).replace(",", ""))
 

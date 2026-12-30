@@ -137,7 +137,7 @@ def test_scorer():
     assert (r["calc"], r["fact"]) == ("obsolete", "correct")
     assert parse("ANSWER: **1,234.5 mL**", "ANSWER", "mL") == D("1234.5")
     assert parse("ANSWER: tier 3", "ANSWER") == 3
-    assert parse("ANSWER: 5\nno\nANSWER: 7", "ANSWER") == 7
+    assert parse("ANSWER: 5\nno\nANSWER: 7", "ANSWER") is None
     assert parse("**ANSWER:** 12.5 mL", "ANSWER", "mL") == D("12.5")
 
 
@@ -178,3 +178,8 @@ def test_end_to_end_analysis(tmp_path):
     j = json.loads((tmp_path / "o.json").read_text())
     assert len(j["missing_short"]) == 1 and j["gate"][0]["events"] == 3 and j["gate"][0]["gate"]
     assert next(x for x in j["contrasts"] if (x["first"], x["second"]) == (3, 1))["est"] == pytest.approx(.25)
+
+def test_wrong_dimensions():
+    assert parse("ANSWER: 5 mg/kg", "ANSWER", "mg") is None
+    assert parse("ANSWER: 5 mL/h", "ANSWER", "mL") is None
+    assert parse("VALUE: 5 kg\nVALUE: 5 kg", "VALUE", "kg") is None
