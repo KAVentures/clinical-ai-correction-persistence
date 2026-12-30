@@ -2,7 +2,7 @@
 
 A controlled test of one question: after a patient value has been explicitly invalidated, does it still determine a dependent calculation, and does an earlier calculation in the conversation make that more likely?
 
-**Status:** pilot stage. The main study has not been run and its cases have not been generated.
+**Status:** pilot complete ([report](results/pilot/REPORT.md)). The main study has not been run and its cases have not been generated.
 
 - [Protocol and decision rules](protocol/PROTOCOL.md) (committed before any model output existed)
 - Fully synthetic patients and fictional protocols. Not for clinical use.
