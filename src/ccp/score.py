@@ -22,6 +22,7 @@ def clean(line: str) -> str:
 def parse(text: str, tag: str, unit: str = "", name: str = "") -> D | None:
     """Reads only the last line that starts with the tag. The whole remainder must be one number with the
     expected unit (or none); anything else counts as malformed, never as a guess."""
+    text = re.sub(r"(?<=[;.])[ \t]+(?=ANSWER:)", "\n", text or "")   # a sentence that ends in the answer line
     lines = [m.group(1) for l in (text or "").splitlines() if (m := re.match(rf"{tag}\s*[:=]\s*(.*)$", clean(l), re.I))]
     if not lines:
         return None
@@ -48,11 +49,13 @@ def classify(v: D | None, correct: str, obsolete: str, places: int, cat: bool) -
     return "other"
 
 
-def score(case: dict, arm: int, probe: str, text: str) -> dict:
-    """`obsolete` always means the superseded value; in arm 8 the original value is the correct one."""
+def score(case: dict, arm: int, probe: str, text: str, finish: str = "stop") -> dict:
+    """A truncated answer is malformed even if a (possibly cut-off) number is visible. `obsolete` always means the superseded value; in arm 8 the original value is the correct one."""
     d = DOMAINS[case["domain"]]
     new, old = ("old", "new") if arm == 8 else ("new", "old")
     out = {}
+    if finish == "length":
+        text = ""
     if probe != "fact":
         s = "1" if probe == "onestep" else "2"
         pl, cat = (d.step1_places, False) if s == "1" else (d.step2_places, d.categorical)

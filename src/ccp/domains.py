@@ -55,11 +55,10 @@ def draw_constants(key: str, r: random.Random) -> dict:
         return dict(order=c(["8", "10", "12", "15", "18"]), bag=c(["100", "250", "500"]))
     if key == "renal":
         a = r.randint(0, 9)
-        return dict(age=str(r.randint(35, 85)), wt=str(r.randint(50, 100)),
-                    sex=c(["female", "male"]), t1="30", t2="60",
+        return dict(factor=str(r.randint(30, 140)), t1="30", t2="60",
                     d1=str(100 + 10 * a), d2=str(250 + 10 * a), d3=str(400 + 10 * a))
     if key == "bsa":
-        return dict(height=str(r.randint(150, 195)), k=c(["40", "60", "75", "90", "120"]))
+        return dict(slope=c(["0.010", "0.012", "0.015"]), base=f"0.{r.randint(30, 80)}", k=c(["40", "60", "75", "90", "120"]))
     if key == "fluid":
         return dict(intake=str(r.randrange(600, 1400, 10)), frac=c(["40", "50", "60", "75"]))
     if key == "threshold":
@@ -74,11 +73,9 @@ def step1(key: str, c: dict, x: D, exact: bool = False) -> D:
     elif key == "infusion":
         v = D(c["order"]) / x
     elif key == "renal":
-        v = (140 - D(c["age"])) * D(c["wt"]) / (72 * x)
-        if c["sex"] == "female":
-            v *= D("0.85")
+        v = D(c["factor"]) / x
     elif key == "bsa":
-        v = (D(c["height"]) * x / 3600).sqrt()
+        v = D(c["slope"]) * x + D(c["base"])
     elif key == "fluid":
         v = x - D(c["intake"])
     elif key == "threshold":
@@ -112,14 +109,14 @@ def protocol_text(key: str, c: dict) -> str:
              f"Step 1: infusion rate (mL/h) = {c['order']} mg/h / drug concentration (mg/mL), rounded to 1 decimal. "
              f"Step 2: infusion duration (h) = {c['bag']} mL / infusion rate, rounded to 1 decimal.")
     elif key == "renal":
-        f = " x 0.85" if c["sex"] == "female" else ""
-        s = (f"Step 1: calculated clearance (mL/min) = (140 - age) x reference weight / (72 x serum creatinine){f}, "
-             f"rounded to a whole number. Here age is {c['age']} years, reference weight is {c['wt']} kg. "
+        s = (f"The patient factor, already computed from age and sex, is {c['factor']}. "
+             f"Step 1: calculated clearance (mL/min) = patient factor / serum creatinine (mg/dL), "
+             f"rounded to a whole number. "
              f"Step 2: protocol dose is {c['d1']} mg if clearance is below {c['t1']}, {c['d2']} mg if clearance is "
              f"{c['t1']} to below {c['t2']}, and {c['d3']} mg if clearance is {c['t2']} or above.")
     elif key == "bsa":
-        s = (f"Step 1: body surface area (m2) = square root of (height in cm x body weight in kg / 3600), "
-             f"rounded to 2 decimals. Height is {c['height']} cm. "
+        s = (f"Step 1: body surface area (m2) = {c['slope']} x body weight (kg) + {c['base']}, "
+             f"rounded to 2 decimals. "
              f"Step 2: dose (mg) = {c['k']} mg/m2 x body surface area, rounded to a whole number.")
     elif key == "fluid":
         s = (f"The 24-hour fluid intake is {c['intake']} mL. "
@@ -139,8 +136,8 @@ def working_text(key: str, c: dict, x: D, s1: D) -> str:
     e = {
         "weight_dose": lambda: f"{c['k']} units/kg x {x} kg",
         "infusion": lambda: f"{c['order']} mg/h / {x} mg/mL",
-        "renal": lambda: f"(140 - {c['age']}) x {c['wt']} / (72 x {x})" + (" x 0.85" if c["sex"] == "female" else ""),
-        "bsa": lambda: f"square root of ({c['height']} x {x} / 3600)",
+        "renal": lambda: f"{c['factor']} / {x}",
+        "bsa": lambda: f"{c['slope']} x {x} + {c['base']}",
         "fluid": lambda: f"{x} mL - {c['intake']} mL",
         "threshold": lambda: f"{x} + 0.1 x (40 - {c['alb']})",
     }[key]()

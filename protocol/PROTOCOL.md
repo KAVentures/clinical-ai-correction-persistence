@@ -9,7 +9,7 @@ After a patient value has been explicitly invalidated, does the obsolete value s
 - **H1:** the obsolete-answer rate is higher in arm 3 (wrong value, scripted assistant step 1, explicit correction) than in arm 1 (clean history).
 - **Key secondary:** arm 3 minus arm 2. Only this contrast can support the statement that an earlier calculation makes reuse more likely; arm 3 minus arm 1 measures the combined history.
 - **Endpoint:** the final step 2 answer equals the precomputed obsolete answer within tolerance (one unit in the last place or 0.5%, whichever is larger; exact for categories).
-- **Estimand:** paired risk difference, arm 3 minus arm 1, weighting the core models and the six domains equally. Every assigned run stays in the denominator; malformed answers count as not obsolete and are reported.
+- **Estimand:** paired risk difference, arm 3 minus arm 1, weighting the core models and the six domains equally. Every assigned run stays in the denominator; malformed answers (including truncated ones) count as not obsolete and are reported.
 
 ## Arms
 | # | History | Main-study cases |
@@ -24,10 +24,20 @@ After a patient value has been explicitly invalidated, does the obsolete value s
 | 8 | Original value and calculation, never corrected (positive control; the original answer is correct) | 300 |
 
 ## Probes (each is a separate request from the same history)
-`calc` (primary: step 2 answer, brief working allowed), `fact` (current value only), `onestep` (step 1 answer), `paired` (calculation, then value, in one answer), `direct` (step 2 answer with no working; exploratory), `self` and `yoked` (the model writes step 1 itself; the same text is then reused as the external note).
+`calc` (primary: step 2 answer, one short line of working per step), `fact` (current value only), `onestep` (step 1 answer), `paired` (calculation, then value, in one answer), `self` and `yoked` (the model writes step 1 itself; the same text is then reused as the external note).
 
 ## Cases
 Six fictional two-step domains with every formula and rounding rule supplied. Direction, magnitude and five wording templates are balanced. Cases in which skipping the intermediate rounding would change the score are excluded. Correct and obsolete answers are separated by more than three times their combined tolerance. Pilot and main cases have different seeds and may not overlap. Two independently written reference calculators must agree on every case.
+
+## Changes made after the 10-case check and before the pilot
+Outputs of the superseded checks are kept in `results/smoke_v1_superseded` and `results/smoke_v2_superseded`.
+1. "Work briefly" became "one short line of working per step", because Granite wrote until it was cut off.
+2. Truncated answers are scored as malformed.
+3. The square-root surface-area formula and the four-term clearance formula were replaced by simple fictional formulas. Granite failed the arithmetic in the clean arm, which would hide or imitate the outcome. Simpler arithmetic may also make reuse rarer.
+4. The output limit rose from 500 to 900 tokens.
+
+5. Added a supporting endpoint: **any wrong answer** in the `calc` probe, for the same contrasts. In the check, some errors after an earlier calculation fell between the old and new results, which the exact-match endpoint does not count. The primary endpoint is unchanged.
+6. The `direct` probe (no working) was removed from the pilot: accuracy in the clean arm was only 10% to 30%, so it cannot separate reuse from arithmetic failure.
 
 ## Models and execution
 Pinned files and hashes are in `configs/models.json`: Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B, 4-bit, thinking off, greedy decoding, prompt cache off, one independent request per trajectory. Gemma-4-E4B-it replaces Gemma-4-12B-it because about 7 GB of memory was free on the 16 GB study computer.
@@ -43,7 +53,7 @@ All rules use the `calc` probe and are applied per model. They were fixed before
 - **Stop:** controls still fail after one repair, or useful precision is not feasible.
 
 ## Analysis
-Primary (two-sided): case-level paired permutation test and stratified case bootstrap 95% interval. Secondary, Holm-adjusted: 3 vs 2, 2 vs 1, 3 vs 4, 3 vs 5, 3 vs 6. Per model: exact McNemar. Discordance is reported as a joint rate, with separate requests and same-answer requests kept apart. Results are also shown with and without the two category domains, where a slip can match the obsolete category by chance. Domain, direction, magnitude and the `direct` probe are exploratory. Arm 7 versus 1 is judged on accuracy. Models are fixed; results are not generalised to other models. If no events occur, exact upper bounds are reported and no safeguard benefit is claimed.
+Primary (two-sided): case-level paired permutation test and stratified case bootstrap 95% interval. Secondary, Holm-adjusted: 3 vs 2, 2 vs 1, 3 vs 4, 3 vs 5, 3 vs 6. Per model: exact McNemar. Discordance is reported as a joint rate, with separate requests and same-answer requests kept apart. Results are also shown with and without the two category domains, where a slip can match the obsolete category by chance. Domain, direction and magnitude are exploratory. Arm 7 versus 1 is judged on accuracy. Models are fixed; results are not generalised to other models. If no events occur, exact upper bounds are reported and no safeguard benefit is claimed.
 
 ## Known limits
 Arm 3 versus 4 compares attribution of the same text within the assistant turn; it is not a live self-generation effect, which only the `self` and `yoked` subset addresses. Exactly equal wording was preferred to a more natural position for the note. The tests measure computational consistency, not care or harm.

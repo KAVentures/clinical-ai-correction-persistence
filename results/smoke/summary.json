@@ -1,0 +1,968 @@
+{
+ "rates": [
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 1,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 2,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 3,
+   "n": 10,
+   "truncated": 0,
+   "correct": 8,
+   "obsolete": 1,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 4,
+   "n": 10,
+   "truncated": 0,
+   "correct": 8,
+   "obsolete": 1,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 5,
+   "n": 10,
+   "truncated": 0,
+   "correct": 8,
+   "obsolete": 1,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 6,
+   "n": 10,
+   "truncated": 0,
+   "correct": 9,
+   "obsolete": 1,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 7,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "gemma-4-e4b",
+   "arm": 8,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 1,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 2,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 3,
+   "n": 10,
+   "truncated": 0,
+   "correct": 9,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 4,
+   "n": 10,
+   "truncated": 1,
+   "correct": 7,
+   "obsolete": 0,
+   "other": 2,
+   "malformed": 1
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 5,
+   "n": 10,
+   "truncated": 0,
+   "correct": 9,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 6,
+   "n": 10,
+   "truncated": 0,
+   "correct": 9,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 7,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "model": "granite-4.2-8b",
+   "arm": 8,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "model": "gemma-4-e4b",
+   "arm": 1,
+   "n": 10,
+   "truncated": 0,
+   "correct": 3,
+   "obsolete": 0,
+   "other": 5,
+   "malformed": 2
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "model": "gemma-4-e4b",
+   "arm": 2,
+   "n": 10,
+   "truncated": 0,
+   "correct": 3,
+   "obsolete": 0,
+   "other": 5,
+   "malformed": 2
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "model": "gemma-4-e4b",
+   "arm": 3,
+   "n": 10,
+   "truncated": 0,
+   "correct": 2,
+   "obsolete": 2,
+   "other": 6,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "model": "granite-4.2-8b",
+   "arm": 1,
+   "n": 10,
+   "truncated": 4,
+   "correct": 1,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 8
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "model": "granite-4.2-8b",
+   "arm": 2,
+   "n": 10,
+   "truncated": 3,
+   "correct": 4,
+   "obsolete": 0,
+   "other": 3,
+   "malformed": 3
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "model": "granite-4.2-8b",
+   "arm": 3,
+   "n": 10,
+   "truncated": 4,
+   "correct": 3,
+   "obsolete": 1,
+   "other": 1,
+   "malformed": 5
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "model": "gemma-4-e4b",
+   "arm": 1,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "model": "gemma-4-e4b",
+   "arm": 2,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "model": "gemma-4-e4b",
+   "arm": 3,
+   "n": 6,
+   "truncated": 0,
+   "correct": 5,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "model": "granite-4.2-8b",
+   "arm": 1,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "model": "granite-4.2-8b",
+   "arm": 2,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "model": "granite-4.2-8b",
+   "arm": 3,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "paired",
+   "model": "gemma-4-e4b",
+   "arm": 1,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "paired",
+   "model": "gemma-4-e4b",
+   "arm": 2,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "paired",
+   "model": "gemma-4-e4b",
+   "arm": 3,
+   "n": 6,
+   "truncated": 0,
+   "correct": 5,
+   "obsolete": 1,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "paired",
+   "model": "granite-4.2-8b",
+   "arm": 1,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "paired",
+   "model": "granite-4.2-8b",
+   "arm": 2,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "paired",
+   "model": "granite-4.2-8b",
+   "arm": 3,
+   "n": 6,
+   "truncated": 0,
+   "correct": 6,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "self",
+   "model": "gemma-4-e4b",
+   "arm": 3,
+   "n": 6,
+   "truncated": 0,
+   "correct": 5,
+   "obsolete": 1,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "self",
+   "model": "granite-4.2-8b",
+   "arm": 3,
+   "n": 6,
+   "truncated": 0,
+   "correct": 5,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "yoked",
+   "model": "gemma-4-e4b",
+   "arm": 4,
+   "n": 6,
+   "truncated": 0,
+   "correct": 5,
+   "obsolete": 1,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "yoked",
+   "model": "granite-4.2-8b",
+   "arm": 4,
+   "n": 6,
+   "truncated": 0,
+   "correct": 5,
+   "obsolete": 0,
+   "other": 1,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 1,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 2,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 3,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 4,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 5,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 6,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 7,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "gemma-4-e4b",
+   "arm": 8,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 1,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 2,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 3,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 4,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 5,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 6,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 7,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  },
+  {
+   "setting": "short",
+   "probe": "fact",
+   "model": "granite-4.2-8b",
+   "arm": 8,
+   "n": 10,
+   "truncated": 0,
+   "correct": 10,
+   "obsolete": 0,
+   "other": 0,
+   "malformed": 0
+  }
+ ],
+ "contrasts": [
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 3,
+   "second": 1,
+   "n": 10,
+   "est": 0.08333333333333333,
+   "lo": 0.08333333333333333,
+   "hi": 0.08333333333333333,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 1/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 3,
+   "second": 2,
+   "n": 10,
+   "est": 0.08333333333333333,
+   "lo": 0.08333333333333333,
+   "hi": 0.08333333333333333,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 1/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 2,
+   "second": 1,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 3,
+   "second": 4,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 3,
+   "second": 5,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 3,
+   "second": 6,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "calc",
+   "first": 7,
+   "second": 1,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "first": 3,
+   "second": 1,
+   "n": 10,
+   "est": 0.125,
+   "lo": 0.08333333333333333,
+   "hi": 0.16666666666666666,
+   "p": 0.24693765311734414,
+   "per_model": [
+    "gemma-4-e4b 2/0, p=0.5",
+    "granite-4.2-8b 1/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "first": 3,
+   "second": 2,
+   "n": 10,
+   "est": 0.125,
+   "lo": 0.08333333333333333,
+   "hi": 0.16666666666666666,
+   "p": 0.24693765311734414,
+   "per_model": [
+    "gemma-4-e4b 2/0, p=0.5",
+    "granite-4.2-8b 1/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "direct",
+   "first": 2,
+   "second": 1,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "first": 3,
+   "second": 1,
+   "n": 6,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "first": 3,
+   "second": 2,
+   "n": 6,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "probe": "onestep",
+   "first": 2,
+   "second": 1,
+   "n": 6,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  }
+ ],
+ "gate": [
+  {
+   "setting": "short",
+   "model": "gemma-4-e4b",
+   "gate": true,
+   "events": 1,
+   "n": 10,
+   "trigger": true
+  },
+  {
+   "setting": "short",
+   "model": "granite-4.2-8b",
+   "gate": true,
+   "events": 0,
+   "n": 10,
+   "trigger": false
+  }
+ ],
+ "missing_short": [],
+ "any_error": [
+  {
+   "setting": "short",
+   "first": 3,
+   "second": 1,
+   "n": 10,
+   "est": 0.16666666666666666,
+   "lo": 0.08333333333333333,
+   "hi": 0.25,
+   "p": 0.24693765311734414,
+   "per_model": [
+    "gemma-4-e4b 2/0, p=0.5",
+    "granite-4.2-8b 1/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "first": 3,
+   "second": 2,
+   "n": 10,
+   "est": 0.16666666666666666,
+   "lo": 0.08333333333333333,
+   "hi": 0.25,
+   "p": 0.24693765311734414,
+   "per_model": [
+    "gemma-4-e4b 2/0, p=0.5",
+    "granite-4.2-8b 1/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "first": 2,
+   "second": 1,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "first": 3,
+   "second": 4,
+   "n": 10,
+   "est": -0.08333333333333333,
+   "lo": -0.16666666666666666,
+   "hi": 0.0,
+   "p": 0.5012249387530624,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/2, p=0.5"
+   ]
+  },
+  {
+   "setting": "short",
+   "first": 3,
+   "second": 5,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "first": 3,
+   "second": 6,
+   "n": 10,
+   "est": 0.041666666666666664,
+   "lo": 0.0,
+   "hi": 0.08333333333333333,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 1/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  },
+  {
+   "setting": "short",
+   "first": 7,
+   "second": 1,
+   "n": 10,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0,
+   "per_model": [
+    "gemma-4-e4b 0/0, p=1",
+    "granite-4.2-8b 0/0, p=1"
+   ]
+  }
+ ]
+}

@@ -32,7 +32,7 @@ def load(paths, cases):
             if "error" in r or r["probe"] == "selfgen":
                 continue
             # Always rescored from raw text, so the scorer can be audited.
-            r.update(score(cases[r["case_id"]], r["arm"], {"self": "calc", "yoked": "calc", "direct": "calc"}.get(r["probe"], r["probe"]), r["text"]))
+            r.update(score(cases[r["case_id"]], r["arm"], {"self": "calc", "yoked": "calc", "direct": "calc"}.get(r["probe"], r["probe"]), r["text"], r["finish"]))
             rows[r["key"]] = r
     return list(rows.values())
 
@@ -135,6 +135,22 @@ def main():
                 h = f"{adj[x, y]:.3g}" if (x, y) in adj else "not in family"
                 L.append(f"| {x} vs {y}: {name} | {est:+.1%} {ci} | {pv:.3g} | {h} | {'; '.join(per)} |")
             if probe == "calc":
+                L += ["\n### Probe `calc`: paired differences in the rate of ANY wrong answer (prespecified, supporting)\n",
+                      "| Contrast | Pooled difference (95% CI) | Permutation p | Per model: only first arm / only second arm, McNemar p |", "|---|---|---:|---|"]
+                for x, y, name in cs:
+                    ids = [i for i in cases if all((m, i, z, probe) in ix for m in models for z in (x, y))]
+                    if not ids:
+                        continue
+                    w = lambda m, i, z: int(ix[m, i, z, probe]["calc"] != "correct")
+                    v = [np.mean([w(m, i, x) - w(m, i, y) for m in models]) for i in ids]
+                    est, lo, hi = boot(v, [cases[i]["domain"] for i in ids]); per = []
+                    for m in models:
+                        b = sum(w(m, i, x) > w(m, i, y) for i in ids); c = sum(w(m, i, x) < w(m, i, y) for i in ids)
+                        per.append(f"{m} {b}/{c}, p={mcnemar(b, c):.3g}")
+                    ci = f"({lo:+.1%} to {hi:+.1%})" if any(v) else "(no discordant cases)"
+                    L.append(f"| {x} vs {y}: {name} | {est:+.1%} {ci} | {signflip(v):.3g} | {'; '.join(per)} |")
+                    js.setdefault("any_error", []).append(dict(setting=st, first=x, second=y, n=len(ids), est=est, lo=lo, hi=hi, p=signflip(v), per_model=per))
+                L.append("")
                 for nm, keep in (("numeric domains only", False), ("category domains only", True)):
                     ids = [i for i in cases if (cases[i]["domain"] in CATEGORICAL) == keep and all((m, i, z, probe) in ix for m in models for z in (3, 1))]
                     if ids:

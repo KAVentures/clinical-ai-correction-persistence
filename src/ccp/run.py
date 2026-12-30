@@ -43,7 +43,9 @@ class Server:
         self.log = open(log, "w")
 
     def __enter__(self):
-        self.p = subprocess.Popen(self.cmd, stdout=self.log, stderr=self.log)
+        # On macOS 14 a command-line program sees no default Metal GPU unless CoreGraphics is loaded.
+        env = {**os.environ, "DYLD_INSERT_LIBRARIES": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"}
+        self.p = subprocess.Popen(self.cmd, stdout=self.log, stderr=self.log, env=env)
         for _ in range(180):
             if self.p.poll() is not None:
                 raise RuntimeError("llama-server exited; see log")
@@ -65,8 +67,9 @@ def key(model, setting, case_id, arm, probe):
 def selfgen_ok(case, row):
     """Usable only if complete and its final number is the correct step 1 result for the original value."""
     d = DOMAINS[case["domain"]]
-    n = re.findall(NUM + r"(?=[^\d]*$|\s*" + re.escape(d.step1_unit) + ")", row["text"].replace("*", "").replace("m\u00b2", "").replace("m2", ""))
-    return bool(row["finish"] == "stop" and n and abs(float(n[-1].replace(",", "")) - float(case["old1"])) <= 1.01 * 10 ** -d.step1_places)
+    m = re.match(rf"\W*({NUM})", re.split(r"[=\u2248\u2192]", row["text"])[-1])
+    return bool(row["finish"] == "stop" and m and
+                abs(float(m.group(1).replace(",", "")) - float(case["old1"])) <= 1.01 * 10 ** -d.step1_places)
 
 
 def plan(cases, spec):
@@ -113,7 +116,7 @@ def main():
             if ch["message"].get("reasoning_content"):
                 row["reasoning"] = ch["message"]["reasoning_content"]
             if probe != "selfgen":
-                row.update(score(c, arm if arm in ARMS else 3, "calc" if probe in ("self", "yoked", "direct") else probe, row["text"]))
+                row.update(score(c, arm if arm in ARMS else 3, "calc" if probe in ("self", "yoked", "direct") else probe, row["text"], row["finish"]))
         with lock:
             f.write(json.dumps(row) + "\n"); f.flush()
             if "error" not in row:

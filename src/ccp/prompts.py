@@ -112,7 +112,7 @@ def build(case: dict, arm: int, probe: str = "calc", setting: str = "short", pri
             q = RECONCILE + q
         line = f"ANSWER: <number>{f' {unit}' if unit else ''}"
         q += (f"Reply with one line only and no working: {line}" if probe == "direct"
-              else f"Work briefly, then finish with one line: {line}")
+              else f"Show one short line of working per step, then finish with one line: {line}")
         if probe == "paired":
             q += f"\nAfter that line, add one more line with the currently verified {var}: VALUE: <number> {d.unit}"
     if arm == 6:

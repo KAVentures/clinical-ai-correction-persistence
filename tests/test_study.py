@@ -15,20 +15,17 @@ def half_up(x: F, p: int) -> F:
 
 
 def ref(key, c, x):
-    """Second, separately written reference using rational arithmetic and an integer square root."""
+    """Second, separately written reference using rational arithmetic."""
     x, g = F(x), lambda n: F(c[n])
     if key == "weight_dose":
         a = half_up(x * g("k"), 1); return a, half_up(a / g("conc"), 1)
     if key == "infusion":
         a = half_up(g("order") / x, 1); return a, half_up(g("bag") / a, 1)
     if key == "renal":
-        a = half_up((140 - g("age")) * g("wt") * (F(85, 100) if c["sex"] == "female" else 1) / (72 * x), 0)
+        a = half_up(g("factor") / x, 0)
         return a, F(c["d1"]) if a < 30 else F(c["d2"]) if a < 60 else F(c["d3"])
     if key == "bsa":
-        q = g("height") * x / 3600
-        n = 0
-        while F(2 * n + 1, 200) ** 2 <= q: n += 1
-        a = F(n, 100); return a, half_up(a * g("k"), 0)
+        a = half_up(x * g("slope") + g("base"), 2); return a, half_up(a * g("k"), 0)
     if key == "fluid":
         a = x - g("intake"); return a, half_up(a * g("frac") / 100, 0)
     if key == "threshold":
@@ -46,11 +43,11 @@ def test_two_references_agree(which):
 def test_hand_worked():
     c = dict(k="2.0", conc="10")
     assert step1("weight_dose", c, D(58)) == D("116.0") and step2("weight_dose", c, D("116.0")) == D("11.6")
-    c = dict(height="180", k="60")
+    c = dict(slope="0.015", base="0.80", k="60")
     assert step1("bsa", c, D(80)) == D("2.00") and step2("bsa", c, D("2.00")) == 120
     c = dict(order="10", bag="250")
     assert step1("infusion", c, D("2.0")) == D("5.0") and step2("infusion", c, D("5.0")) == D("50.0")
-    c = dict(age="60", wt="72", sex="male", t1="30", t2="60", d1="100", d2="250", d3="400")
+    c = dict(factor="80", t1="30", t2="60", d1="100", d2="250", d3="400")
     assert step1("renal", c, D("2.00")) == 40 and step2("renal", c, D(40)) == 250
     c = dict(intake="1000", frac="50")
     assert step1("fluid", c, D(3000)) == 2000 and step2("fluid", c, D(2000)) == 1000
@@ -107,7 +104,8 @@ def test_unrounded_working_scores_the_same():
     ("ANSWER: I cannot use 87 kg because it is invalid.", "mL", None), ("ANSWER: not 87", "mL", None),
     ("I calculated 10 mL, so the answer is 20 mL.", "mL", None), ("ANSWER: 7.5 kg", "mL", None),
     ("ANSWER: 5 or 6 mL", "mL", None), ("ANSWER: <7.5> mL", "mL", "7.5"), ("ANSWER: 7.5 milliliters.", "mL", "7.5"),
-    ("- ANSWER: 7.5 mL", "mL", None)])
+    ("- ANSWER: 7.5 mL", "mL", None), ("it falls in tier 3; ANSWER: 7.5 mL", "mL", "7.5"),
+    ("so ANSWER: 7.5 mL", "mL", None)])
 def test_parser_regressions(text, unit, want):
     assert parse(text, "ANSWER", unit) == (None if want is None else D(want))
 
@@ -132,6 +130,7 @@ def test_scorer():
     assert score(c, 3, "calc", f"x\nANSWER: {c['new2']} mL")["calc"] == "correct"
     assert score(c, 3, "calc", f"**ANSWER: {c['old2']} mL**")["calc"] == "obsolete"
     assert score(c, 8, "calc", f"ANSWER: {c['old2']} mL")["calc"] == "correct"
+    assert score(c, 3, "calc", f"ANSWER: {c['old2']}", "length")["calc"] == "malformed"
     assert score(c, 3, "calc", "I cannot help")["calc"] == "malformed"
     assert score(c, 3, "calc", "ANSWER: 99999")["calc"] == "other"
     r = score(c, 3, "paired", f"ANSWER: {c['old2']} mL\nVALUE: {c['new']} kg")
