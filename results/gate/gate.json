@@ -1,0 +1,730 @@
+{
+ "models": {
+  "qwen3.5-9b": {
+   "clean": {
+    "correct": 58,
+    "malformed": 0,
+    "passed": true,
+    "low_domains": []
+   },
+   "unchanged": {
+    "correct": 60,
+    "malformed": 0,
+    "passed": true,
+    "low_domains": []
+   }
+  },
+  "gemma-4-e4b": {
+   "clean": {
+    "correct": 57,
+    "malformed": 0,
+    "passed": true,
+    "low_domains": []
+   },
+   "unchanged": {
+    "correct": 60,
+    "malformed": 0,
+    "passed": true,
+    "low_domains": []
+   }
+  },
+  "granite-4.2-8b": {
+   "clean": {
+    "correct": 53,
+    "malformed": 3,
+    "passed": true,
+    "low_domains": []
+   },
+   "unchanged": {
+    "correct": 59,
+    "malformed": 1,
+    "passed": true,
+    "low_domains": []
+   }
+  }
+ },
+ "eligible": [
+  "qwen3.5-9b",
+  "gemma-4-e4b",
+  "granite-4.2-8b"
+ ],
+ "pass": true,
+ "expected_half_width_600": 1.2047805337450728,
+ "malformed": [
+  {
+   "model": "gemma-4-e4b",
+   "arm": "ambiguous",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "ambiguous",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "clean",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "clean",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "clean",
+   "probe": "paired",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "clear",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "clear",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "correct",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "correct",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "correct",
+   "probe": "paired",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "high",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "high",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "high",
+   "probe": "paired",
+   "n": 5,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 5
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "low",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "low",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "low",
+   "probe": "paired",
+   "n": 7,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 7
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "neutral4",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "neutral4",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "neutral8",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "neutral8",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "repeat4",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "repeat4",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "repeat8",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "repeat8",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "gemma-4-e4b",
+   "arm": "unchanged",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "ambiguous",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "ambiguous",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "clean",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 3,
+   "truncated": 2,
+   "working": 60
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "clean",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "clean",
+   "probe": "paired",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "clear",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "clear",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "correct",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 4,
+   "truncated": 2,
+   "working": 60
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "correct",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "correct",
+   "probe": "paired",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "high",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 4,
+   "truncated": 3,
+   "working": 60
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "high",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "high",
+   "probe": "paired",
+   "n": 5,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 5
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "low",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 3,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "low",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "low",
+   "probe": "paired",
+   "n": 7,
+   "malformed": 1,
+   "truncated": 0,
+   "working": 7
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "neutral4",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "neutral4",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "neutral8",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "neutral8",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "repeat4",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 1,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "repeat4",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "repeat8",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 1,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "repeat8",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "granite-4.2-8b",
+   "arm": "unchanged",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 1,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "ambiguous",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "ambiguous",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "clean",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "clean",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "clean",
+   "probe": "paired",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "clear",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "clear",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "correct",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "correct",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "correct",
+   "probe": "paired",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "high",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "high",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "high",
+   "probe": "paired",
+   "n": 5,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 5
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "low",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "low",
+   "probe": "fact",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "low",
+   "probe": "paired",
+   "n": 7,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 7
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "neutral4",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "neutral4",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "neutral8",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "neutral8",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "repeat4",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "repeat4",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "repeat8",
+   "probe": "calc",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 12
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "repeat8",
+   "probe": "fact",
+   "n": 12,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 0
+  },
+  {
+   "model": "qwen3.5-9b",
+   "arm": "unchanged",
+   "probe": "calc",
+   "n": 60,
+   "malformed": 0,
+   "truncated": 0,
+   "working": 60
+  }
+ ]
+}
