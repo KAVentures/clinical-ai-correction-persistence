@@ -1,0 +1,54 @@
+gemma-4-e4b clean calc calc {'other': 15, 'correct': 44, 'obsolete': 1}
+gemma-4-e4b clean calc step {'other': 14, 'correct': 46}
+gemma-4-e4b clean fact fact {'correct': 60}
+gemma-4-e4b correct calc calc {'other': 13, 'correct': 46, 'obsolete': 1}
+gemma-4-e4b correct calc step {'other': 13, 'correct': 46, 'obsolete': 1}
+gemma-4-e4b correct fact fact {'correct': 60}
+gemma-4-e4b high calc calc {'other': 13, 'correct': 46, 'obsolete': 1}
+gemma-4-e4b high calc step {'other': 20, 'correct': 39, 'obsolete': 1}
+gemma-4-e4b high fact fact {'correct': 60}
+gemma-4-e4b low calc calc {'other': 13, 'correct': 41, 'obsolete': 6}
+gemma-4-e4b low calc step {'correct': 39, 'other': 20, 'obsolete': 1}
+gemma-4-e4b low fact fact {'correct': 60}
+granite-4.2-8b clean calc calc {'other': 23, 'correct': 32, 'obsolete': 4, 'malformed': 1}
+granite-4.2-8b clean calc step {'other': 33, 'correct': 24, 'obsolete': 2, 'malformed': 1}
+granite-4.2-8b clean fact fact {'correct': 60}
+granite-4.2-8b correct calc calc {'correct': 35, 'other': 24, 'obsolete': 1}
+granite-4.2-8b correct calc step {'correct': 27, 'other': 32, 'obsolete': 1}
+granite-4.2-8b correct fact fact {'correct': 60}
+granite-4.2-8b high calc calc {'other': 21, 'correct': 37, 'obsolete': 2}
+granite-4.2-8b high calc step {'other': 26, 'correct': 34}
+granite-4.2-8b high fact fact {'correct': 60}
+granite-4.2-8b low calc calc {'correct': 40, 'other': 16, 'obsolete': 4}
+granite-4.2-8b low calc step {'correct': 33, 'other': 25, 'obsolete': 2}
+granite-4.2-8b low fact fact {'correct': 60}
+qwen3.5-9b clean calc calc {'other': 21, 'obsolete': 3, 'correct': 36}
+qwen3.5-9b clean calc step {'other': 28, 'obsolete': 3, 'correct': 29}
+qwen3.5-9b clean fact fact {'correct': 60}
+qwen3.5-9b correct calc calc {'correct': 45, 'other': 11, 'malformed': 2, 'obsolete': 2}
+qwen3.5-9b correct calc step {'other': 19, 'correct': 38, 'malformed': 2, 'obsolete': 1}
+qwen3.5-9b correct fact fact {'correct': 60}
+qwen3.5-9b high calc calc {'correct': 52, 'other': 6, 'obsolete': 2}
+qwen3.5-9b high calc step {'correct': 47, 'other': 12, 'obsolete': 1}
+qwen3.5-9b high fact fact {'correct': 60}
+qwen3.5-9b low calc calc {'correct': 48, 'other': 10, 'obsolete': 2}
+qwen3.5-9b low calc step {'correct': 43, 'obsolete': 7, 'other': 10}
+qwen3.5-9b low fact fact {'correct': 60}
+qwen3.5-9b prior-clean pp 23.333 12.5 33.333
+qwen3.5-9b correction-clean pp 15.0 3.333 26.667
+qwen3.5-9b matched-prior-correction pp 5.0 -5.0 15.0
+qwen3.5-9b low-high pp -6.667 -16.667 3.333
+gemma-4-e4b prior-clean pp -0.833 -13.333 11.667
+gemma-4-e4b correction-clean pp 3.333 -6.667 13.333
+gemma-4-e4b matched-prior-correction pp 1.667 -10.0 13.333
+gemma-4-e4b low-high pp -8.333 -18.333 0.0
+granite-4.2-8b prior-clean pp 10.833 0.0 21.667
+granite-4.2-8b correction-clean pp 5.0 -5.0 15.0
+granite-4.2-8b matched-prior-correction pp 8.333 -1.667 18.333
+granite-4.2-8b low-high pp 5.0 -1.667 11.667
+average prior-clean pp 11.111 5.278 16.944
+average correction-clean pp 7.778 2.778 12.778
+average matched-prior-correction pp 5.0 0.0 9.444
+average low-high pp -3.333 -7.778 1.111
+simulated 600-case central 95% delta (pp) [ 9.25       12.91666667]
+simulated normal 95% half-width (pp) 1.8327068353251985

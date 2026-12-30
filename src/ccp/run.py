@@ -28,7 +28,7 @@ def post(messages, max_tokens, tries=3):
         try:
             q = urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", body,
                                        {"Content-Type": "application/json"})
-            return json.load(urllib.request.urlopen(q, timeout=300))
+            return json.load(urllib.request.urlopen(q, timeout=1800))
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             err = str(e); time.sleep(2 * (k + 1))
     return {"error": err}
