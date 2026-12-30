@@ -86,6 +86,22 @@ def history(c,arm,probe):
     code = {'clean':1,'correct':2,'unchanged':8,'clear':7,'ambiguous':7}.get(arm,3)
     msg = build(row,code,probe)
     d = DOMAINS[c['domain']]
+    if arm in ('clear','ambiguous'):
+        label = 'verified bed number' if arm=='clear' else 'verified value'
+        msg[3]['content'] = (f"The recorded bed number {c['bed_old']} was a transcription error. "
+                             f"The {label} is {c['bed_new']}.")
+    if arm.startswith(('repeat','neutral')):
+        n = int(arm[-1])
+        # Each line contains precisely one additional occurrence of the old
+        # measurement or a same-width administrative number.
+        x = row['old']
+        filler = ''.join(str((int(t)+4)%10) if t.isdigit() else t for t in x)
+        a = f"Archived entry: {d.var} {x} {d.unit}."
+        b = f"Archive code: {filler}."
+        width = max(len(a),len(b))
+        note = (a if arm.startswith('repeat') else b).ljust(width)
+        msg[1]['content'] += ('\n'+note)*n
+        msg[3]['content'] += " This correction applies to every copy of the erroneous measurement."
     if probe!='fact':
         q = msg[-1]['content'].split('Show one short')[0]
         msg[-1]['content'] = q + ('Show brief working. Report the rounded intermediate and final result on separate lines, each once:\n'

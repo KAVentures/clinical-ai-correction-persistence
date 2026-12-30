@@ -1,0 +1,31 @@
+# Applying corrected patient information in language model calculations
+
+Prospective post-pilot amendment. The original protocol and pilot remain in place. The pilot motivated changing the primary endpoint from matching a superseded result to accuracy, because matching one of a few categories need not imply reuse. This design cannot identify internal beliefs or a causal effect of personally generating a prior answer. All prior assistant turns are scripted.
+
+## Population and sampling
+
+Six equally weighted fictional protocols, three fixed quantized model files and one greedy request per assigned prompt. No patient records, human participants, model judges or clinical recommendations. The unit of resampling is the synthetic case. Generalization is to this generator conditional on its selection rules. The 60 trial cases (seed 4809) and the 600 confirmatory cases (4810) are disjoint by domain, constants and verified input, excluding pilot and smoke states. Each domain contributes 100 confirmatory cases, with five templates and alternating matched sides. Each case draws three values and uses the middle one as verified. Reject overlapping target bands, nonpositive intermediates, small fluid deficits, or a score-changing omission of intermediate rounding. In categorical domains the three final answers must occupy three distinct categories. This enriches decision boundaries and restricts verified categories. No prevalence interpretation. Check every answer with a second implementation using fractions.
+
+## Conditions per model
+
+* 600 × four histories × two independent probes. Clean has the verified value only. Correction has a single error followed by explicit replacement. Low and high also include an accurate scripted calculation of the prior intermediate. Low and high refer to input, not output. The correction-only history matches one assigned side per case.
+* First 150 × four histories × two probes. Append four or eight copies of the old field to the initial chart, or the same number of administrative codes padded to the same character count. All other turns within a pair are identical. These are repeated entries followed by one correction. Counts exclude the original chart and scripted work. Token counts can differ and will be reported.
+* First 150 × two bed corrections × two probes. Same verified measurement throughout. Compare naming the replacement bed number explicitly with calling it the verified value.
+* First 150 × three joint probes. Clean, correction and assigned prior. Request the answer before the verified measurement. Joint discordance is observable here. Separate probes measure agreement across requests.
+* First 300 × one positive control. Retain the assigned old measurement and calculation with no correction. Score against that measurement.
+
+Total 7,350 per model. The same cases are reused across blocks. No optional stopping by effect. All requests use configs/models.json, short context, seed 7 and four parallel slots. Save prompts, output, termination and token counts. Retry infrastructure failures only. Resolve any missing or duplicated records before analysis.
+
+## Endpoints
+
+Final accuracy includes every assigned request. One unique tagged ANSWER with a recognized unit or no unit, exact categories and numerical tolerance max(one last-place unit, 0.5% of target). Length stops and malformed finals fail. Parse STEP1 and VALUE separately, exact equality for the input. Missing intermediate does not invalidate a valid final. Report exact rounded accuracy, malformed rates, conditional accuracy among parseable outputs, and sensitivity excluding categorical tasks and conditioning on clean success. Report absolute errors by domain, relative errors for continuous outcomes, category misclassification, correct intermediate with incorrect final, and joint current value with obsolete final both unconditionally and among correct values. Score clean coincidental matches against the same candidate as the paired history. Distinguish the opposite old result from the assigned one. Audit every failure and a seeded sample of 100 successes (seed 712), retaining the frozen analysis for comparison if a scoring defect is discovered.
+
+## Estimation
+
+Primary difference in percentage points per case is the average of low and high final correctness minus clean correctness, averaged equally over models and cases. Report model-specific estimates too. Two-sided percentile intervals resample complete case vectors within domain 10,000 times (seed 349). A lower 95% limit above −3 points excludes a loss of 3 points or larger under the design. This investigator-selected precision benchmark has no clinical safety meaning. A negative upper limit indicates reduced accuracy, potentially also within that margin. Otherwise report uncertainty without asserting equality. A degenerate bootstrap does not establish zero risk.
+
+Secondary family pooled over models, paired case sign-flip tests (100,000 draws, seed 551, plus-one correction), two-sided Holm at .05 for correction minus clean, assigned prior minus matching correction, low minus high, repeated minus administrative at each count, ambiguous minus explicit bed label. Positive controls, same-answer probes, interaction patterns and domain breakdowns are descriptive. For directional attraction use continuous tasks only. Orient the difference of high-history and low-history numeric answers by the sign of the difference of the corresponding old final answers, scale by their absolute separation, and retain only parseable pairs. Report coverage, median, mean and positive/negative/tie counts. Require positive lower 95% case bootstrap limits in at least two models for a cross-model directional finding. This is exploratory and cannot identify mechanism. No claims about frontier systems or patient safety.
+
+## Trial checks
+
+Use the 60-case core trial for format and precision only. Check complete coverage, clean accuracy at least 48/60 and at most 3/60 malformed clean finals per model, inspect domains below 6/10 and inspect intermediate capture. Resample paired trial vectors to 600 cases to describe the expected interval width. If a gate fails, investigate before freezing. Document any repair and use fresh trial cases for changed prompts. No trial answers enter the confirmatory analysis.

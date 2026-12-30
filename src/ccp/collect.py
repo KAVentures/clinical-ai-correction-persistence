@@ -11,6 +11,15 @@ def jobs(rows):
         for arm in ('clean','correct','low','high'):
             for probe in ('calc','fact'):
                 yield c,arm,probe
+        if len(rows)==600:
+            if i<150:
+                for arm in ('repeat4','neutral4','repeat8','neutral8','clear','ambiguous'):
+                    for probe in ('calc','fact'):
+                        yield c,arm,probe
+                for arm in ('clean','correct',c['side']):
+                    yield c,arm,'paired'
+            if i<300:
+                yield c,'unchanged','calc'
 
 
 def request(key,msg):
