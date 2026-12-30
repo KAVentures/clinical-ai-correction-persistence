@@ -1,0 +1,993 @@
+[
+  {
+    "key": "aluguvelly2026withdrawal",
+    "role": "seed",
+    "theme": "evidence_withdrawal",
+    "title": "What Remains After Retraction? Evidence Withdrawal in Medical VLMs",
+    "authors": [
+      "Avinash Goutham Aluguvelly"
+    ],
+    "published": "2026-12-07",
+    "updated": "2026-12-07",
+    "venue": "NeurIPS 2026 Workshop: Med-Reasoner (arXiv:2612.11284v1)",
+    "identifiers": {
+      "arxiv_id": "2612.11284",
+      "arxiv_versioned_id": "2612.11284v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2612.11284",
+    "pdf_url": "https://arxiv.org/pdf/2612.11284.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "7-condition multi-turn evidence withdrawal protocol (C0, C1, W, R, T, U, V) + Study 2 2x2 factorial deletion of misleading note text vs model's own prior answer using replacement markers; VinDr-CXR cardiomegaly and pleural effusion; 4 VLMs (Qwen2.5-VL-7B, MedGemma-4B, GPT-4.1, GPT-5.5).",
+    "n": "388 images (4 strata of 97), 2 frozen wordings; 21,728 responses in Study 1; 388 images (t1) x 3 models in Study 2; 96-image marker wording check.",
+    "results": "Withdrawal (R) raises failure above fresh image-only read (C0) in every model: +8.4 pp (GPT-5.5), +10.2 pp (GPT-4.1), +44.6 pp (MedGemma-4B), +53.1 pp (Qwen2.5-VL-7B); neutral second turn C1 barely moves. Retaining prior answer while deleting note text keeps failure +39.9 to +55.4 pp above both-removed.",
+    "limitations": "Binary labels with easy No-finding negatives; released annotation set rather than clinical adjudication; Study 2 omits GPT-5.5 and uses only t1; deletion markers alter transcript wording (GPT-4.1 baseline shifts with marker wording); no branch keeps wrong note with neutral re-ask.",
+    "evidence": [
+      {
+        "claim": "Explicit withdrawal of a misleading referral note leaves failure +8.4 to +53.1 pp higher than an image-only baseline across all four VLMs.",
+        "location": "page 1",
+        "locator_excerpt": "Relative to an image-only read, failure after\nwithdrawal is higher in every model, by +8.4 to +53.1 percentage points; a neutral\nsecond turn"
+      }
+    ],
+    "pilot_comparison": "Closest published analogue to our arm 3 vs arm 1 and prior-assistant-turn question, but tests multimodal CXR classification (present/absent/uncertain) with the model's own real answer, not deterministic text-only two-step clinical calculations with arithmetic working, fact-probe discordance, or partial numerical anchoring."
+  },
+  {
+    "key": "guo2026cicm",
+    "role": "seed",
+    "theme": "stale_binding_mechanism",
+    "title": "When Context Changes: Understanding Update Failures in LLMs",
+    "authors": [
+      "Junyu Guo",
+      "Yuchen Fang",
+      "Shangding Gu",
+      "Costas Spanos",
+      "James Demmel",
+      "Javad Lavaei"
+    ],
+    "published": "2026-09-30",
+    "updated": "2026-10-29",
+    "venue": "arXiv:2609.38866v2",
+    "identifiers": {
+      "arxiv_id": "2609.38866",
+      "arxiv_versioned_id": "2609.38866v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2609.38866",
+    "pdf_url": "https://arxiv.org/pdf/2609.38866.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Controlled In-Context Memory (CICM) benchmark: synthetic variable overwrite tasks, 1,200 preference dialogues, 180 pilot ledgers, 24 decision scenarios, 40 2,048-operation logs; linear probing, causal component replacement, one-layer RoPE math model, test-time attention routing.",
+    "n": "300 overwrite prompts/column; 1,200 preference dialogues; 24 decision scenarios; 40 operational histories; 120 failed prompts for causal patching.",
+    "results": "Old-value errors ('stale binding') dominate overwrite failures (331/333 in Qwen2.5-7B). Linear probes recover current value at 84.8% (Qwen) and 82.2% (Llama) even on old-value errors; attention share to old values is 19.4 pp higher on failures. Adaptive attention routing lifts accuracy 44.79–78.75% while preserving 98.08–100% of correct answers.",
+    "limitations": "Controlled dialogues and synthetic logs do not estimate deployment prevalence; mechanistic interventions run only on open-source models; routing requires white-box access, calibration, and a structured parser.",
+    "evidence": [
+      {
+        "claim": "Linear decodability of the current value can coexist with an obsolete output.",
+        "location": "page 5",
+        "locator_excerpt": "On old-value errors, a linear\nprobe assigns the current value a mean probability of 84.8% in Qwen and 82.2% in Llama"
+      }
+    ],
+    "pilot_comparison": "Explains WHY a model can pass a separate current-value probe yet still return a stale value (selection/attention drift vs lost representation), but measures direct variable lookup/state tracking rather than two-step arithmetic calculation where an intermediate result written in an earlier turn pulls a new calculation."
+  },
+  {
+    "key": "chao2026stale",
+    "role": "seed",
+    "theme": "implicit_conflict_memory",
+    "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+    "authors": [
+      "Hanxiang Chao",
+      "Yihan Bai",
+      "Rui Sheng",
+      "Tianle Li",
+      "Yushi Sun"
+    ],
+    "published": "2026-05-07",
+    "updated": "2026-05-07",
+    "venue": "arXiv:2605.06527v1",
+    "identifiers": {
+      "arxiv_id": "2605.06527",
+      "arxiv_versioned_id": "2605.06527v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2605.06527",
+    "pdf_url": "https://arxiv.org/pdf/2605.06527.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "STALE benchmark of Type I (co-referential) and Type II (propagated) implicit conflicts embedded in up to 150K-token multi-session dialogues; 3 probes per scenario: State Resolution (SR), Premise Resistance (PR), Implicit Policy Adaptation (IPA). Proposes write-side adjudication prototype CUPMEM.",
+    "n": "400 expert-validated conflict scenarios (1,200 queries across SR, PR, IPA) spanning 100+ everyday topics.",
+    "results": "Best plain LLM (Gemini-3.1-pro) reaches only 55.2% overall; Qwen3.5-9B (same model as our study!) scores 14.6% overall (Type I SR 36.0%, PR 1.0%, IPA 21.5%; Type II SR 21.5%, PR 0.0%, IPA 7.5%). CUPMEM lifts GPT-4o-mini from 8.7% to 68.0%. Recognition (SR) does not transfer to application (IPA).",
+    "limitations": "One-shot implicit transitions only; LLM-generated dialogues validated by humans; LongMemEval distractors reduce ecological coherence; relies on LLM-as-judge (95.8% human agreement); CUPMEM relies on a predefined schema.",
+    "evidence": [
+      {
+        "claim": "STALE consists of 400 expert-validated scenarios and 1,200 queries across SR, PR, and IPA, with Gemini-3.1-pro peaking at 55.2%.",
+        "location": "page 1",
+        "locator_excerpt": "we introduce STALE, a benchmark of 400\nexpert-validated conflict scenarios (1,200 evaluation queries across three probing\ndimensions) spanning over 100 everyday topics with"
+      }
+    ],
+    "pilot_comparison": "Demonstrates the exact recognition-vs-application gap (SR vs IPA) and includes Qwen3.5-9B, but studies implicit (non-explicit) everyday conflicts in up to 150K-token dialogue histories scored by an LLM judge, rather than explicit patient-value corrections in short two-step deterministic clinical calculations."
+  },
+  {
+    "key": "sun2026stateauditor",
+    "role": "seed",
+    "theme": "implicit_conflict_memory",
+    "title": "When Memory Updates but Behavior Does Not: Repairing Implicit Stale Dependencies in Personalized Agent Responses",
+    "authors": [
+      "Haofei Sun",
+      "Lin He"
+    ],
+    "published": "2026-08-03",
+    "updated": "2026-08-03",
+    "venue": "arXiv:2608.01619v1",
+    "identifiers": {
+      "arxiv_id": "2608.01619",
+      "arxiv_versioned_id": "2608.01619v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2608.01619",
+    "pdf_url": "https://arxiv.org/pdf/2608.01619.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Post-generation StateAuditor with bidirectional lifecycle auditing (draft-anchored + state-anchored) and Provenance-Verified Transition Assembly (VTA) checking entry-level quotation grounding and chronology before typed regeneration (repair, correct-and-inform, verify). Evaluated on STALE (400 scenarios), HorizonBench (120 items), LongMemEval, LoCoMo, MemoryAgentBench, and 120 hard authored scenarios.",
+    "n": "STALE n=400; HorizonBench n=120; hard lifecycle set n=120; safety suite n=277; blind human eval n=100 cells.",
+    "results": "Strict single-query VTA raises STALE macro score from .686 to .736 (+5.0 pp, 95% CI [+2.9, +7.2]), driven by IPA (53:6) and PR (31:10). Draft-anchored stale-premise recall collapses on open-ended IPA (0.06–0.38 vs 0.44–1.0 on SR/PR). Matched no-transition control scores .692. Harder authored set shows no accuracy gain (.533/.542).",
+    "limitations": "Scenario-joint .879 is scope-confounded upper bound; single sampled run per arm; proposer/adapter/primary judge share gpt-5.5 family; low human annotator kappa=0.126; 'verified' checks provenance/chronology, not semantic supersession.",
+    "evidence": [
+      {
+        "claim": "Draft-anchored stale-premise recall drops sharply on open-ended IPA probes compared with explicit and presupposed probes.",
+        "location": "page 1",
+        "locator_excerpt": "Across auditor scales, stale-\npremise recall decreases from 0.44–1.0 on explicit and\npresupposed probes to 0.06–0.38 on open-ended probes\n(Fig. 1"
+      }
+    ],
+    "pilot_comparison": "Motivates why draft-anchored verification misses unstated stale dependencies (relevant to our arm 5 & 6 safeguards and structured current-state summary), but targets open-ended personalized dialogue repair using multi-call LLM auditing rather than deterministic single-pass clinical calculations."
+  },
+  {
+    "key": "nguyen2026clinicnumrob",
+    "role": "seed",
+    "theme": "clinical_calculation",
+    "title": "How Robust Are Large Language Models for Clinical Numeracy? An Empirical Study on Numerical Reasoning Abilities in Clinical Contexts",
+    "authors": [
+      "Minh-Vuong Nguyen",
+      "Fatemeh Shiri",
+      "Zhuang Li",
+      "Karin Verspoor"
+    ],
+    "published": "2026-04-13",
+    "updated": "2026-04-15",
+    "venue": "arXiv:2604.11133v2",
+    "identifiers": {
+      "arxiv_id": "2604.11133",
+      "arxiv_versioned_id": "2604.11133v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2604.11133",
+    "pdf_url": "https://arxiv.org/pdf/2604.11133.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "ClinicNumRobBench built from longitudinal MIMIC-IV vital signs rendered in 3 semantically equivalent representations (structured JSON-like, fixed template, realistic note-style variants from Open Patients) across 4 operations (retrieval, arithmetic 1/2/3-step, comparison, aggregation) using 42 templates; evaluates 17 LLMs.",
+    "n": "1,624 context-question instances (240 retrieval, 600 arithmetic, 383 comparison, 201 aggregation) from 200 MIMIC-IV patients; 17 LLMs.",
+    "results": "Value retrieval generally >85% (many 95–100%), while comparison (down to 1.56% MedGemma) and aggregation remain weak. Medical fine-tuning degrades numeracy by >30% in some cases (e.g., MediPhi 22% vs Phi-3.5-mini 75.83% on arithmetic). Note-style variants cause 10–22% drops for base models.",
+    "limitations": "Templated questions rather than unconstrained clinician queries; limited to vital signs and well-known formulas.",
+    "evidence": [
+      {
+        "claim": "Value retrieval is strong across most LLMs while relational comparison and aggregation remain challenging.",
+        "location": "page 1",
+        "locator_excerpt": "Experiments on 17 LLMs show\nthat value retrieval is generally strong, with\nmost models exceeding 85% accuracy, while\nrelational comparison and aggregation remain"
+      }
+    ],
+    "pilot_comparison": "Establishes baseline clinical numeracy fragility (strong retrieval vs weak multi-step comparison/thresholding, matching our pilot finding that threshold domain is fragile), but uses static longitudinal records with zero corrections or superseded values."
+  },
+  {
+    "key": "khandekar2024medcalcbench",
+    "role": "seed",
+    "theme": "clinical_calculation",
+    "title": "MedCalc-Bench: Evaluating Large Language Models for Medical Calculations",
+    "authors": [
+      "Nikhil Khandekar",
+      "Qiao Jin",
+      "Guangzhi Xiong",
+      "Soren Dunn",
+      "Serina S Applebaum",
+      "Zain Anwar",
+      "Maame Sarfo-Gyamfi",
+      "Conrad W Safranek",
+      "Abid A Anwar",
+      "Andrew Zhang",
+      "Aidan Gilson",
+      "Maxwell B Singer",
+      "Amisha Dave",
+      "Andrew Taylor",
+      "Aidong Zhang",
+      "Qingyu Chen",
+      "Zhiyong Lu"
+    ],
+    "published": "2024-06-17",
+    "updated": "2024-06-30",
+    "venue": "arXiv:2406.12036v4 (NeurIPS 2024 D&B preprint)",
+    "identifiers": {
+      "arxiv_id": "2406.12036",
+      "arxiv_versioned_id": "2406.12036v4",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2406.12036",
+    "pdf_url": "https://arxiv.org/pdf/2406.12036.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "MedCalc-Bench: 55 popular MDCalc medical calculators (36 equation-based, 19 rule-based) paired with Open-Patients notes and clinician-reviewed step-by-step explanations; evaluates 8 LLMs under zero-shot direct, zero-shot CoT, and one-shot CoT; 5% tolerance for numeric equations, exact match for rule-based/date.",
+    "n": "1,047 manually reviewed instances across 55 medical calculation tasks (average note length 529.7 words).",
+    "results": "Best baseline GPT-4 reaches 20.82% (zero-shot direct), 37.92% (zero-shot CoT), and 50.91% (one-shot CoT); open-source Llama 3-70B reaches 39.45% one-shot CoT. Error taxonomy separates formula knowledge (A), attribute extraction (B), and arithmetic computation (C).",
+    "limitations": "Single-turn static patient notes; 5% tolerance masks smaller numeric errors; formula recall is confounded with extraction and arithmetic unless one-shot/step-level scoring is added.",
+    "evidence": [
+      {
+        "claim": "MedCalc-Bench contains 1,047 instances across 55 medical calculation tasks.",
+        "location": "page 4",
+        "locator_excerpt": "From these three steps, we curated 1047 instances for MEDCALC-BENCH, each of which contains a\npatient note, a question, along with a ground-truth"
+      }
+    ],
+    "pilot_comparison": "Foundational medical calculation benchmark showing why clean-arm arithmetic and formula selection must be separated from stale-value reuse (motivating our protocol's removal of `direct` probe and simplification of formulas), but contains no multi-turn corrections or superseded inputs."
+  },
+  {
+    "key": "shahrabi2026compress",
+    "role": "citation_chained",
+    "theme": "quantization_interference",
+    "title": "Compress and Forget: bitsandbytes Quantization Amplifies Proactive Interference in LLMs",
+    "authors": [
+      "Shayan Shahrabi-Farahani",
+      "Dara Rahmati"
+    ],
+    "published": "2026-08-19",
+    "updated": "2026-08-20",
+    "venue": "arXiv:2608.18578v2",
+    "identifiers": {
+      "arxiv_id": "2608.18578",
+      "arxiv_versioned_id": "2608.18578v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2608.18578",
+    "pdf_url": "https://arxiv.org/pdf/2608.18578.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Tests FP16, INT8, and INT4/NF4 (bitsandbytes) post-training quantization on PI-LLM overwrite retrieval across Qwen2.5-7B-Instruct, Mistral-7B-Instruct-v0.3, and Phi-3.5-mini-instruct, comparing semantic (word-type) vs numeric attribute controls across k=1..96 overwrites with paired McNemar and mixed-effects regression.",
+    "n": "3 models x 3 precisions across interference levels k=1 to k=96.",
+    "results": "INT4 quantization significantly reduces accuracy under high semantic interference in all 3 models (e.g., Qwen 81.0% -> 68.3%, McNemar p <= 2.6e-6) and increases same-key intrusion errors (21.5% -> 24.6%, p = 4.8e-7). Effect originates in quantized transformer backbone, not output projection. Reverses sign under arbitrary numeric control.",
+    "limitations": "Uses bitsandbytes only (not GGUF/llama.cpp Q4_K_M specifically); single-key synthetic retrieval task, not multi-step calculation.",
+    "evidence": [
+      {
+        "claim": "INT4 bitsandbytes quantization significantly degrades accuracy under high semantic interference and increases same-key intrusions.",
+        "location": "page 1",
+        "locator_excerpt": "INT4 quantization significantly reduces accuracy under high interference in every model\n(e.g., 81.0% →68.3% for Qwen), confirmed by paired McNemar’s tests (p ≤2.6"
+      }
+    ],
+    "pilot_comparison": "CRITICAL methodological caution for our repo: our 3 local models (Qwen3.5-9B, Gemma-4-E4B, Granite-4.2-8B) run at 4-bit quantization via llama.cpp! Their finding suggests 4-bit PTQ can selectively amplify proactive interference—and that numeric controls can behave differently from semantic labels (relevant to our category vs numeric domain split)."
+  },
+  {
+    "key": "wang2025pillm",
+    "role": "citation_chained",
+    "theme": "proactive_interference",
+    "title": "Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length",
+    "authors": [
+      "Chupei Wang",
+      "Jiaqiu Vince Sun"
+    ],
+    "published": "2025-06-09",
+    "updated": "2025-07-31",
+    "venue": "arXiv:2506.08184v3",
+    "identifiers": {
+      "arxiv_id": "2506.08184",
+      "arxiv_versioned_id": "2506.08184v3",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2506.08184",
+    "pdf_url": "https://arxiv.org/pdf/2506.08184.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "PI-LLM benchmark adapting cognitive proactive interference: sequential stream of semantically related key-value updates, querying only the final (most recent) values right after the stream; evaluates prompt-based ignore-earlier-input mitigations.",
+    "n": "Multiple interference depths k across open and closed LLMs (24 pp study).",
+    "results": "Even with final values positioned immediately before the query, accuracy declines log-linearly toward zero as prior overwrites accumulate; errors retrieve previously overwritten values. Prompting models to ignore earlier input yields limited success.",
+    "limitations": "Controlled key-value retrieval paradigm rather than naturalistic dialogue or downstream arithmetic.",
+    "evidence": [
+      {
+        "claim": "Retrieval accuracy declines log-linearly toward zero as proactive interference accumulates, even when final values are right before the query.",
+        "location": "page 1",
+        "locator_excerpt": "LLM retrieval accuracy declines log-\nlinearly toward zero as interference accumulates;\nerrors arise from retrieving previously overwrit-\nten values"
+      }
+    ],
+    "pilot_comparison": "Establishes the classic proactive interference baseline showing that 'ignore earlier input' prompts (analogous to our arm 5) have limited power against accumulated overwrites, though our pilot has only one overwrite per case in the short setting."
+  },
+  {
+    "key": "chattaraj2026dualprocess",
+    "role": "citation_chained",
+    "theme": "proactive_interference",
+    "title": "LLMs Remember First, Forget Last: Dual-Process Interference in Large Language Models",
+    "authors": [
+      "Sourav Chattaraj",
+      "Kanak Raj"
+    ],
+    "published": "2026-02-27",
+    "updated": "2026-08-10",
+    "venue": "arXiv:2603.00270v3",
+    "identifiers": {
+      "arxiv_id": "2603.00270",
+      "arxiv_versioned_id": "2603.00270v3",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2603.00270",
+    "pdf_url": "https://arxiv.org/pdf/2603.00270.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "AB-AC paired-associates interference paradigm comparing retroactive interference (RI) vs proactive interference (PI) across 39 LLMs spanning 1B to 2.5T parameters.",
+    "n": "39 LLMs (1B to 2.5T parameters).",
+    "results": "Every single tested model exhibits PI > RI (Cohen's d = 1.73)—opposite to humans. Model size predicts RI resistance but NOT PI resistance; RI and PI correlate only weakly. PI failures reflect active primacy intrusion rather than passive forgetting.",
+    "limitations": "Single AB-AC paired-associates paradigm; mechanistic accounts are post-hoc without attention probing; proprietary parameter counts are estimates.",
+    "evidence": [
+      {
+        "claim": "Across 39 LLMs, proactive interference causes substantially greater degradation than retroactive interference (d = 1.73).",
+        "location": "page 1",
+        "locator_excerpt": "Every model exhibits the same pattern: PI causes\nsubstantially greater degradation than RI (d = 1.73), the opposite of the\ntypical human finding"
+      }
+    ],
+    "pilot_comparison": "Demonstrates across 39 models that scaling alone does not cure proactive interference from older values, explicitly citing 'patient health logs tracking evolving vital signs' as a motivating clinical scenario."
+  },
+  {
+    "key": "patel2026supersede",
+    "role": "citation_chained",
+    "theme": "stale_memory_updating",
+    "title": "Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents",
+    "authors": [
+      "Vedant Patel"
+    ],
+    "published": "2026-06-25",
+    "updated": "2026-06-25",
+    "venue": "arXiv:2606.27472v1",
+    "identifiers": {
+      "arxiv_id": "2606.27472",
+      "arxiv_versioned_id": "2606.27472v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2606.27472",
+    "pdf_url": "https://arxiv.org/pdf/2606.27472.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Evaluates LongMemEval knowledge-update subset comparing full context vs bounded self-maintained memory; scales conversation 24x and scales memory proportionally; releases Supersede RL environment and GRPO fine-tunes Qwen2.5-3B.",
+    "n": "LongMemEval knowledge-update subset; n=25 for proportional-memory scaling experiment; GRPO training on Qwen2.5-3B.",
+    "results": "Bounded self-maintained memory drops gpt-5.4 from 92% to 77% (paired McNemar p=0.0033). Scaling conversation 24x drops accuracy 68% -> 28%, with no recovery from proportionally larger memory (28% -> 28%, n=25). GRPO nearly doubles Qwen2.5-3B held-out supersession accuracy (to 16.7%, still rising).",
+    "limitations": "Small n=25 in memory-scaling check; GRPO run self-terminated early; bounded memory agent setting differs from full-context prompt.",
+    "evidence": [
+      {
+        "claim": "Bounded self-maintained memory significantly reduces gpt-5.4 accuracy on LongMemEval knowledge updates from 92% to 77%.",
+        "location": "page 1",
+        "locator_excerpt": "replacing an agent’s\nfull context with a bounded, self-maintained memory drops accuracy from\n92% to 77% even on a frontier model (gpt-5.4), a"
+      }
+    ],
+    "pilot_comparison": "Shows that neither larger model scale nor larger memory buffer automatically resolves supersession under long histories, motivating why training/provenance-based currency policies matter beyond prompt engineering."
+  },
+  {
+    "key": "tang2026entitytracking",
+    "role": "citation_chained",
+    "theme": "state_tracking_mechanism",
+    "title": "Do Language Models Track Entities Across State Changes?",
+    "authors": [
+      "Zilu Tang",
+      "Qiao Zhao",
+      "Gabriel Franco",
+      "Derry Wijaya",
+      "Aaron Mueller",
+      "Sebastian Schuster",
+      "Najoung Kim"
+    ],
+    "published": "2026-05-28",
+    "updated": "2026-05-28",
+    "venue": "ICML 2026 (arXiv:2605.30233)",
+    "identifiers": {
+      "arxiv_id": "2605.30233",
+      "arxiv_versioned_id": "2605.30233v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2605.30233",
+    "pdf_url": "https://arxiv.org/pdf/2605.30233.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Mechanistic interpretability of multi-operation entity tracking (PUT, REMOVE, MOVE) in transformer LMs using logit/rank analysis and causal interventions.",
+    "n": "Controlled natural-language entity tracking tasks with multiple state-changing operations.",
+    "results": "LMs do not incrementally track world states across tokens; instead they aggregate relevant information in parallel at the final query token. REMOVE is implemented via a fragile global suppression tag that causes predictable behavioral failure modes.",
+    "limitations": "Focuses on symbolic box/object entity tracking rather than clinical arithmetic or multi-turn user corrections.",
+    "evidence": [
+      {
+        "claim": "LMs aggregate state-tracking information in parallel at the final token and implement REMOVE with a fragile global suppression tag.",
+        "location": "page 1",
+        "locator_excerpt": "Surprisingly,\nLMs implement the REMOVE operation with a\nfragile global suppression tag; this global removal\nmechanism predicts various failure modes that\nwe confirm"
+      }
+    ],
+    "pilot_comparison": "Directly illuminates why an explicit invalidation ('discard/remove') instruction in our arm 5 can fail selectively: if LMs implement removal via a fragile global suppression mechanism rather than true incremental state updating, an invalidated input can leak into a dependent step 2 calculation."
+  },
+  {
+    "key": "freshplans2026planfence",
+    "role": "search_hit",
+    "theme": "derivation_currency",
+    "title": "Fresh Memory, Stale Plans: Derivation Currency for Distributed LLM-Agent Memory",
+    "authors": [
+      "Evan Chen",
+      "Shiqiang Wang",
+      "Christopher G. Brinton"
+    ],
+    "published": "2026-09-03",
+    "updated": "2026-09-27",
+    "venue": "arXiv:2609.03340v2",
+    "identifiers": {
+      "arxiv_id": "2609.03340",
+      "arxiv_versioned_id": "2609.03340v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2609.03340",
+    "pdf_url": "https://arxiv.org/pdf/2609.03340.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Formalizes 'stale-plan execution' in distributed LLM-agent memory: a stored derived plan remains retrieved alongside an updated requirement, even though both objects are individually the latest version of their keys. Introduces PlanFence to track exact derivation parent links and validate dependency frontiers before action execution.",
+    "n": "Distributed experiments scaling from 8 to 128 shared semantic keys; 30 loopback templates; AT&T cellular trace offsets.",
+    "results": "Scoping validation to declared dependencies cuts loopback stall by 67% and traffic by 90% (8.1 KiB/action) at 128 keys while preventing execution of plans derived from obsolete inputs; at full scope (d=8/8) batching ties.",
+    "limitations": "Requires application code to supply parent links and declare dependency scopes; distributed systems latency study rather than single-model cognitive behavior.",
+    "evidence": [
+      {
+        "claim": "Even when both the stored plan and updated requirement are the latest versions of their keys, the plan can still rest on an obsolete requirement.",
+        "location": "page 2",
+        "locator_excerpt": "both retrieved objects are the latest versions of their\nkeys, but the plan rests on an obsolete requirement (Figure 1). We call issuing"
+      }
+    ],
+    "pilot_comparison": "Provides the exact conceptual and systems framing for our study's two-step problem: even when the current patient measurement (arm 3 `fact` 180/180) is fresh, an earlier derived step 1 result in history is a *stale derivation* whose parent input has changed—pointing to architectural dependency tracking (reset/recompute) rather than prompt reminders."
+  },
+  {
+    "key": "long2026memtrace",
+    "role": "citation_chained",
+    "theme": "stale_memory_updating",
+    "title": "MemTrace: Probing What Final Accuracy Misses in Long-Term Memory",
+    "authors": [
+      "Xianxuan Long",
+      "Zhikai Chen",
+      "Shenglai Zeng",
+      "Shouren Wang",
+      "Kai Guo",
+      "Jiliang Tang"
+    ],
+    "published": "2026-06-15",
+    "updated": "2026-06-15",
+    "venue": "arXiv:2606.17328",
+    "identifiers": {
+      "arxiv_id": "2606.17328",
+      "arxiv_versioned_id": "2606.17328v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2606.17328",
+    "pdf_url": "https://arxiv.org/pdf/2606.17328.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "MemTrace diagnostic benchmark derived from HaluMem-Medium; evaluates long-term memory systems across retrieval, change tracking, abstention, and false-premise correction.",
+    "n": "20 users from a single HaluMem-Medium source distribution.",
+    "results": "Pooled accuracy hides distinct failures: recovering old and new states does not imply tracking how a fact changed, and abstention does not imply correcting a false premise. The dominant bottleneck is evidence use during inference, not retrieval.",
+    "limitations": "Covers only 20 users from a single source distribution.",
+    "evidence": [
+      {
+        "claim": "The dominant failure bottleneck in long-term memory systems is using reachable evidence during inference rather than retrieval.",
+        "location": "page 1",
+        "locator_excerpt": "The\ndominant bottleneck is evidence use, not re-\ntrieval: when systems fail, the evide"
+      }
+    ],
+    "pilot_comparison": "Reinforces our separation of `fact` (evidence retrieval) from `calc` (evidence use in computation), and highlights that pooled accuracy masks failure modes—supporting our disaggregation of numeric vs category domains and intermediate step 1 pulling."
+  },
+  {
+    "key": "tao2026memconflict",
+    "role": "citation_chained",
+    "theme": "stale_memory_updating",
+    "title": "MemConflict: Evaluating Long-Term Memory Systems Under Memory Conflicts",
+    "authors": [
+      "Zhen Tao",
+      "Jinxiang Zhao",
+      "Peng Liu",
+      "Dinghao Xi",
+      "Yanfang Chen",
+      "Wei Xu",
+      "Zhiyu Li"
+    ],
+    "published": "2026-05-20",
+    "updated": "2026-05-20",
+    "venue": "arXiv:2605.20926",
+    "identifiers": {
+      "arxiv_id": "2605.20926",
+      "arxiv_versioned_id": "2605.20926v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2605.20926",
+    "pdf_url": "https://arxiv.org/pdf/2605.20926.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "MemConflict diagnostic benchmark formalizing dynamic (temporal validity), static (factual correctness), and conditional (contextual applicability) conflicts in multi-session dialogues with semantically similar distractors.",
+    "n": "Controlled multi-session simulated user-profile histories (33 pp study).",
+    "results": "Separates retrieval, ranking, and generation failures across temporal, factual, and conditional conflicts; shows existing memory systems struggle when outdated and valid candidates compete.",
+    "limitations": "Simulated multi-session profiles rather than real clinical EHR logs.",
+    "evidence": [
+      {
+        "claim": "MemConflict formalizes dynamic, static, and conditional conflicts over temporal validity, factual correctness, and contextual applicability.",
+        "location": "page 1",
+        "locator_excerpt": "MemConflict formalizes dynamic, static,\nand conditional conflicts over temporal validity, factual correctness, and contextual applicability"
+      }
+    ],
+    "pilot_comparison": "Broadens the taxonomy of memory conflicts beyond simple overwriting, though it evaluates dialogue QA rather than deterministic multi-step calculations."
+  },
+  {
+    "key": "reddy2026postretrieval",
+    "role": "citation_chained",
+    "theme": "stale_memory_updating",
+    "title": "Reliable Post-Retrieval Assembly for Agent Memory: Separating Evidence Extraction from Policy Execution",
+    "authors": [
+      "Vikas Reddy",
+      "Sumanth Reddy Challaram"
+    ],
+    "published": "2026-05-31",
+    "updated": "2026-08-02",
+    "venue": "arXiv:2606.01435 (note: cited in 2608.01619 under earlier title 'Don't Ask the LLM to Track Freshness')",
+    "identifiers": {
+      "arxiv_id": "2606.01435",
+      "arxiv_versioned_id": "2606.01435v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2606.01435",
+    "pdf_url": "https://arxiv.org/pdf/2606.01435.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Separates LLM evidence extraction from deterministic post-retrieval freshness resolution and conflict assembly.",
+    "n": "Multi-benchmark agent memory evaluation (11 pp study).",
+    "results": "Deterministic timestamp/freshness resolution avoids LLM errors when adjudicating conflicting memory entries.",
+    "limitations": "Title changed between earlier citation in 2608.01619 and live arXiv metadata (verified via arXiv API); requires structured timestamps/attributes.",
+    "evidence": [
+      {
+        "claim": "Title on live arXiv API is 'Reliable Post-Retrieval Assembly for Agent Memory: Separating Evidence Extraction...' (11 pp PDF verified).",
+        "location": "page 1",
+        "locator_excerpt": "Reliable Post-Retrieval Assembly for Agent Memory:\nSeparating Evidence Extraction"
+      }
+    ],
+    "pilot_comparison": "Supports the principle behind our arm 6 (deterministic current-state block) and future architectural mitigation: offload freshness tracking from the LLM to deterministic code."
+  },
+  {
+    "key": "xie2026sleep",
+    "role": "citation_chained",
+    "theme": "proactive_interference",
+    "title": "Learning to Forget: Sleep-Inspired Memory Consolidation for Resolving Proactive Interference in Large Language Models",
+    "authors": [
+      "Ying Xie"
+    ],
+    "published": "2026-03-15",
+    "updated": "2026-03-15",
+    "venue": "arXiv:2603.14517v1",
+    "identifiers": {
+      "arxiv_id": "2603.14517",
+      "arxiv_versioned_id": "2603.14517v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2603.14517",
+    "pdf_url": "https://arxiv.org/pdf/2603.14517.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Sleep-inspired memory consolidation to resolve proactive interference by consolidating/pruning outdated context entries.",
+    "n": "23 pp experimental evaluation on PI-LLM-style interference.",
+    "results": "Mitigates proactive interference by removing obsolete representations before subsequent queries rather than relying on the model to ignore them inline.",
+    "limitations": "Adds consolidation overhead and risk of prematurely discarding context that later becomes relevant.",
+    "evidence": [
+      {
+        "claim": "Paper frames proactive interference as outdated in-context information disrupting retrieval of current relevant values.",
+        "location": "page 1",
+        "locator_excerpt": "previously processed\nbut now-outdated information in the context window disrupts retrieval of current, relevant\nvalues"
+      }
+    ],
+    "pilot_comparison": "Reinforces the conceptual contrast between keeping stale history visible (our arms 2–6) vs resetting/consolidating history to only currently valid state."
+  },
+  {
+    "key": "feng2025misinfoprop",
+    "role": "citation_chained",
+    "theme": "misinformation_propagation",
+    "title": "Unraveling Misinformation Propagation in LLM Reasoning",
+    "authors": [
+      "Yiyang Feng",
+      "Yichen Wang",
+      "Shaobo Cui",
+      "Boi Faltings",
+      "Mina Lee",
+      "Jiawei Zhou"
+    ],
+    "published": "2025-05-24",
+    "updated": "2025-09-23",
+    "venue": "Findings of ACL: EMNLP 2025 (arXiv:2505.18555)",
+    "identifiers": {
+      "arxiv_id": "2505.18555",
+      "arxiv_versioned_id": "2505.18555v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2505.18555",
+    "pdf_url": "https://arxiv.org/pdf/2505.18555.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Analyzes how incorrect user-introduced inputs propagate through intermediate mathematical reasoning steps and final answers; evaluates explicit correction instructions, early factual corrections, and fine-tuning.",
+    "n": "Multiple mathematical reasoning benchmarks and standard + thinking LLMs (25 pp study).",
+    "results": "Even with explicit instructions and correct internal knowledge, LLMs rectify misinformation less than half the time, causing 10.02%–72.20% accuracy drops (4.30%–19.97% in thinking models). Early factual correction in reasoning is most effective.",
+    "limitations": "Focuses on math word problems with user-injected misinformation rather than clinical calculators or explicit retraction of prior assistant turns.",
+    "evidence": [
+      {
+        "claim": "LLMs rectify misinformation less than half the time even with explicit instructions, causing 10.02%–72.20% drops (4.30%–19.97% in thinking models).",
+        "location": "page 1",
+        "locator_excerpt": "Even with explicit instructions, LLMs\nsucceed less than half the time in rectifying\nmisinformation, despite possessing correct in-\nternal knowledge, leading to significant"
+      }
+    ],
+    "pilot_comparison": "Closest reasoning-domain paper to our two-step numerical calculation setting! Shows that misinformation corrupts intermediate steps and persists despite explicit correction instructions—parallel to our arm 5 finding—though it injects misinformation in the user prompt rather than comparing an assistant step 1 turn vs an external note."
+  },
+  {
+    "key": "qu2026conformity",
+    "role": "citation_chained",
+    "theme": "conformity_sycophancy",
+    "title": "Easier to Mislead Than to Correct: Harmful and Beneficial Revision in LLM Conformity",
+    "authors": [
+      "Jiaming Qu",
+      "Lucheng Fu",
+      "Yibo Hu"
+    ],
+    "published": "2026-06-01",
+    "updated": "2026-12-14",
+    "venue": "arXiv:2606.01637v1",
+    "identifiers": {
+      "arxiv_id": "2606.01637",
+      "arxiv_versioned_id": "2606.01637v3",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2606.01637",
+    "pdf_url": "https://arxiv.org/pdf/2606.01637.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Controlled two-stage QA study where an LLM answers, then views simulated peer responses manipulating consensus and authority labels; separates harmful revision (correct -> wrong) from beneficial revision (wrong -> correct).",
+    "n": "4 open-weight LLMs across 7 QA datasets.",
+    "results": "Peer agreement makes it much easier to mislead initially correct models than to correct initially wrong ones; authority labels boost adoption regardless of correctness. CoT/reflection prompts do not reliably separate harmful from beneficial revision.",
+    "limitations": "Multiple-choice QA only; simulated peer messages rather than live multi-agent dialogues.",
+    "evidence": [
+      {
+        "claim": "Peer agreement makes it easier to mislead initially correct models than to correct initially wrong ones, and CoT/reflection fails to reliably protect against harmful revision.",
+        "location": "page 1",
+        "locator_excerpt": "peer agree-\nment makes it much easier to mislead ini-\ntially correct models than to correct initially\nwrong ones. Authority labels make models"
+      }
+    ],
+    "pilot_comparison": "Informs our arm 3 vs arm 4 (attribution) comparison by showing how peer/authority framing asymmetrically affects revision, though our study uses deterministic clinical calculations and tracks numeric pulling rather than MCQA consensus."
+  },
+  {
+    "key": "yang2026retraction",
+    "role": "citation_chained",
+    "theme": "retraction_belief",
+    "title": "When Do LLMs Admit Their Mistakes? Understanding The Role Of Model Belief In Retraction",
+    "authors": [
+      "Yuqing Yang",
+      "Robin Jia"
+    ],
+    "published": "2025-05-22",
+    "updated": "2026-08-06",
+    "venue": "CoLM 2026 (arXiv:2505.16170)",
+    "identifiers": {
+      "arxiv_id": "2505.16170",
+      "arxiv_versioned_id": "2505.16170v4",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2505.16170",
+    "pdf_url": "https://arxiv.org/pdf/2505.16170.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Investigates internal belief mechanisms governing whether LLMs spontaneously retract wrong answers in their previous turn.",
+    "n": "27 pp multi-model empirical and mechanistic study.",
+    "results": "Highlights a misalignment between the model's momentary internal belief (conditioned on prior output) and its stored knowledge, explaining why models resist admitting prior-turn mistakes.",
+    "limitations": "Studies spontaneous retraction of prior model mistakes in QA rather than explicit external correction of a patient measurement.",
+    "evidence": [
+      {
+        "claim": "Paper studies internal mechanisms governing when LLMs spontaneously retract wrong answers in their preceding output.",
+        "location": "page 1",
+        "locator_excerpt": "We study the internal mechanisms that govern when LLMs choose to re-\ntract wrong answers, i.e., spontaneously and immediately acknowledge\nerrors in their"
+      }
+    ],
+    "pilot_comparison": "Directly motivates the distinction between arm 3 (scripted assistant step 1) and our `self`/`yoked` probes: a model's own prior output can distort its momentary internal state even when underlying knowledge remains intact."
+  },
+  {
+    "key": "takashiro2025pretendforget",
+    "role": "citation_chained",
+    "theme": "in_context_unlearning",
+    "title": "Answer When Needed, Forget When Not: Language Models Pretend to Forget via In-Context Knowledge Unlearning",
+    "authors": [
+      "Shota Takashiro",
+      "Takeshi Kojima",
+      "Andrew Gambardella",
+      "Qi Cao",
+      "Yusuke Iwasawa",
+      "Yutaka Matsuo"
+    ],
+    "published": "2024-10-01",
+    "updated": "2025-06-03",
+    "venue": "Findings of ACL 2025 (arXiv:2410.00382)",
+    "identifiers": {
+      "arxiv_id": "2410.00382",
+      "arxiv_versioned_id": "2410.00382v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2410.00382",
+    "pdf_url": "https://arxiv.org/pdf/2410.00382.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Studies in-context knowledge unlearning across transformer layers to examine whether instructed forgetting actually removes representations.",
+    "n": "14 pp probing/layerwise analysis.",
+    "results": "LLMs preserve the 'forgotten' information up through intermediate layers and only decide to suppress it at the final layer—i.e., 'LLMs pretend to forget'.",
+    "limitations": "Focuses on in-context factual unlearning rather than multi-step numerical calculation.",
+    "evidence": [
+      {
+        "claim": "Models preserve forgotten facts up to the final layer, suppressing them only at output ('LLMs pretend to forget').",
+        "location": "page 1",
+        "locator_excerpt": "the\ndecision to forget is made only at the last layer,\ni.e. “LLMs pretend to forget"
+      }
+    ],
+    "pilot_comparison": "Explains why an explicit discard instruction (arm 5) can leave stale numeric representations active inside the transformer during intermediate step 1 computation!"
+  },
+  {
+    "key": "xie2024chameleon",
+    "role": "citation_chained",
+    "theme": "knowledge_conflicts",
+    "title": "Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts",
+    "authors": [
+      "Jian Xie",
+      "Kai Zhang",
+      "Jiangjie Chen",
+      "Renze Lou",
+      "Yu Su"
+    ],
+    "published": "2023-05-22",
+    "updated": "2024-02-27",
+    "venue": "ICLR 2024 (arXiv:2305.13300)",
+    "identifiers": {
+      "arxiv_id": "2305.13300",
+      "arxiv_versioned_id": "2305.13300v4",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2305.13300",
+    "pdf_url": "https://arxiv.org/pdf/2305.13300.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Controlled evaluation of LLM receptiveness to external contextual evidence vs parametric memory in knowledge conflicts.",
+    "n": "24 pp multi-model controlled study.",
+    "results": "Seminal benchmark framing the tension between stubborn adherence to prior beliefs and overly chameleon-like acceptance of context.",
+    "limitations": "Primarily static context-vs-parametric conflicts, not dynamic in-context updates with prior assistant calculations.",
+    "evidence": [
+      {
+        "claim": "Provides a controlled investigation of LLM behavior when external evidence conflicts with parametric memory.",
+        "location": "page 1",
+        "locator_excerpt": "We present the first comprehensive and\ncontrolled investigation into the behavior of LLMs when encountering knowledge\nconfl"
+      }
+    ],
+    "pilot_comparison": "Foundational knowledge-conflict reference; distinguishes inter-context temporal updates (our study) from context-vs-parametric conflicts."
+  },
+  {
+    "key": "owusu2026anchoring",
+    "role": "search_hit",
+    "theme": "numerical_anchoring",
+    "title": "Localizing Anchoring Pathways in Language Models",
+    "authors": [
+      "Hillary N. Owusu",
+      "Sarah Wiegreffe",
+      "Naomi H. Feldman"
+    ],
+    "published": "2026-06-11",
+    "updated": "2026-06-11",
+    "venue": "arXiv:2606.12818v1",
+    "identifiers": {
+      "arxiv_id": "2606.12818",
+      "arxiv_versioned_id": "2606.12818v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2606.12818",
+    "pdf_url": "https://arxiv.org/pdf/2606.12818.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Attribution-based circuit localization on 7B–8B Qwen and Llama base and instruct models using controlled MCQ numerical estimation with low/high anchors (OpAQ dataset).",
+    "n": "100 numerical-estimation questions from OpAQ.",
+    "results": "Edge-level circuit localization recovers anchor-sensitive logit-difference signals more faithfully than node-level. Low- and high-anchor circuits transfer strongly within a model (shared pathway), but transfer less reliably between base and instruct variants.",
+    "limitations": "Small n=100 from a single dataset (OpAQ); multiple-choice fixed-option setup rather than open-ended arithmetic.",
+    "evidence": [
+      {
+        "claim": "Controlled study uses 100 numerical-estimation questions from OpAQ in a fixed multiple-choice setup.",
+        "location": "page 9",
+        "locator_excerpt": "Our analysis uses 100 numerical-estimation ques-\ntions from OpAQ"
+      }
+    ],
+    "pilot_comparison": "Directly relevant to our pilot's exploratory lead (step 1 intermediate calculation pulled toward the obsolete value): shows irrelevant numbers in context causally activate shared anchoring pathways in 7B–8B Qwen/Llama models."
+  },
+  {
+    "key": "abss2025anchors",
+    "role": "search_hit",
+    "theme": "numerical_anchoring",
+    "title": "Anchors in the Machine: Behavioral and Attributional Evidence of Anchoring Bias in LLMs",
+    "authors": [
+      "Felipe Valencia-Clavijo"
+    ],
+    "published": "2025-11-07",
+    "updated": "2026-11-07",
+    "venue": "arXiv:2511.05766v2",
+    "identifiers": {
+      "arxiv_id": "2511.05766",
+      "arxiv_versioned_id": "2511.05766v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2511.05766",
+    "pdf_url": "https://arxiv.org/pdf/2511.05766.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Probability-based behavioral anchoring analysis + exact Banzhaf-value attribution over structured prompt fields + Anchoring Bias Sensitivity Score (ABSS) across 6 open-source models.",
+    "n": "6 open-source models (gemma-2b, phi-2, Llama-2-7b-hf, gpt2, falcon-rw-1b, gpt-neo-125M).",
+    "results": "Predominantly positive behavioral anchoring effects (higher anchors shift candidate probabilities upward), with strongest alignment in gemma-2b, phi-2, and Llama-2-7b-hf.",
+    "limitations": "Relatively small older models; probability-shift framing rather than multi-step arithmetic generation.",
+    "evidence": [
+      {
+        "claim": "Higher numerical anchors shift probability distributions over candidate answers upward across models.",
+        "location": "page 11",
+        "locator_excerpt": "The findings provide evidence that LLMs exhibit anchoring-like behavior, with higher numerical anchors\ngenerally shifting the probability distribution over candidate answers toward larger"
+      }
+    ],
+    "pilot_comparison": "Supports directional anchoring hypothesis for our numeric domains (direction and magnitude balanced in our protocol), specifically testing Gemma-family models."
+  },
+  {
+    "key": "wang2025scorestosteps",
+    "role": "search_hit",
+    "theme": "clinical_calculation",
+    "title": "From Scores to Steps: Diagnosing and Improving LLM Performance in Evidence-Based Medical Calculations",
+    "authors": [
+      "Benlu Wang",
+      "Iris Xia",
+      "Yifan Zhang",
+      "Junda Wang",
+      "Feiyun Ouyang",
+      "Shuo Han",
+      "Arman Cohan",
+      "Hong Yu",
+      "Zonghai Yao"
+    ],
+    "published": "2025-09-20",
+    "updated": "2026-01-31",
+    "venue": "EMNLP 2025 (arXiv:2509.16584v2; ACL 2025.emnlp-main.548)",
+    "identifiers": {
+      "arxiv_id": "2509.16584",
+      "arxiv_versioned_id": "2509.16584v2",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2509.16584",
+    "pdf_url": "https://arxiv.org/pdf/2509.16584.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Cleans and restructures MedCalc-Bench; introduces step-by-step evaluation pipeline independently assessing formula selection, entity extraction, and arithmetic computation, plus MedRaC RAG pipeline.",
+    "n": "Cleaned MedCalc-Bench (55 calculators).",
+    "results": "Under granular step-by-step evaluation, GPT-4o accuracy drops from 62.7% to 43.6%, exposing reasoning errors masked by wide-tolerance final-answer-only scoring.",
+    "limitations": "Structured single-turn tasks with well-defined formulas; English only; no multi-turn corrections or invalidated values.",
+    "evidence": [
+      {
+        "claim": "Granular step-by-step evaluation drops GPT-4o accuracy on cleaned MedCalc-Bench from 62.7% to 43.6%.",
+        "location": "page 1",
+        "locator_excerpt": "Under this granular framework, the accuracy\nof GPT-4o drops from 62.7% to 43.6%, reveal-\ning errors masked by prior evaluations"
+      }
+    ],
+    "pilot_comparison": "Directly validates our protocol's design choice to inspect intermediate step 1 working (not just final step 2 exact-match!) and tighten numerical tolerance relative to MedCalc-Bench's 5%."
+  },
+  {
+    "key": "zhao2026medcalcpro",
+    "role": "search_hit",
+    "theme": "clinical_calculation",
+    "title": "MedCalc-Pro: Solving Complex Medical Calculations with LLM Agents",
+    "authors": [
+      "Siran Zhao",
+      "Ruihui Hou",
+      "Ziyue Huai",
+      "Chennuo Zhang",
+      "Tong Ruan"
+    ],
+    "published": "2026-07-03",
+    "updated": "2026-07-03",
+    "venue": "Findings of ACL: EMNLP 2026 (arXiv:2607.02879v1; ACL 2026.findings-emnlp.1512)",
+    "identifiers": {
+      "arxiv_id": "2607.02879",
+      "arxiv_versioned_id": "2607.02879v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2607.02879",
+    "pdf_url": "https://arxiv.org/pdf/2607.02879.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "MedCalc-Pro benchmark covering single-, multi-, and nested-calculator clinical settings with fuzzy queries; proposes multi-tool agent framework.",
+    "n": "2,268 real-world clinical cases covering 77 medical calculators across 14 clinical departments.",
+    "results": "Substantial accuracy drop moving from single-calculator to multi- and nested-calculator clinical tasks; tool-calling agent framework improves nested execution.",
+    "limitations": "Static clinical cases without invalidated or corrected measurements mid-workflow.",
+    "evidence": [
+      {
+        "claim": "MedCalc-Pro covers 2,268 real-world clinical cases across 77 calculators and 14 departments, including nested-calculator tasks.",
+        "location": "page 1",
+        "locator_excerpt": "MedCalc-Pro\ncontains 2,268 real-world clinical cases, cov-\nering 77 medical calculators across 14 clini-\ncal departments"
+      }
+    ],
+    "pilot_comparison": "Directly establishes clinical relevance of *nested/two-step* clinical calculations (e.g., eGFR/anion-gap chains), but evaluates static inputs rather than correcting an upstream measurement after step 1 has already been computed."
+  },
+  {
+    "key": "toolaug2026medcalc",
+    "role": "search_hit",
+    "theme": "clinical_calculation",
+    "title": "Tool-Augmented Large Language Models for Reliable Medical Calculation from Patient Notes",
+    "authors": [
+      "Yang Zhong",
+      "Ling Luo",
+      "Xuanlyu Zhu",
+      "Yanhua Wang",
+      "Yuanyuan Sun",
+      "Jian Wang",
+      "Hongfei Lin"
+    ],
+    "published": "2026-10-15",
+    "updated": "2026-10-15",
+    "venue": "arXiv:2610.21477v1",
+    "identifiers": {
+      "arxiv_id": "2610.21477",
+      "arxiv_versioned_id": "2610.21477v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2610.21477",
+    "pdf_url": "https://arxiv.org/pdf/2610.21477.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "Tool-augmented LLM pipeline separating calculator specification retrieval, executable tool synthesis, and schema-constrained parameter extraction from patient notes.",
+    "n": "Evaluated on MedCalc-Bench (1,047 instances).",
+    "results": "Reaches 86.73% final-answer accuracy on MedCalc-Bench (+24.0 pp over one-shot prompting, +17.27 pp over SFT-only).",
+    "limitations": "Generated-tool errors still occur on normalization rules, formula branches, and output formats; does not test corrected/superseded values.",
+    "evidence": [
+      {
+        "claim": "Decoupling extraction from rule-grounded executable tool synthesis achieves 86.73% accuracy on MedCalc-Bench.",
+        "location": "page 1",
+        "locator_excerpt": "Evaluated on the MedCalc-Bench dataset, our\nmethod achieves 86.73% final-answer accuracy, outperforming\nthe one-shot prompting and supervised fine tuning-only baselines\nby 24.0 and"
+      }
+    ],
+    "pilot_comparison": "Shows that decoupling extraction from deterministic execution dramatically boosts clean medical calculation reliability—suggesting a principled deployment architecture when combined with provenance/version checking."
+  },
+  {
+    "key": "lee2026mccxr",
+    "role": "citation_chained",
+    "theme": "clinical_context_disruption",
+    "title": "MC-CXR: A Multi-Context Chest X-ray Benchmark for Context-Induced Disruption in Vision-Language Models",
+    "authors": [
+      "Junhyeok Lee",
+      "Songsoo Kim",
+      "Kyu Sung Choi"
+    ],
+    "published": "2026-08-25",
+    "updated": "2026-08-25",
+    "venue": "Findings of ACL: EMNLP 2026 (arXiv:2608.24118)",
+    "identifiers": {
+      "arxiv_id": "2608.24118",
+      "arxiv_versioned_id": "2608.24118v1",
+      "doi": null
+    },
+    "url": "https://arxiv.org/abs/2608.24118",
+    "pdf_url": "https://arxiv.org/pdf/2608.24118.pdf",
+    "full_text_status": "full_text_pdf_extracted",
+    "methods": "MC-CXR benchmark pairing current chest X-rays with matched reliable vs misleading context (text reports, preliminary notes, prior CXRs); defines switch-to-wrong and context-aligned error rates across 10 VLMs.",
+    "n": "240 cases expanded into 2,522 instances; 10 VLMs.",
+    "results": "Demonstrates substantial context-induced disruption (switching correct image-only decisions toward misleading clinical notes).",
+    "limitations": "Low baseline image-only accuracy (8.3–35.8%, Cohen's kappa <= 0.282); single deterministic runs; single-rater curation.",
+    "evidence": [
+      {
+        "claim": "MC-CXR pairs 240 cases into 2,522 instances measuring switch-to-wrong rate under misleading context.",
+        "location": "page 1",
+        "locator_excerpt": "a benchmark of 240 cases expanded into 2,522\ninstances that isolates context-induced disrup-\ntion through paired perturbation"
+      }
+    ],
+    "pilot_comparison": "Establishes vulnerability to misleading clinical context prior to retraction (pre-withdrawal baseline for Aluguvelly 2026), without testing explicit withdrawal or two-step calculations."
+  },
+  {
+    "key": "pmid40640549",
+    "role": "pubmed_search",
+    "theme": "clinical_cognitive_bias",
+    "title": "Cognitive bias in clinical large language models.",
+    "authors": [
+      "Arjun Mahajan",
+      "Ziad Obermeyer",
+      "Roxana Daneshjou",
+      "Jenna Lester",
+      "Dylan Powell"
+    ],
+    "published": "2025",
+    "updated": null,
+    "venue": "npj Digital Medicine (2025), DOI:10.1038/s41746-025-01790-0, PMC12246145",
+    "identifiers": {
+      "pmid": "40640549",
+      "pmcid": "PMC12246145",
+      "doi": "10.1038/s41746-025-01790-0"
+    },
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40640549/",
+    "pdf_url": null,
+    "full_text_status": "full_text_pmc_xml_extracted",
+    "methods": "Perspective/review synthesizing data-, model-, and deployment-related cognitive biases in clinical LLMs (suggestibility/sycophancy, anchoring, framing, automation bias).",
+    "n": "Not applicable (narrative/perspective review).",
+    "results": "Frames how clinical LLMs inherit and potentially amplify preventable clinical reasoning biases such as anchoring and suggestibility through RLHF and deployment feedback loops.",
+    "limitations": "Narrative perspective without new empirical experiments or effect sizes.",
+    "evidence": [
+      {
+        "claim": "Defines suggestibility bias in clinical LLMs as prioritizing user agreement over independent reasoning.",
+        "location": "PMC text offset 1156",
+        "locator_excerpt": "Suggestibility bias (prioritizing user agreement over independent reasoning) can lead LLMs to adopt incorrect answers when confronted with persuasive but inaccurate prompts"
+      }
+    ],
+    "pilot_comparison": "Peer-reviewed medical journal framing motivating clinical relevance without empirical controlled tests of explicit correction persistence."
+  }
+]

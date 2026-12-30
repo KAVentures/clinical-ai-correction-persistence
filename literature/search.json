@@ -1,0 +1,252 @@
+[
+  {
+    "database": "arXiv",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "all:\"stale\" AND (all:\"LLM\" OR all:\"language model\") AND (all:\"update\" OR all:\"supersede\" OR all:\"outdated\")",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22stale%22+AND+%28all%3A%22LLM%22+OR+all%3A%22language+model%22%29+AND+%28all%3A%22update%22+OR+all%3A%22supersede%22+OR+all%3A%22outdated%22%29&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+    "status": "ok",
+    "total_results": 194,
+    "returned": 15
+  },
+  {
+    "database": "arXiv",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "all:\"clinical calculation\" OR all:\"medical calculator\" AND (all:\"LLM\" OR all:\"language model\")",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22clinical+calculation%22+OR+all%3A%22medical+calculator%22+AND+%28all%3A%22LLM%22+OR+all%3A%22language+model%22%29&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+    "status": "ok",
+    "total_results": 19,
+    "returned": 15
+  },
+  {
+    "database": "arXiv",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "all:\"evidence withdrawal\" OR all:\"retraction\" OR all:\"invalidated\" AND (all:\"LLM\" OR all:\"language model\")",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22evidence+withdrawal%22+OR+all%3A%22retraction%22+OR+all%3A%22invalidated%22+AND+%28all%3A%22LLM%22+OR+all%3A%22language+model%22%29&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+    "status": "ok",
+    "total_results": 3010,
+    "returned": 15
+  },
+  {
+    "database": "arXiv",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "all:\"multi-turn\" AND (all:\"correction\" OR all:\"update\") AND (all:\"arithmetic\" OR all:\"calculation\" OR all:\"numerical\") AND (all:\"LLM\" OR all:\"language model\")",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22multi-turn%22+AND+%28all%3A%22correction%22+OR+all%3A%22update%22%29+AND+%28all%3A%22arithmetic%22+OR+all%3A%22calculation%22+OR+all%3A%22numerical%22%29+AND+%28all%3A%22LLM%22+OR+all%3A%22language+model%22%29&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+    "status": "ok",
+    "total_results": 15,
+    "returned": 15
+  },
+  {
+    "database": "arXiv",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "all:\"proactive interference\" AND (all:\"LLM\" OR all:\"language model\")",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22proactive+interference%22+AND+%28all%3A%22LLM%22+OR+all%3A%22language+model%22%29&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+    "status": "ok",
+    "total_results": 5,
+    "returned": 5
+  },
+  {
+    "database": "arXiv",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "all:\"anchoring\" AND (all:\"numerical\" OR all:\"calculation\" OR all:\"clinical\") AND (all:\"LLM\" OR all:\"language model\")",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22anchoring%22+AND+%28all%3A%22numerical%22+OR+all%3A%22calculation%22+OR+all%3A%22clinical%22%29+AND+%28all%3A%22LLM%22+OR+all%3A%22language+model%22%29&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+    "status": "ok",
+    "total_results": 231,
+    "returned": 15
+  },
+  {
+    "database": "PubMed",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "(\"large language model\"[Title/Abstract] OR \"LLM\"[Title/Abstract]) AND (\"medical calculator\"[Title/Abstract] OR \"clinical calculator\"[Title/Abstract] OR \"clinical calculation\"[Title/Abstract])",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5BTitle%2FAbstract%5D+OR+%22LLM%22%5BTitle%2FAbstract%5D%29+AND+%28%22medical+calculator%22%5BTitle%2FAbstract%5D+OR+%22clinical+calculator%22%5BTitle%2FAbstract%5D+OR+%22clinical+calculation%22%5BTitle%2FAbstract%5D%29&retmax=15&retmode=json&sort=relevance",
+    "status": "ok",
+    "total_results": 1,
+    "returned": 1
+  },
+  {
+    "database": "PubMed",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "(\"large language model\"[Title/Abstract] OR \"LLM\"[Title/Abstract]) AND (\"correction\"[Title/Abstract] OR \"updated\"[Title/Abstract] OR \"outdated\"[Title/Abstract] OR \"superseded\"[Title/Abstract]) AND (\"clinical\"[Title/Abstract] OR \"medical\"[Title/Abstract])",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5BTitle%2FAbstract%5D+OR+%22LLM%22%5BTitle%2FAbstract%5D%29+AND+%28%22correction%22%5BTitle%2FAbstract%5D+OR+%22updated%22%5BTitle%2FAbstract%5D+OR+%22outdated%22%5BTitle%2FAbstract%5D+OR+%22superseded%22%5BTitle%2FAbstract%5D%29+AND+%28%22clinical%22%5BTitle%2FAbstract%5D+OR+%22medical%22%5BTitle%2FAbstract%5D%29&retmax=15&retmode=json&sort=relevance",
+    "status": "ok",
+    "total_results": 318,
+    "returned": 15
+  },
+  {
+    "database": "PubMed",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "(\"large language model\"[Title/Abstract] OR \"LLM\"[Title/Abstract]) AND (\"anchoring bias\"[Title/Abstract] OR \"cognitive bias\"[Title/Abstract] OR \"sycophancy\"[Title/Abstract]) AND (\"clinical\"[Title/Abstract] OR \"medical\"[Title/Abstract])",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22large+language+model%22%5BTitle%2FAbstract%5D+OR+%22LLM%22%5BTitle%2FAbstract%5D%29+AND+%28%22anchoring+bias%22%5BTitle%2FAbstract%5D+OR+%22cognitive+bias%22%5BTitle%2FAbstract%5D+OR+%22sycophancy%22%5BTitle%2FAbstract%5D%29+AND+%28%22clinical%22%5BTitle%2FAbstract%5D+OR+%22medical%22%5BTitle%2FAbstract%5D%29&retmax=15&retmode=json&sort=relevance",
+    "status": "ok",
+    "total_results": 33,
+    "returned": 15
+  },
+  {
+    "database": "PubMed",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "(\"continued influence effect\"[Title/Abstract] OR \"belief updating\"[Title/Abstract]) AND (\"language model\"[Title/Abstract] OR \"retraction\"[Title/Abstract])",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22continued+influence+effect%22%5BTitle%2FAbstract%5D+OR+%22belief+updating%22%5BTitle%2FAbstract%5D%29+AND+%28%22language+model%22%5BTitle%2FAbstract%5D+OR+%22retraction%22%5BTitle%2FAbstract%5D%29&retmax=15&retmode=json&sort=relevance",
+    "status": "ok",
+    "total_results": 23,
+    "returned": 15
+  },
+  {
+    "database": "Crossref",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "large language models medical calculators clinical calculation",
+    "url": "https://api.crossref.org/works?query=large+language+models+medical+calculators+clinical+calculation&rows=12&sort=relevance",
+    "status": "failed",
+    "total_results": null,
+    "returned": 0,
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "database": "Crossref",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "stale memory outdated information large language model update failure",
+    "url": "https://api.crossref.org/works?query=stale+memory+outdated+information+large+language+model+update+failure&rows=12&sort=relevance",
+    "status": "failed",
+    "total_results": null,
+    "returned": 0,
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "database": "Crossref",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "continued influence effect misinformation retraction language model",
+    "url": "https://api.crossref.org/works?query=continued+influence+effect+misinformation+retraction+language+model&rows=12&sort=relevance",
+    "status": "failed",
+    "total_results": null,
+    "returned": 0,
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "database": "Crossref",
+    "date": "2026-12-30T16:47:05Z",
+    "query": "numerical anchoring multi-turn correction large language model",
+    "url": "https://api.crossref.org/works?query=numerical+anchoring+multi-turn+correction+large+language+model&rows=12&sort=relevance",
+    "status": "failed",
+    "total_results": null,
+    "returned": 0,
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "database": "ACL Anthology",
+    "date": "2026-12-30",
+    "url": "https://aclanthology.org/anthology.bib.gz",
+    "regex": "proactive interference|stale memor|belief revision|knowledge conflicts?|medical calculat|clinical numerical|outdated information",
+    "returned": 47,
+    "titles": [
+      "title = \"Cross Lingual Transfer in {T}ulu Legal Comprehension: Script-Dependent Improvement and {RAG}-Induced Knowledge Conflict\",",
+      "title = \"When Retrieval Hurts: Evidence Utilization, Script Fidelity, and Knowledge Conflicts in Multilingual {RAG}\",",
+      "title = \"Does {RAG} Know When Retrieval Is Wrong? Diagnosing Context Compliance under Knowledge Conflict\",",
+      "title = \"When Tools Hurt {LLM} Reasoning: State-Dependent Belief Revision under External Evidence\",",
+      "title = \"Same Semantics, Different Outcome: On the Modality Robustness of Multimodal {LLM}s under Knowledge Conflict\",",
+      "title = \"{M}ed{C}alc-Pro: Solving Complex Medical Calculations with {LLM} Agents\",",
+      "title = \"Vision-Default, Prior-Override: Causal Mechanisms of Perception-Knowledge Conflict in Vision-Language Models\",",
+      "title = \"Accurate but Not Humble: Evaluating Epistemic Humility in {LLM} Agents under Knowledge Conflict\",",
+      "title = \"Diagnosing Knowledge Conflict in Multimodal Long-Chain Reasoning\",",
+      "title = \"When Facts Change: Temporal Knowledge Conflict Resolution in {LLM}s\",",
+      "title = \"Data Augmentation for Improving Contextual Faithfulness Under Knowledge Conflict\",",
+      "title = \"{C}o{R}ect: Context-Aware Logit Contrast for Hidden State Rectification to Resolve Knowledge Conflicts\",",
+      "title = \"Key Path Identification for Resolving Knowledge Conflicts via {SAE}-based Steering\",",
+      "title = \"Large Language Models in Resolving Contextual Knowledge Conflicts\",",
+      "title = \"{TRIAD}: A Three-Axis Framework for Knowledge Conflict Resolution in {RAG}\",",
+      "title = \"Format as Nuisance: Intervention-Inspired Cross-Format Distillation for Knowledge Conflicts\",",
+      "title = \"{M}ed{MCP}-Calc: Benchmarking {LLM}s for Realistic Medical Calculator Scenarios via {MCP} Integration\",",
+      "title = \"When Seeing Overrides Knowing: Disentangling Knowledge Conflicts in Vision-Language Models\",",
+      "title = \"Whose Facts Win? {LLM} Source Preferences under Knowledge Conflicts\",",
+      "title = \"Disentangling Reasoning Logic to Resolve Explicit Knowledge Conflicts\",",
+      "title = \"Debate-of-Thoughts: Resolving Knowledge Conflicts in {LLM}s Through Internal Deliberation\",",
+      "title = \"Evaluating Large Reasoning Models on Belief Revision\",",
+      "title = \"{M}e{NT}i: Bridging Medical Calculator and {LLM} Agent with Nested Tool Calling\",",
+      "title = \"Context Copying Modulation: The Role of Entropy Neurons in Managing Parametric and Contextual Knowledge Conflicts\",",
+      "title = \"{C}o{C}o{A}: Confidence- and Context-Aware Adaptive Decoding for Resolving Knowledge Conflicts in Large Language Models\",",
+      "title = \"From Scores to Steps: Diagnosing and Improving {LLM} Performance in Evidence-Based Medical Calculations\",",
+      "title = \"{CM}ed{C}alc-Bench: A Fine-Grained Benchmark for {C}hinese Medical Calculations in {LLM}\",",
+      "title = \"Is Cognition Consistent with Perception? Assessing and Mitigating Multimodal Knowledge Conflicts in Document Understanding\",",
+      "title = \"{H}o{H}: A Dynamic Benchmark for Evaluating the Impact of Outdated Information on Retrieval-Augmented Generation\",",
+      "title = \"Insight Over Sight: Exploring the Vision-Knowledge Conflicts in Multimodal {LLM}s\",",
+      "title = \"Micro-Act: Mitigate Knowledge Conflict in Question Answering via Actionable Self-Reasoning\",",
+      "title = \"Astute {RAG}: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models\",",
+      "title = \"Belief revision and formation in grammar: The {J}apanese inferential evidential `no'\",",
+      "title = \"Tug-of-War between Knowledge: Exploring and Resolving Knowledge Conflicts in Retrieval-Augmented Language Models\",",
+      "title = \"Getting Sick After Seeing a Doctor? Diagnosing and Mitigating Knowledge Conflicts in Event Temporal Reasoning\",",
+      "title = \"Who{'}s Who: Large Language Models Meet Knowledge Conflicts in Practice\",",
+      "title = \"{DYNAMICQA}: Tracing Internal Knowledge Conflicts in Language Models\",",
+      "title = \"Cutting Off the Head Ends the Conflict: A Mechanism for Interpreting and Mitigating Knowledge Conflicts in Language Models\",",
+      "title = \"Discerning and Resolving Knowledge Conflicts through Adaptive Decoding with Contextual Information-Entropy Constraint\",",
+      "title = \"Knowledge Conflicts for {LLM}s: A Survey\",",
+      "title = \"Belief Revision: The Adaptability of Large Language Models Reasoning\",",
+      "title = \"Adaptive Question Answering: Enhancing Language Model Proficiency for Addressing Knowledge Conflicts with Source Citations\",",
+      "title = \"Blinded by Generated Contexts: How Language Models Merge Generated and Retrieved Contexts When Knowledge Conflicts?\",",
+      "title = \"Rich Knowledge Sources Bring Complex Knowledge Conflicts: Recalibrating Models to Reflect Conflicting Evidence\",",
+      "title = \"Belief Revision Based Caption Re-ranker with Visual Semantic Information\",",
+      "title = \"Entity-Based Knowledge Conflicts in Question Answering\",",
+      "title = \"Reference in Dialogues and Shared Belief Revision\","
+    ]
+  },
+  {
+    "database": "Crossref",
+    "date": "2026-12-30",
+    "query": "query.bibliographic=clinical calculation large language model",
+    "hits": [
+      {
+        "title": [
+          "From Computation to Adjudication: Evaluating Large Language Model Judges on Mathematical Reasoning and Precision Calculation"
+        ],
+        "DOI": "10.31219/osf.io/8y3km"
+      },
+      {
+        "title": [
+          "Evaluating human–large language model interaction in clinical prediction rule calculation: a study of four pediatric trauma rules (Preprint)"
+        ],
+        "DOI": "10.2196/preprints.109370"
+      },
+      {
+        "title": [
+          "Constraint-Aware Self-Improving Large Language Model for Clinical Role Model Generation"
+        ],
+        "DOI": "10.2139/ssrn.5642250"
+      },
+      {
+        "title": [
+          "Whole Genome Sequencing-based digital twin as a clinical decision support system: in-born disease risks and pharmacogenomics with Large Language Model"
+        ],
+        "DOI": "10.14293/gof.23.09"
+      },
+      {
+        "title": [
+          "CLEVER: Clinical Large Language Model Evaluationby Expert Review"
+        ],
+        "DOI": "10.21203/rs.3.rs-6883531/v1"
+      },
+      {
+        "DOI": "10.58275/aha.26post1549354.pc.gr.248561"
+      },
+      {
+        "title": [
+          "Beyond Model Choice: A Harness-Centered Framework for Designing Clinical Large Language Model Agents (Preprint)"
+        ],
+        "DOI": "10.2196/preprints.101269"
+      },
+      {
+        "title": [
+          "Leveraging Language Model, Crystal Structure Prediction and First-Principles Calculation for Material Design"
+        ],
+        "DOI": "10.1021/acs.jcim.5c00876.s001"
+      },
+      {
+        "title": [
+          "Review for \"Large Language Model developments\""
+        ],
+        "DOI": "10.1098/rsos.252099/v2/review1"
+      },
+      {
+        "title": [
+          "Review for \"Large Language Model developments\""
+        ],
+        "DOI": "10.1098/rsos.252099/v1/review1"
+      }
+    ]
+  }
+]
