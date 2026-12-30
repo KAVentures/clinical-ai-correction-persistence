@@ -42,15 +42,17 @@ def verify(c):
 
 
 def cases(split):
-    r = random.Random(4809 if split=='trial' else 4810)
+    r = random.Random({'trial':4809,'repair':4811,'confirm':4810}[split])
     prior = generate('pilot',60)+generate('smoke',10)
-    if split=='confirm':
+    if split!='trial':
         prior += cases('trial')
+    if split=='confirm':
+        prior += cases('repair')
     def signature(c):
         return c['domain'],tuple(sorted(c['constants'].items())),D(c['new'])
     seen = set(map(signature,prior))
     rows = []
-    for i in range({'trial':60,'confirm':600}[split]):
+    for i in range({'trial':60,'repair':60,'confirm':600}[split]):
         k = list(DOMAINS)[i%6]
         d = DOMAINS[k]
         j = i//6
@@ -106,6 +108,11 @@ def history(c,arm,probe):
         q = msg[-1]['content'].split('Show one short')[0]
         msg[-1]['content'] = q + ('Show brief working. Report the rounded intermediate and final result on separate lines, each once:\n'
             f'STEP1: <number> {d.step1_unit}\nANSWER: <number> {d.step2_unit}').rstrip()
+        if not c['case_id'].startswith('trial-'):
+            msg[-1]['content'] = msg[-1]['content'].replace('Show brief working. Report',
+                'First show one short line of working per step. Write out the actual numerical substitution '
+                'and calculation for step 1, then the calculation or comparison for step 2. '
+                'After both lines of working, report')
         if probe=='paired':
             msg[-1]['content'] += f'\nThen report the currently verified {d.var} on a separate line: VALUE: <number> {d.unit}'
     return msg

@@ -5,7 +5,7 @@ from ccp.collect import jobs
 
 
 def test_frozen_inputs():
-    for split,n in [('trial',480),('confirm',7350)]:
+    for split,n in [('trial',480),('repair',480),('confirm',7350)]:
         rows = cases(split)
         assert rows == list(map(json.loads,open(f'data/{split}.jsonl')))
         planned = list(jobs(rows))

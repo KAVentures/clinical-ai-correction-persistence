@@ -39,7 +39,7 @@ def main(split):
     out.mkdir(exist_ok=True)
     for model,details in CFG['models'].items():
         tasks = {f"{model}|{c['case_id']}|{arm}|{probe}":history(c,arm,probe) for c,arm,probe in jobs(rows)}
-        assert len(tasks)=={'trial':480,'confirm':7350}[split]
+        assert len(tasks)=={'trial':480,'repair':480,'confirm':7350}[split]
         path = out/f'{model}.jsonl'
         if path.exists():
             for record in map(json.loads,path.open()):

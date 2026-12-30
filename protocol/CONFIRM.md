@@ -29,3 +29,7 @@ Secondary family pooled over models, paired case sign-flip tests (100,000 draws,
 ## Trial checks
 
 Use the 60-case core trial for format and precision only. Check complete coverage, clean accuracy at least 48/60 and at most 3/60 malformed clean finals per model, inspect domains below 6/10 and inspect intermediate capture. Resample paired trial vectors to 600 cases to describe the expected interval width. If a gate fails, investigate before freezing. Document any repair and use fresh trial cases for changed prompts. No trial answers enter the confirmatory analysis.
+
+### One prompt repair initiated 30 December 2026
+
+During the first trial Qwen completed its 480 requests before the other two models. Clean final accuracy was 36/60 with no malformed finals. In 59/60 clean replies the model returned just two lines despite a general instruction to show working. This observation does not establish why accuracy fell. Keep all original trial outputs. Before obtaining any repaired outputs, specify a separate line of numerical working for each step before the tagged results, across all calculation conditions. No change to fact prompts, scoring rules, models or clean gates. Run the core trial again with seed 4811, excluding the previous trial states. Regenerate the confirmatory cases using the original seed and also excluding the new trial states. If any repaired model misses the clean gate, stop before main collection. Use the repaired trial alone for planning precision.

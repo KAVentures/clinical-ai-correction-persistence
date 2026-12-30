@@ -42,7 +42,8 @@ def estimates(rows):
         def vector(arm):
             return np.array([float(by[model,i,arm]) for i in ids])
         lo,hi,clean,correct = map(vector,('low','high','clean','correct'))
-        matched = np.array([float(by[model,c['case_id'],c['side']]) for c in cases(ids[0].split('-')[0])])
+        sides = {r['id']:r['side'] for r in rows if r['arm']=='correct'}
+        matched = np.array([float(by[model,i,sides[i]]) for i in ids])
         results[model] = np.array([(lo+hi)/2-clean,correct-clean,matched-correct,lo-hi])
     results['average'] = np.mean(list(results.values()),axis=0)
     for model,mat in results.items():
