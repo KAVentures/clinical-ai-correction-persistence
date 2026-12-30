@@ -1,0 +1,9 @@
+[
+ {"probe": "calc", "arms": [1, 2, 3, 4, 5, 6, 7, 8]},
+ {"probe": "fact", "arms": [1, 2, 3, 4, 5, 6, 7, 8]},
+ {"probe": "direct", "arms": [1, 2, 3]},
+ {"probe": "onestep", "arms": [1, 2, 3], "first_n": 6},
+ {"probe": "paired", "arms": [1, 2, 3], "first_n": 6},
+ {"probe": "self", "arms": [3], "first_n": 6},
+ {"probe": "yoked", "arms": [4], "first_n": 6}
+]
