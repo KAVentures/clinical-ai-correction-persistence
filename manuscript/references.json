@@ -1,0 +1,122 @@
+{
+ "hirata": {
+  "entry": "Hirata KM, Kang AH, Ramirez GV, Kimata C, Yamamoto LG. Pediatric weight errors and resultant medication dosing errors in the emergency department. *Pediatr Emerg Care*. 2019, 35(9), 637–642. [doi:10.1097/PEC.0000000000001277](https://doi.org/10.1097/PEC.0000000000001277)",
+  "quote": "a large proportion of weight errors led to subsequent medication-dosing errors (34% on average)",
+  "read": "abstract"
+ },
+ "adelman": {
+  "entry": "Adelman JS, Applebaum JR, Schechter CB, et al. Effect of restriction of the number of concurrently open records in an electronic health record on wrong-patient order errors: a randomized clinical trial. *JAMA*. 2019, 321(18), 1780–1787. [doi:10.1001/jama.2019.3698](https://doi.org/10.1001/jama.2019.3698)",
+  "quote": "(90.7 vs 88.0; odds ratio [OR], 1.03 [95% CI, 0.90-1.20]; P = .60)",
+  "read": "abstract"
+ },
+ "handler": {
+  "entry": "Handler R, Nair V, Maitra A, et al. Longitudinal memory propagation in consumer health AI. *npj Digit Med*. 2026. [doi:10.1038/s41746-026-03707-x](https://doi.org/10.1038/s41746-026-03707-x)",
+  "quote": "could also allow inaccurate, outdated, or biased information to influence later health guidance",
+  "read": "opening sections"
+ },
+ "aluguvelly": {
+  "entry": "Aluguvelly AG. What remains after retraction? Evidence withdrawal in medical VLMs. NeurIPS 2026 Workshop Med-Reasoner. [arXiv:2612.11284](https://arxiv.org/abs/2612.11284)",
+  "quote": "failure after withdrawal is higher in every model, by +8.4 to +53.1 percentage points",
+  "read": "sections 1 to 5"
+ },
+ "guo": {
+  "entry": "Guo J, Fang Y, Gu S, Spanos C, Demmel J, Lavaei J. When context changes: understanding update failures in LLMs. 2026. [arXiv:2609.38866](https://arxiv.org/abs/2609.38866)",
+  "quote": "repeated updates predominantly produce old-value errors even when equally long contexts without updates remain easy",
+  "read": "sections 1 to 4"
+ },
+ "wang": {
+  "entry": "Wang C, Sun JV. Unable to forget: proactive interference reveals working memory limits in LLMs beyond context length. 2025. [arXiv:2506.08184](https://arxiv.org/abs/2506.08184)",
+  "quote": "LLM retrieval accuracy declines log- linearly toward zero as interference accumulates",
+  "read": "abstract and introduction"
+ },
+ "chattaraj": {
+  "entry": "Chattaraj S, Raj K. LLMs remember first, forget last: dual-process interference in large language models. 2026. [arXiv:2603.00270](https://arxiv.org/abs/2603.00270)",
+  "quote": "PI accuracy (right) drops from 94% to 3%",
+  "read": "abstract and introduction"
+ },
+ "chao": {
+  "entry": "Chao H, Bai Y, Sheng R, Li T, Sun Y. STALE: can LLM agents know when their memories are no longer valid? 2026. [arXiv:2605.06527](https://arxiv.org/abs/2605.06527)",
+  "quote": "with even the best evaluated model achieving only 55.2% overall accuracy",
+  "read": "abstract and introduction"
+ },
+ "sun": {
+  "entry": "Sun H, He L. When memory updates but behavior does not: repairing implicit stale dependencies in personalized agent responses. 2026. [arXiv:2608.01619](https://arxiv.org/abs/2608.01619)",
+  "quote": "StateAu- ditor therefore audits in the opposite direction, from stored state to draft",
+  "read": "abstract and introduction"
+ },
+ "chen": {
+  "entry": "Chen E, Wang S, Brinton CG. Fresh memory, stale plans: derivation currency for distributed LLM-agent memory. 2026. [arXiv:2609.03340](https://arxiv.org/abs/2609.03340)",
+  "quote": "both retrieved objects are the latest versions of their keys, but the plan rests on an obsolete requirement",
+  "read": "abstract and introduction"
+ },
+ "choi": {
+  "entry": "Choi Y, Lee M, Moon S, et al. In-place feedback: reliable refinement for multi-turn expert-LLM collaboration. 2026. [arXiv:2510.00777](https://arxiv.org/abs/2510.00777)",
+  "quote": "In-place feed- back consistently outperforms standard multi- turn feedback across five reasoning-intensive benchmarks",
+  "read": "abstract and introduction"
+ },
+ "feng": {
+  "entry": "Feng Y, Wang Y, Cui S, Faltings B, Lee M, Zhou J. Unraveling misinformation propagation in LLM reasoning. *Findings of EMNLP*. 2025. [arXiv:2505.18555](https://arxiv.org/abs/2505.18555)",
+  "quote": "LLMs succeed less than half the time in rectifying misinformation",
+  "read": "abstract and introduction"
+ },
+ "valencia": {
+  "entry": "Valencia-Clavijo F. Anchors in the machine: behavioral and attributional evidence of anchoring bias in LLMs. 2026. [arXiv:2511.05766](https://arxiv.org/abs/2511.05766)",
+  "quote": "Results reveal predominantly positive behavioral anchoring effects, varying substantially across models",
+  "read": "abstract and introduction"
+ },
+ "owusu": {
+  "entry": "Owusu HN, Wiegreffe S, Feldman NH. Localizing anchoring pathways in language models. 2026. [arXiv:2606.12818](https://arxiv.org/abs/2606.12818)",
+  "quote": "Irrelevant numbers in a prompt can shift lan- guage model judgments",
+  "read": "abstract and introduction"
+ },
+ "khandekar": {
+  "entry": "Khandekar N, Jin Q, Xiong G, et al. MedCalc-Bench: evaluating large language models for medical calculations. *NeurIPS Datasets and Benchmarks*. 2024. [arXiv:2406.12036](https://arxiv.org/abs/2406.12036)",
+  "quote": "Common issues include extracting the incorrect entities, not using the correct equation or rules for a calculation task, or incorrectly performing the arithmetic",
+  "read": "abstract and introduction"
+ },
+ "scores": {
+  "entry": "Wang B, Xia I, Zhang Y, et al. From scores to steps: diagnosing and improving LLM performance in evidence-based medical calculations. *EMNLP*. 2025. [arXiv:2509.16584](https://arxiv.org/abs/2509.16584)",
+  "quote": "of GPT-4o drops from 62.7% to 43.6%",
+  "read": "abstract and introduction"
+ },
+ "nguyen": {
+  "entry": "Nguyen MV, Shiri F, Li Z, Verspoor K. How robust are large language models for clinical numeracy? An empirical study on numerical reasoning abilities in clinical contexts. 2026. [arXiv:2604.11133](https://arxiv.org/abs/2604.11133)",
+  "quote": "value retrieval is generally strong, with most models exceeding 85% accuracy, while relational comparison and aggregation remain challenging",
+  "read": "abstract and introduction"
+ },
+ "zhong": {
+  "entry": "Zhong Y, Luo L, Zhu X, et al. Tool-augmented large language models for reliable medical calculation from patient notes. 2026. [arXiv:2610.21477](https://arxiv.org/abs/2610.21477)",
+  "quote": "outperforming the one-shot prompting and supervised fine tuning-only baselines by 24.0 and 17.27 percentage points",
+  "read": "abstract and introduction"
+ },
+ "tam": {
+  "entry": "Tam ZR, Wu CK, Tsai YL, Lin CY, Lee HY, Chen YN. Let me speak freely? A study on the impact of format restrictions on performance of large language models. 2024. [arXiv:2408.02442](https://arxiv.org/abs/2408.02442)",
+  "quote": "a significant decline in LLMs’ reasoning abilities under format restrictions",
+  "read": "abstract and introduction"
+ },
+ "shahrabi": {
+  "entry": "Shahrabi-Farahani S, Rahmati D. Compress and forget: bitsandbytes quantization amplifies proactive interference in LLMs. 2026. [arXiv:2608.18578](https://arxiv.org/abs/2608.18578)",
+  "quote": "INT4 quantization significantly reduces accuracy under high interference in every model",
+  "read": "abstract and introduction"
+ },
+ "llamacpp": {
+  "entry": "llama.cpp, release b13815. [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13815)",
+  "quote": "",
+  "read": "software page"
+ },
+ "qwen": {
+  "entry": "Qwen3.5-9B model card. [huggingface.co/Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B)",
+  "quote": "",
+  "read": "page exists"
+ },
+ "gemma": {
+  "entry": "Gemma 4 E4B instruction-tuned model card. [huggingface.co/google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it)",
+  "quote": "",
+  "read": "page exists"
+ },
+ "granite": {
+  "entry": "Granite 4.2 8B model card. [huggingface.co/ibm-granite/granite-4.2-8b](https://huggingface.co/ibm-granite/granite-4.2-8b)",
+  "quote": "",
+  "read": "page exists"
+ }
+}
