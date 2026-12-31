@@ -55,8 +55,8 @@ def fmt():
     t = (HERE.parent / "results/crossover/README.md").read_text()
     n = {(m, s, f): int(c) for m, s, f, c in re.findall(r"^\| (\S+) \| (\w+) \| (\w+) \| (\d+) \|", t, re.M)}
     fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.35), sharey=True)
-    lab = {"pilot": "Pilot question", "trial": "First trial,\ntwo tagged results", "repair": "Repair,\nworking then tags"}
-    cs = {"pilot": ("Pilot cases", "o"), "trial": ("First-trial cases", "s"), "repair": ("Repair cases", "^")}
+    lab = {"pilot": "Format A", "trial": "Format B", "repair": "Format C"}
+    cs = {"pilot": ("Pilot cases", "o"), "trial": ("Format B cases", "s"), "repair": ("Format C cases", "^")}
     for ax, m in zip(axs, COL):
         for j, (s, (l, mk)) in enumerate(cs.items()):
             for y, f in enumerate(lab):
@@ -111,14 +111,15 @@ def domains(A):
     fig.legend(h, [l for _, l in arms], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(.55, -.07)); fig.tight_layout(w_pad=1.2); save(fig, "domains")
 
 
-def followup(F):
-    """Follow-up: accuracy and stated intermediate results under four histories."""
+def followup(F, W):
+    """Follow-up: accuracy and written intermediate results under four histories."""
+    cells = {"correct": F["cells"], "written": [c for c in W["cells"] if c["set"] == "followup"]}
     arms = [("clean", "Clean"), ("compact", "Compact earlier\ncalculation, corrected"), ("stepwise", "Stepwise earlier\ncalculation, corrected"), ("other", "Compact line,\nother patient")]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True)
-    for ax, key, title in zip(axs, ("correct", "partial"), ("Correct answers, %", "Intermediate result stated, %")):
+    for ax, key, title in zip(axs, ("correct", "written"), ("Correct answers, %", "Intermediate result written, %")):
         for j, m in enumerate(COL):
             for y, (a, _) in enumerate(arms):
-                v = sum(c[key] for c in F["cells"] if c["model"] == m and c["arm"] == a) / 2
+                v = sum(c[key] for c in cells[key] if c["model"] == m and c["arm"] == a) / 2
                 ax.plot(v, y + (j - 1) * .2, MARK[m], color=COL[m], ms=6.5, mec="white", mew=.8); ax.text(v + 2.6, y + (j - 1) * .2, f"{v:g}", va="center", fontsize=6.8, color=MUTE)
         for y in (.5, 1.5, 2.5): ax.axhline(y, color=GRID, lw=.6)
         ax.set(xlim=(0, 108), ylim=(3.5, -.5), xticks=range(0, 101, 25), yticks=range(4)); ax.set_yticklabels([l for _, l in arms], fontsize=8.5)
@@ -146,12 +147,12 @@ def hidden(S):
 
 
 design(); fmt()
-f = ROOT / "results/second_look.json"
+f = ROOT / "results/working.json"
 if f.exists():
     hidden(json.load(open(f)))
 f = ROOT / "results/followup/analysis.json"
 if f.exists():
-    followup(json.load(open(f)))
+    followup(json.load(open(f)), json.load(open(ROOT / "results/working.json")))
 f = ROOT / "results/main/analysis.json"
 if f.exists():
     A = json.load(open(f)); effects(A); domains(A)

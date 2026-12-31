@@ -56,18 +56,18 @@ def domains():
     return md(['Protocol', 'Qwen', 'Gemma', 'Granite'], [':---', '---:', '---:', '---:'], rows)
 
 
-def partial():
-    x = {tuple(r[:4]): r[4:] for r in E['partial']}
+def written():
+    C = [c for c in second()['cells'] if c['set'] == 'main']
     rows = []
     for d, l in (('bsa', 'Surface area'), ('threshold', 'Action tier')):
         for m, name in M:
-            out = [l, name]
-            for a in ('clean', 'correct', 'earlier'):
-                y, z = x.get((m, d, a, True), [0, 0]), x.get((m, d, a, False), [0, 0])
-                out.append(f'{y[1]}/{y[1] + z[1]}')
-            y = [sum(x.get((m, d, a, t), [0, 0])[i] for a in ('clean', 'correct', 'earlier')) for t in (True, False) for i in (0, 1)]
-            rows.append(out + [f'{y[0]}/{y[1]}', f'{y[2]}/{y[3]}'])
-    return md(['Protocol', 'Model', 'Clean', 'Correction', 'Earlier calc.', 'Correct, shown', 'Correct, not'],
+            out, tot = [l, name], [0, 0, 0, 0]
+            for arms in (('clean',), ('correct',), ('low', 'high')):
+                v = [c for c in C if (c['model'], c['domain']) == (m, d) and c['arm'] in arms]
+                w, n_, ww, wr = (sum(c[k] for c in v) for k in ('written', 'n', 'wrong_written', 'wrong'))
+                out.append(f'{w}/{n_}'); tot = [a + b for a, b in zip(tot, (ww, w, wr - ww, n_ - w))]
+            rows.append(out + [f'{tot[0]}/{tot[1]}', f'{tot[2]}/{tot[3]}'])
+    return md(['Protocol', 'Model', 'Clean', 'Correction', 'Earlier calc.', 'Wrong, written', 'Wrong, omitted'],
               [':---', ':---', '---:', '---:', '---:', '---:', '---:'], rows)
 
 
@@ -101,17 +101,28 @@ def joint():
 
 
 def followup():
-    F = json.loads((ROOT / 'results/followup/analysis.json').read_text())
-    x = {(c['model'], c['domain'], c['arm']): c for c in F['cells']}
-    rows = []
-    for d, l in (('bsa', 'Body surface area'), ('threshold', 'Action tier')):
-        for m, name in M:
-            rows.append([l, name, *(f"{x[m, d, a]['correct']} ({x[m, d, a]['partial']})" for a in ('clean', 'compact', 'stepwise', 'other'))])
-    return md(['Protocol', 'Model', 'Clean', 'Compact', 'Stepwise', 'Other patient'], [':---', ':---', '---:', '---:', '---:', '---:'], rows)
+    x = {(c['model'], c['domain'], c['arm']): c for c in second()['cells'] if c['set'] == 'followup'}
+    F = {(c['model'], c['domain'], c['arm']): c['correct'] for c in json.loads((ROOT / 'results/followup/analysis.json').read_text())['cells']}
+    return md(['Protocol', 'Model', 'Clean', 'Compact', 'Stepwise', 'Other patient'], [':---', ':---', '---:', '---:', '---:', '---:'],
+              [[l, name, *(f"{F[m, d, a]} / {x[m, d, a]['written']} / {x[m, d, a]['wrong']}" for a in ('clean', 'compact', 'stepwise', 'other'))]
+               for d, l in (('bsa', 'Body surface area'), ('threshold', 'Action tier')) for m, name in M])
+
+
+def operations():
+    O = second()['operations']
+    return md(['Case set', 'Correct, several', 'Correct, single', 'Step 1 wrong, several', 'Step 1 wrong, single'], [':------', ':-------', ':-------', ':-------', ':-------'],
+              [[l, *(ci(O[s][k][g]['average']) for k in ('ok', 'wrong') for g in ('multi', 'single'))]
+               for s, l in (('main', 'Main, format A'), ('gate', 'Gate, format A'), ('trial', 'Format B'), ('repair', 'Format C'))])
+
+
+def mcnemar():
+    f = lambda v: f"{v[0]} / {v[1]}, {'< 0.001' if v[2] < .001 else format(v[2], '.3f') if v[2] < .1 else format(v[2], '.2f')}"
+    return md(['Contrast', 'Qwen', 'Gemma', 'Granite'], [':---', '---:', '---:', '---:'],
+              [[l, *(f(A['contrasts'][k]['mcnemar'][m]) for m, _ in M)] for k, l in CN if k != 'primary'])
 
 
 def second():
-    return json.loads((ROOT / 'results/second_look.json').read_text())
+    return json.loads((ROOT / 'results/working.json').read_text())
 
 
 def step1():
@@ -130,12 +141,12 @@ def step1_counts():
 
 def formats():
     F = second()
-    return md(['Case set and format', 'Qwen', 'Gemma', 'Granite', 'Difference'], [':---', '---:', '---:', '---:', '---:'],
+    return md(['Case set', 'Qwen', 'Gemma', 'Granite', 'Difference'], [':---', '---:', '---:', '---:', '---:'],
               [[l, *('/'.join(str(F['format_counts'][s][m][a]) for a in ('clean', 'correct', 'low', 'high')) for m, _ in M), ci(F['formats'][s]['ok']['average'])]
-               for s, l in (('trial', 'First trial'), ('repair', 'Repair'), ('gate', 'Gate, final format'))])
+               for s, l in (('gate', 'Gate, format A'), ('trial', 'Format B'), ('repair', 'Format C'))])
 
 
-ALL = dict(step1=step1, step1_counts=step1_counts, formats=formats, core=core, contrasts=contrasts, domains=domains, partial=partial, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
+ALL = dict(step1=step1, step1_counts=step1_counts, formats=formats, core=core, contrasts=contrasts, domains=domains, written=written, operations=operations, mcnemar=mcnemar, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
 if __name__ == '__main__':
     for k, f in ALL.items():
         try:
