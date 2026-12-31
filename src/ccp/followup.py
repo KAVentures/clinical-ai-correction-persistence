@@ -25,9 +25,10 @@ TESTED = ("replication", "layout", "no_correction")
 
 def cases():
     """The main generator with a new seed, keeping two protocols and excluding every state used before."""
-    old_used, main_rows = design3.used, design3.cases("main")
+    old_used = design3.used
+    known = old_used("main") | set(map(design3.signature, design3.cases("main")))
     design3.SIZES["followup"], design3.SEEDS["followup"] = 600, 5103
-    design3.used = lambda split: old_used("main") | set(map(design3.signature, main_rows))
+    design3.used = lambda split: set(known)
     try:
         return [c for c in design3.cases("followup") if c["domain"] in ("bsa", "threshold")]
     finally:
