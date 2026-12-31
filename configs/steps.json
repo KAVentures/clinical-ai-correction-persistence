@@ -1,0 +1,7 @@
+{"slots": 4, "ctx_per_slot": 3072, "max_tokens": 900,
+ "models": {
+  "ministral-3-8b": {"repo": "unsloth/Ministral-3-8B-Instruct-2512-GGUF", "revision": "3731507ec3e867db16d620f73e14d689125758f4", "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf", "sha256": "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"},
+  "olmo-3-7b": {"repo": "unsloth/Olmo-3-7B-Instruct-GGUF", "revision": "a2a9ae53f5a95087616b3f45ca96e9d2631344ee", "file": "Olmo-3-7B-Instruct-Q4_K_M.gguf", "sha256": "0de0bc63fae8a73a48e167be48f149c9544bd4af61d223cd3f331c6ea664c5c4"},
+  "llama-3.1-8b": {"repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067", "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"},
+  "gemma-4-12b": {"repo": "unsloth/gemma-4-12b-it-GGUF", "revision": "fc034cfff751157913579611efad8462ac1be606", "file": "gemma-4-12b-it-Q4_K_M.gguf", "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42"}
+ }}
