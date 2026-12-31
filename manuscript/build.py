@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'arxiv'
 OUT.mkdir(exist_ok=True)
-WIDTH = {'design': 1, 'format': .8, 'effects': 1, 'domains': 1, 'followup': 1}
+WIDTH = {'design': 1, 'format': .8, 'effects': 1, 'domains': 1, 'followup': 1, 'hidden': 1}
 HEADER = r"""\documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -63,7 +63,7 @@ def table(block):
     # Dashes give relative widths; a column with 5 or more dashes wraps.
     size = [x.count('-') for x in marks]
     wide = sum(n for n in size if n >= 5)
-    room = .97 - .11 * sum(n < 5 for n in size)
+    room = min(.94, .97 - .11 * sum(n < 5 for n in size))
     cols = ''.join('r' if x.endswith('-:') else 'l' if n < 5 else
                    r'>{\raggedright\arraybackslash}p{%.3f\linewidth}' % (room * n / wide)
                    for x, n in zip(marks, size))

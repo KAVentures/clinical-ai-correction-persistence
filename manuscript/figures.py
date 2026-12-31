@@ -127,7 +127,28 @@ def followup(F):
     fig.legend(h, [NAME[m] for m in COL], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(.58, -.07)); fig.tight_layout(w_pad=1.4); save(fig, "followup")
 
 
+def hidden(S):
+    """Action tier: wrong step 1 results, split by whether the final tier was right."""
+    rows = [("main", "clean", "Clean"), ("main", "correct", "Correction only"), ("main", "low", "Earlier calc., low value"), ("main", "high", "Earlier calc., high value"),
+            ("followup", "clean", "Clean"), ("followup", "compact", "Compact earlier calc."), ("followup", "stepwise", "Stepwise earlier calc."), ("followup", "other", "Other patient’s line")]
+    ys = [0, 1, 2, 3, 4.9, 5.9, 6.9, 7.9]; A_, B_ = "#eb6834", "#51636f"
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 3.3), sharey=True)
+    for ax, m in zip(axs, COL):
+        for y, (s, a, _) in zip(ys, rows):
+            c = next(c for c in S["cells"] if (c["set"], c["model"], c["domain"], c["arm"]) == (s, m, "threshold", a))
+            ax.barh(y, c["hidden"], .62, color=A_, edgecolor="white", lw=1); ax.barh(y, c["wrong"] - c["hidden"], .62, left=c["hidden"], color=B_, edgecolor="white", lw=1)
+            ax.text(c["wrong"] + 1.5, y, c["wrong"], va="center", fontsize=7.5, color=INK)
+        ax.set(xlim=(0, 70), ylim=(8.45, -1.0), yticks=ys, xticks=[0, 20, 40, 60], xlabel="Wrong step 1, of 100"); ax.set_yticklabels([l for *_, l in rows], fontsize=8)
+        ax.set_title(NAME[m], fontsize=9.5, fontweight="bold"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
+        ax.text(69, -.72, "Main study", fontsize=7.5, color=MUTE, ha="right"); ax.text(69, 4.18, "New cases", fontsize=7.5, color=MUTE, ha="right")
+    h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (A_, B_)]
+    fig.legend(h, ["Final tier right (error hidden)", "Final tier wrong"], loc="lower center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(.58, -.06)); fig.tight_layout(w_pad=1.2); save(fig, "hidden")
+
+
 design(); fmt()
+f = ROOT / "results/second_look.json"
+if f.exists():
+    hidden(json.load(open(f)))
 f = ROOT / "results/followup/analysis.json"
 if f.exists():
     followup(json.load(open(f)))

@@ -8,6 +8,9 @@ A wrong patient value is entered, used in a calculation and then explicitly corr
 - The models stated the corrected value in **9,898 of 9,900** answers. All 478 readable wrong core calculations used it. The errors were mostly new arithmetic mistakes.
 - In a follow-up on 200 new cases, writing out the steps of the earlier calculation raised accuracy by **5.8 points** (3.0 to 8.8) compared with a one-line version.
 
+- A later, exploratory reading of all answers found **errors that the final answer hid**. In the action-tier task, step 1 was wrong in 0 of 600 answers without an earlier calculation and in 157 of 600 after one. In 111 of those the final tier was still right.
+- The loss depends on the question format. In the two failed trials, which used other formats, an earlier calculation raised accuracy.
+
 This is the third design. Two feasibility trials failed and are reported in full. The findings do not extend to larger models or to clinical use.
 
 | Step | Where |
@@ -16,6 +19,7 @@ This is the third design. Two feasibility trials failed and are reported in full
 | Failed trials and diagnostic | [protocol](protocol/CONFIRM.md), [repair result](results/repair/README.md), [failures](analysis/FAILURES.md), [format diagnostic](results/crossover/README.md) |
 | Main study (tag `study-frozen`) | [protocol](protocol/STUDY.md), [analysis](results/main/analysis.json) |
 | Follow-up (tag `followup-frozen`) | [protocol](protocol/FOLLOWUP.md), [analysis](results/followup/analysis.json) |
+| Second look at all answers (exploratory) | [code](analysis/second_look.py), [results](results/second_look.json) |
 | Literature | [evidence map](literature/README.md), [reference check](docs/REFERENCE_AUDIT.md) |
 
 - [Protocol and decision rules](protocol/PROTOCOL.md) (committed before any model output existed)
@@ -29,6 +33,7 @@ uv run pytest
 uv run python -m ccp.report3 main && uv run python analysis/recount.py main --check
 uv run python analysis/errors.py
 uv run python -m ccp.followup analyse && uv run python analysis/recount_followup.py
+uv run python analysis/second_look.py && uv run python analysis/recount_second_look.py
 uv run python manuscript/figures.py && uv run python manuscript/build.py && uv run python manuscript/check_numbers.py
 ```
 Building the PDF needs pandoc and tectonic. `./run_study.sh` and `python -m ccp.followup run` collect the answers again, in about 20 hours on an Apple M3.

@@ -33,7 +33,36 @@ gr_shown = [sum(P[Gr, 'bsa', a, True][i] for a in ('clean', 'correct', 'earlier'
 gr_not = [sum(P[Gr, 'bsa', a, False][i] for a in ('clean', 'correct', 'earlier')) for i in (0, 1)]
 get = lambda d, m, a: (P.get((m, d, a, True), [0, 0])[1], sum(P.get((m, d, a, t), [0, 0])[1] for t in (True, False)))
 joint = A['joint']
+X = json.loads((R / 'results/second_look.json').read_text())
+XC = X['contrasts']
+x = lambda s, m, a, k, d='threshold': sum(c[k] for c in X['cells'] if c['set'] == s and c['domain'] == d and c['arm'] in a and c['model'] in m)
+ALLM, ER = [m for m, _ in M], ('low', 'high')
+one = lambda m, k: x('main', [m], ER, k)
+w, hid, sh, wsh = (x('main', ALLM, ER, k) for k in ('wrong', 'hidden', 'shown', 'wrong_shown'))
+fu = {a: x('followup', ALLM, [a], 'wrong') for a in ('clean', 'compact', 'stepwise', 'other')}
+assert x('main', ALLM, ['clean', 'correct'], 'wrong') == 0 == fu['stepwise'] and x('main', [Q], ER, 'hidden') == one(Q, 'wrong')
+pb = X['pull'][f'bsa|{Gr}']
+FO = X['formats']
+pil = {(m, a): v for m, a, v, _ in X['pilot']}
 CLAIMS = [
+    f"and in {w} of 600 after one: {one(Gr, 'wrong')} of 200 for Granite, {one(Ge, 'wrong')} for Gemma and {one(Q, 'wrong')} for Qwen",
+    f"In {hid} of the {w}, the final tier was still right", f"In {hid} of the {w} the final category was still right", f"missed {hid} of {w} wrong indices",
+    f"wrong in {fu['clean']} of 300 clean answers, {fu['compact']} after a compact earlier calculation and none after a stepwise one", f"it was wrong in {fu['other']}.",
+    f"{n(XC['step1_wrong']['average'][0])} points more common ({G_(XC['step1_wrong']['average'])})",
+    f"({n(XC['step1_wrong_correction_only']['average'][0])} points, {G_(XC['step1_wrong_correction_only']['average'])})",
+    f"it was {n(XC['step1_wrong_other_protocols']['average'][0])} points ({G_(XC['step1_wrong_other_protocols']['average'])})",
+    f"wrong in {w - wsh} of {600 - sh} answers that omitted it and in {wsh} of {sh} that stated it",
+    f"rose by {n(XC['numeric_error_up_to_10pct']['average'][0])} points ({G_(XC['numeric_error_up_to_10pct']['average'])}), and larger errors did not ({n(XC['numeric_error_over_10pct']['average'][0])}, {G_(XC['numeric_error_over_10pct']['average'])})",
+    f"Granite chose too low a tier in {one(Gr, 'tier_low')} of its {one(Gr, 'tier_low') + one(Gr, 'tier_high')} wrong answers and Gemma too high a tier in {one(Ge, 'tier_high')} of {one(Ge, 'tier_low') + one(Ge, 'tier_high')}",
+    f"attraction was {pb['mean'][0]:.3f} ({pb['mean'][1]:.3f} to {pb['mean'][2]:.3f}). In {pb['toward'] + pb['away']} cases", f"in {pb['toward']} of them it moved",
+    f"by {n(FO['trial']['ok']['average'][0])} points in the first trial ({G_(FO['trial']['ok']['average'])}) and by {n(FO['repair']['ok']['average'][0])} in the repair ({G_(FO['repair']['ok']['average'])})",
+    f"by {n(FO['trial']['correction_only']['average'][0])} and {n(FO['repair']['correction_only']['average'][0])} points",
+    f"{L(FO['repair']['bad']['average'])} points fewer malformed answers ({I(FO['repair']['bad']['average'])})", f"lowered accuracy by {L(FO['gate']['ok']['average'])} points ({I(FO['gate']['ok']['average'])})",
+    f"the average loss was {L(XC['accuracy_without_fluid']['average'])} points ({I(XC['accuracy_without_fluid']['average'])}) and Granite’s was {L(XC['accuracy_without_fluid']['models'][Gr])} ({I(XC['accuracy_without_fluid']['models'][Gr])})",
+    f"was then {L(XC['accuracy_vs_irrelevant_correction']['average'])} points ({I(XC['accuracy_vs_irrelevant_correction']['average'])})",
+    f"Qwen in {X['same_text'][Q]} of 600 cases, Gemma in {X['same_text'][Ge]} and Granite in {X['same_text'][Gr]}",
+    f"wrong in {pil[Ge, 3]} answers for Gemma, {pil[Gr, 3]} for Granite and {pil[Q, 3]} for Qwen", f"it was wrong in {pil[Ge, 5]}, {pil[Gr, 5]} and {pil[Q, 5]}.", f"it was wrong in {pil[Ge, 6]}, {pil[Gr, 6]} and {pil[Q, 6]}.",
+
     f"accuracy fell by {L(prim['average'])} percentage points on average (95% CI {I(prim['average'])})",
     f"reduced accuracy by {L(prim['average'])} percentage points (95% CI {I(prim['average'])}",
     f"Granite lost {L(prim['models'][Gr])} points, Gemma {L(prim['models'][Ge])} and Qwen none",

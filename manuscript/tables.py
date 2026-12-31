@@ -110,7 +110,32 @@ def followup():
     return md(['Protocol', 'Model', 'Clean', 'Compact', 'Stepwise', 'Other patient'], [':---', ':---', '---:', '---:', '---:', '---:'], rows)
 
 
-ALL = dict(core=core, contrasts=contrasts, domains=domains, partial=partial, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
+def second():
+    return json.loads((ROOT / 'results/second_look.json').read_text())
+
+
+def step1():
+    S = second()['contrasts']
+    L = [('step1_wrong', 'Step 1 wrong'), ('hidden', 'Step 1 wrong, final answer right'), ('both_right', 'Step 1 and final answer right'), ('tier_step1_wrong', 'Step 1 wrong, action tier only')]
+    return md(['Outcome', 'Average', 'Qwen', 'Gemma', 'Granite'], [':---------', ':-------', ':-------', ':-------', ':-------'],
+              [[l, ci(S[k]['average']), *(ci(S[k]['models'][m]) for m, _ in M)] for k, l in L])
+
+
+def step1_counts():
+    C = [c for c in second()['cells'] if c['set'] == 'main']
+    f = lambda m, a, k: sum(c[k] for c in C if c['model'] == m and c['arm'] == a)
+    return md(['Model', 'Clean', 'Correction only', 'Earlier, low', 'Earlier, high'], [':---', '---:', '---:', '---:', '---:'],
+              [[name, *(f"{f(m, a, 'wrong')} ({f(m, a, 'hidden')})" for a in ('clean', 'correct', 'low', 'high'))] for m, name in M])
+
+
+def formats():
+    F = second()
+    return md(['Case set and format', 'Qwen', 'Gemma', 'Granite', 'Difference'], [':---', '---:', '---:', '---:', '---:'],
+              [[l, *('/'.join(str(F['format_counts'][s][m][a]) for a in ('clean', 'correct', 'low', 'high')) for m, _ in M), ci(F['formats'][s]['ok']['average'])]
+               for s, l in (('trial', 'First trial'), ('repair', 'Repair'), ('gate', 'Gate, final format'))])
+
+
+ALL = dict(step1=step1, step1_counts=step1_counts, formats=formats, core=core, contrasts=contrasts, domains=domains, partial=partial, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
 if __name__ == '__main__':
     for k, f in ALL.items():
         try:
