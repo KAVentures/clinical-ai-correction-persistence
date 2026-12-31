@@ -88,7 +88,7 @@ def effects(A):
     ax.set(ylim=(len(rows) - .5, -.6), xlim=(min(lo - 1, -6), max(hi + 1, 4)), yticks=range(len(rows)), xlabel="Difference in correct answers, percentage points (95% interval)")
     ax.set_yticklabels([l for _, l in rows], fontsize=8.5)
     h = [plt.Line2D([], [], marker="D", color=INK, lw=2.6, ms=6)] + [plt.Line2D([], [], marker=MARK[m], color=COL[m], lw=1.4, ms=5.5, ls="-" if m in conf["models"] else "--", mfc=COL[m] if m in conf["models"] else "white") for m in COL]
-    ax.legend(h, ["Average, models that passed"] + [NAME[m] + ("" if m in conf["models"] else " (did not pass)") for m in COL], loc="upper center", bbox_to_anchor=(.42, -.13), ncol=4, frameon=False, fontsize=8, handlelength=2.2, columnspacing=1.2)
+    ax.legend(h, ["Average of the models"] + [NAME[m] + ("" if m in conf["models"] else " (did not pass)") for m in COL], loc="upper center", bbox_to_anchor=(.42, -.13), ncol=4, frameon=False, fontsize=8, handlelength=2.2, columnspacing=1.2)
     save(fig, "effects")
 
 

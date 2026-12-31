@@ -1,4 +1,4 @@
-"""Resumable collection for the third design. usage: python -m ccp.collect3 gate|main [model ...]"""
+"""Resumable collection for the gate and the main study. usage: python -m ccp.collect3 gate|main [model ...]"""
 import json, random, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path

@@ -12,11 +12,11 @@ Correspondence: [koyar@kinvectum.com](mailto:koyar@kinvectum.com)
 
 When a wrong patient value is corrected, later calculations should be the same as if the error had never occurred. We tested this in three small language models that ran on a laptop (Qwen3.5-9B, Gemma-4-E4B and Granite-4.2-8B), with 600 synthetic cases and fictional protocols that have exact answers. Scoring needed neither physicians nor AI judges.
 
-After a one-line calculation from the wrong value and an explicit correction, accuracy fell by **2.9 percentage points** on average (95% CI 1.6 to 4.2). The loss was concentrated in the two of six protocols whose first step has several operations, and mainly in one model: Granite lost 6.7 points, Gemma 2.3 and Qwen none. The correction alone caused no average loss. The models stated the corrected value in **9,898 of 9,900** answers, and it appeared in the working of all 478 readable wrong calculations in the core conditions.
+After a one-line calculation from the wrong value and an explicit correction, accuracy fell by **2.9 percentage points** on average (95% CI 1.6 to 4.2). In an unplanned breakdown, the loss was concentrated in the two of six protocols whose first step has several operations. It came mainly from one model: Granite lost 6.7 points, Gemma 2.3 and Qwen none. The correction alone caused no average loss. Asked separately, the models stated the current value correctly in **9,898 of 9,900** answers, including all 7,200 after a correction of that value. The corrected value appeared in the working of all 478 readable wrong calculations in the core conditions.
 
 An exploratory analysis of the working showed that final answers hid part of the harm. In a task that ends in a category, the first step was wrong in none of 600 answers without an earlier calculation and in **157 of 600** after one. In 111 of the 157, the final category was still right. Most wrong first steps came from answers that left out an intermediate result.
 
-In 200 new cases, with predictions fixed in advance, writing out the steps of the earlier calculation raised later accuracy by **5.8 points** (3.0 to 8.8) compared with the one-line version. The gain came from one of the two protocols tested. A one-line calculation for another patient, without any correction, also lowered accuracy, by 4.3 points (1.3 to 7.3). The overall effect was not the same in other question formats.
+In 200 new cases, with predictions fixed in advance, writing out the steps of the earlier calculation raised later accuracy by **5.8 points** (3.0 to 8.8) compared with the one-line version. In an unplanned comparison, the gain came from one of the two protocols tested. A one-line calculation for another patient, without any correction, also lowered accuracy, by 4.3 points (1.3 to 7.3). The overall effect was not the same in other question formats.
 
 In these models, neither the right patient value nor the right final category showed that the calculation was right. The findings do not extend to larger models or to clinical use.
 
@@ -64,23 +64,23 @@ Each synthetic case has one verified value and two erroneous ones, one lower and
 |:------|---:|---:|:-------------|:-------------|
 | Pilot | 60 | 3,600 | Eight conditions, feasibility | Fixed in advance |
 | Format tests | 120 | 2,880 | Formats B and C, 60 cases each | Fixed in advance |
-| Format comparison | 180 | 1,080 | Three formats on the same clean cases | Descriptive |
+| Format comparison | 180 | 1,080 | Three formats on the same clean cases, with 540 further answers from the pilot and format tests | Descriptive |
 | Gate | 60 | 2,160 | Minimum accuracy before the main study | Fixed in advance |
 | Main study | 600 | 22,050 | Primary and secondary contrasts | Fixed in advance |
 | Follow-up | 200 | 2,400 | Test of the layout explanation | Planned after the main results, fixed before its answers |
 | Analysis of working | – | – | Step 1 errors in all saved answers | Exploratory |
 
-**Choice of question format.** We evaluated three ways of asking. Format A asks for one short line of working per step and one final `ANSWER` line. Format B asks for brief working and two tagged results. Format C asks for the numerical substitution of each step and then two tagged results. A format was usable if each model gave at least 48 of 60 correct answers and at most 3 malformed ones on clean data. Formats B and C failed this requirement in all three models. The main study therefore used format A, which had met it in the pilot. This is a selection, and Section 3.7 reports the effect in the other two formats.
+**Choice of question format.** We evaluated three ways of asking. Format A asks for one short line of working per step and one final `ANSWER` line. Format B asks for brief working and two tagged results. Format C asks for the numerical substitution of each step and then two tagged results. A format was usable if each model gave at least 48 of 60 correct answers and at most 3 malformed ones on clean data. Formats B and C failed this requirement in all three models. Their protocol (`CONFIRM.md`) planned a 600-case study and required a stop if a model failed again after one change of format. That rule was applied, and no main answers were collected under it. The main study has a new protocol (`STUDY.md`), written with these results known. It uses format A because that format had met the requirement in the pilot. This is a selection, and Section 3.7 reports the effect in the other two formats.
 
-**Choice of outcome.** The pilot’s primary outcome was a final answer equal to the obsolete result. It occurred in 1, 2 and 0 of 60 answers for the three models after an earlier calculation, and in none without one. The primary outcome of the main study is therefore accuracy. The pilot report also recommended a planned outcome for step 1 results that move towards the old value. The main protocol did not include step 1 outcomes, because format A does not ask for a tagged step 1 result. All step 1 results in this paper are therefore exploratory.
+**Choice of outcome.** The pilot’s primary outcome was a final answer equal to the obsolete result. After an earlier calculation it occurred in 1 of 60 answers for Gemma, 2 for Granite and none for Qwen. It never occurred without one. The primary outcome of the main study is therefore accuracy. The pilot report also recommended a planned outcome for step 1 results that move towards the old value. The main protocol did not include step 1 outcomes, because format A does not ask for a tagged step 1 result. All step 1 results in this paper are therefore exploratory.
 
-**Gate rule.** The gate was applied to each model separately and would have allowed a main study with two passing models. This was looser than the rule used for the format tests, which required all three. Two of three AI reviews of the plan had advised stopping if any model failed. The point did not arise, because all three passed.
+**Gate rule.** The gate was applied to each model separately and would have allowed a main study with two passing models. This was looser than the rule used for the format tests, which required all three. Two of three AI reviews of the plan had advised stopping if any model failed. Granite was expected to fail when the rule was written, because 7.2% of its format A answers on clean data had been malformed. All three models passed.
 
 ### 2.3 Cases
 
 Six fictional protocols each have two steps: weight-based dose, infusion duration, fluid replacement, dose by body surface area, a dose that depends on a renal clearance band, and an action tier that depends on a laboratory index. The first four end in a number and the last two in a category. Step 1 is a single operation in four protocols. It has several in body surface area (a product and a sum) and the action tier (a difference, a product and a sum). We call these two the **multi-operation protocols**. Every formula, constant and rounding rule is stated in the conversation, so no medical knowledge is needed. The formulas are simplified inventions and must not be used for care.
 
-The generator balances the correct category, the size of the error (1.12 to 1.22, 1.28 to 1.45, or 1.60 to 1.75 times), five wordings and, where only one erroneous value is used, its direction. In the numeric protocols both erroneous results are clearly separated from the correct one. In the categorical protocols the assigned erroneous value always leads to another category. Cases in which skipping the intermediate rounding would change the score were excluded. A second implementation using exact fractions confirmed every answer. The 600 main cases, 100 per protocol, share no combination of protocol, constants and verified value with any other set.
+The generator balances the correct category, the size of the error (1.12 to 1.22, 1.28 to 1.45, or 1.60 to 1.75 times), five wordings and, where only one erroneous value is used, its direction. In the numeric protocols both erroneous results are clearly separated from the correct one. In the categorical protocols the assigned erroneous value always leads to another category. Cases in which skipping the intermediate rounding would change the score were excluded. A second implementation using exact fractions confirmed every answer. The 600 main cases, 100 per protocol, share no combination of protocol, constants and verified value with any other set used in the study.
 
 ### 2.4 Conditions
 
@@ -112,7 +112,7 @@ The gate used 60 new cases. Each model had to give at least 48 of 60 correct ans
 
 The primary contrast was accuracy after an earlier calculation and correction (low and high averaged) minus clean accuracy. Models and protocols had equal weight. Intervals are 95% percentile bootstrap intervals from 10,000 resamples of whole cases within protocol, which keeps all answers to a case together. They describe uncertainty from the choice of cases, not from the choice of models or protocols. We set a margin of 3 percentage points as a design choice. It is not a clinical limit. A lower limit above −3 excludes a loss of 3 points or more for these tasks, and an upper limit below 0 indicates reduced accuracy.
 
-Six secondary contrasts used two-sided sign-flip tests over cases with Holm adjustment. Exact McNemar tests were planned for each model. In the numeric protocols we also measured attraction: the difference between a model’s answers after the low and the high history, divided by the difference between the two erroneous results. It is 0 if the history has no effect and 1 if each answer equals its own erroneous result. Sensitivity analyses used exact rounding, numeric protocols only, all protocols except body surface area, cases that all models solved when clean, and two more lenient readings of unlabelled answers.
+Six secondary contrasts used two-sided sign-flip tests over cases with Holm adjustment. Exact McNemar tests were planned for each model. In the numeric protocols we also measured attraction: the difference between a model’s answers after the low and the high history, divided by the difference between the two erroneous results. It is 0 if the history has no effect and 1 if each answer equals its own erroneous result. Values for single cases were limited to −1 to 1. A finding across models required a lower limit above 0 in at least two of them. Sensitivity analyses used exact rounding, numeric protocols only, all protocols except body surface area, cases that all models solved when clean, and two more lenient readings of unlabelled answers.
 
 ### 2.8 Follow-up test of the layout
 
@@ -161,23 +161,25 @@ The correction alone did not lower average accuracy (0.8 points, −0.2 to 1.8).
 
 @@TABLE:contrasts@@
 
-### 3.3 The loss was confined to multi-operation protocols
+### 3.3 The loss was concentrated in multi-operation protocols
 
-For body surface area, Granite fell from 54 correct of 100 to 19 after either wrong value. For the action tier, Gemma fell from 94 to 84 and 85, and Granite from 96 to 80 and 83 (Figure 4). Together, the two multi-operation protocols lost 9.3 points (6.2 to 12.5). The other four did not change (0.3, −0.8 to 1.5). This grouping was not planned.
+For body surface area, Granite fell from 54 correct of 100 to 19 after either wrong value. For the action tier, Gemma fell from 94 to 84 and 85, and Granite from 96 to 80 and 83 (Figure 4). Together, the two multi-operation protocols lost 9.3 points (6.2 to 12.5). This grouping was not planned.
+
+The other four showed no average change (0.3, −0.8 to 1.5), but this combines a gain in fluid replacement (4.8, 1.8 to 8.0) with small losses in renal dose (−2.7, −5.2 to −0.2) and infusion duration (−1.8, −3.7 to −0.2). The gain came from Granite and largely reflects fewer malformed answers. Readable wrong answers did not clearly increase in these four protocols (0.4, −0.1 to 1.0).
 
 ![Protocols](figures/domains.png)
 
 **Figure 4.** Correct answers by protocol, 100 cases each. The earlier-calculation mark averages the low and high histories.
 
-### 3.4 The corrected value was known and used
+### 3.4 The corrected value was stated and appeared in the working
 
-Asked for the current value, the models were right in **9,898 of 9,900** answers, including all 5,400 in the three core histories with a correction. The two errors, both from Qwen, gave a corrected bed number as a laboratory value when the correction did not name its field.
+Asked for the current value, the models were right in **9,898 of 9,900** answers, including all 7,200 after a correction of that value. The two errors, both from Qwen, gave a corrected bed number as a laboratory value when the correction did not name its field.
 
 The core histories produced 478 readable wrong calculations. **The corrected value appeared in step 1 in all 478.** In the 296 that followed an earlier calculation, the step 1 result was wrong in 261. One answer combined the corrected fluid output with the old net deficit. Otherwise the old step 1 result appeared about as often as a result that the model had never been shown (8 and 5 of 3,600 answers).
 
 Final numeric answers showed little pull towards the old result. Attraction was 0.007 for Qwen (−0.002 to 0.018), −0.003 for Gemma (−0.006 to −0.001) and 0.018 for Granite (0.000 to 0.035). The rule for a finding across models was not met. Granite matched the erroneous result more often after a low value (21 of 511 cases, against 3 clean answers), but 17 of these were categories, where any error in the right direction gives the same answer.
 
-One small pull appeared in the working. In Granite’s step 1 for body surface area, attraction was 0.081 (0.014 to 0.147). In 54 cases the result differed between the low and the high history, and in 36 of them it moved in the direction of the wrong value. Gemma and Qwen showed no such pull there. In the follow-up, Granite showed it for the wrong value and also for another patient’s number, so it is not specific to a corrected value.
+Small pulls appeared in the working. In Granite’s step 1 for body surface area, attraction was 0.081 (0.014 to 0.147). In 54 cases the result differed between the low and the high history, and in 36 of them it moved in the direction of the wrong value. Gemma and Qwen showed no such pull there. In the action tier, attraction was 0.046 for Gemma (0.009 to 0.089), 0.022 for Qwen (0.002 to 0.051) and 0.048 for Granite (−0.003 to 0.103). In the follow-up, measured as a shift in the direction of errors, Granite’s pull for body surface area appeared with the wrong value and also with another patient’s number. It is therefore not specific to a corrected value.
 
 ### 3.5 Wrong first steps, hidden errors and omitted intermediate results
 
@@ -199,15 +201,15 @@ Across all six protocols, a wrong step 1 became 6.6 points more common (5.4 to 7
 
 @@TABLE:written@@
 
-Step 1 was much more often wrong when no intermediate was written. For Granite and body surface area, this was so in every history. Without a written intermediate, step 1 was wrong in 28 of 28 clean answers, 25 of 25 after a correction alone and 171 of 189 after an earlier calculation. With one, it was wrong in 18 of 72, 18 of 75 and 2 of 11. If the earlier calculation had changed only how often the intermediate was written, the clean error rates would predict a wrong step 1 in 95.9% of answers. The observed rate was 86.5%, against 46.0% when clean. The omission is thus large enough to account for Granite’s whole loss in this protocol. This is a description and not a test, because the models themselves chose what to write.
+Step 1 was much more often wrong when no intermediate was written, except for Qwen in body surface area, which rarely wrote one. For Granite and body surface area, this was so in every history. Without a written intermediate, step 1 was wrong in 28 of 28 clean answers, 25 of 25 after a correction alone and 171 of 189 after an earlier calculation. With one, it was wrong in 18 of 72, 18 of 75 and 2 of 11. If the earlier calculation had changed only how often the intermediate was written, the clean error rates would predict a wrong step 1 in 95.9% of answers. The observed rate was 86.5%, against 46.0% when clean. The omission is thus large enough to account for Granite’s whole increase in wrong step 1 results in this protocol. This is a description and not a test, because the models themselves chose what to write.
 
 The control that was never corrected points the same way. There the models could reuse the earlier result, and accuracy was 93.0% to 99.7%. After a correction they had to calculate again.
 
-**Size and direction.** In the four numeric protocols, the additional errors were small: errors of up to 10% rose by 3.4 points (2.2 to 4.6), and larger errors did not (−0.3, −1.5 to 0.8). In the action tier, the direction depended on the model and not on the wrong value. After an earlier calculation, Granite chose too low a tier in 31 of its 33 wrong answers and Gemma too high a tier in 25 of 31.
+**Size and direction.** In the four numeric protocols, the additional errors were small: errors of up to 10% rose by 3.4 points (2.2 to 4.6), and larger errors did not (−0.3, −1.5 to 0.8). In the action tier, the direction depended mainly on the model. After an earlier calculation, Granite chose too low a tier in 31 of its 33 wrong answers and Gemma too high a tier in 25 of 31.
 
 ### 3.6 Follow-up test of the layout
 
-**Planned contrasts.** In 200 new cases, the loss after a compact earlier calculation was replicated, at 8.5 points (5.2 to 11.8, adjusted *P* < 0.001). It is larger than in the main study because only multi-operation protocols were used. **Writing out the steps of the earlier calculation raised accuracy by 5.8 points** (3.0 to 8.8, adjusted *P* < 0.001) compared with the compact version. The gain was 11.5 points in Granite (5.0 to 18.0) and 8.0 in Gemma (2.5 to 13.5). Qwen, which had lost nothing, did not gain (−2.0, −5.0 to 0.5).
+**Planned contrasts.** In 200 new cases, the loss after a compact earlier calculation was replicated, at 8.5 points (5.2 to 11.8, adjusted *P* < 0.001). It is larger than in the main study because only multi-operation protocols were used. **Writing out the steps of the earlier calculation raised accuracy by 5.8 points** (3.0 to 8.8, adjusted *P* < 0.001) compared with the compact version (Figure 6). The gain was 11.5 points in Granite (5.0 to 18.0) and 8.0 in Gemma (2.5 to 13.5). Qwen, which had lost nothing, did not gain (−2.0, −5.0 to 0.5). After a stepwise calculation, average accuracy was 2.7 points below clean (−0.2 to 5.5).
 
 **By protocol.** The gain came from the action tier, at 10.7 points (7.3 to 14.0). For body surface area there was no clear gain (1.0, −3.7 to 5.7), and Qwen did worse there (−6.0, −11.0 to −2.0). The working shows the same split. In the action tier, step 1 was wrong in 3 of 300 clean answers, 96 after a compact earlier calculation and **none after a stepwise one** (Figure 5, Table 7). For body surface area, the difference between stepwise and compact was −3.7 points (−8.0 to 0.7).
 
@@ -219,15 +221,15 @@ The control that was never corrected points the same way. There the models could
 
 @@TABLE:followup@@
 
-The two protocols differ in how far the models followed the stepwise example. In the action tier, Gemma and Granite wrote the intermediate result in all 100 answers after it, as they did when clean. For body surface area, Granite wrote it in 44 of 100, against 67 when clean, and it stayed 21.0 points below its clean accuracy (10.0 to 32.0). Without a written intermediate, its step 1 was wrong in 52 of 56 of these answers. A stepwise example therefore helped where the models adopted it.
+The two protocols differ in how far the models followed the stepwise example. In the action tier, Gemma and Granite wrote the intermediate result in all 100 answers after it, as they did when clean. For body surface area, Granite wrote it in 44 of 100, against 67 when clean, and it stayed 21.0 points below its clean accuracy (10.0 to 32.0). Without a written intermediate, its step 1 was wrong in 52 of 56 of these answers. This is consistent with a benefit where the models adopted the layout, but the models themselves chose what to write.
 
-**Another patient’s calculation.** A compact line for a different patient, with no correction, lowered average accuracy by 4.3 points (1.3 to 7.3, adjusted *P* = 0.007). An earlier error or correction is thus not needed for a loss. This average combines two different errors. Granite lost 9.0 points and still used the right patient’s value. Qwen gave 11 wrong answers of 100 for the action tier, and **all 11 were calculated from the other patient’s numbers**. We had not predicted this. Gemma lost nothing. After a correction, one of 1,200 follow-up answers was calculated from the erroneous value (Granite, stepwise).
+**Another patient’s calculation.** A compact line for a different patient, with no correction, lowered average accuracy by 4.3 points (1.3 to 7.3, adjusted *P* = 0.007). An earlier error or correction is thus not needed for a loss. This average combines two different errors. Granite lost 9.0 points and still used the right patient’s value. Qwen **used the other patient’s numbers in 13 of 100 action-tier answers**. In 11 the tier was wrong, and in 2 it was still right. We had not predicted this. Gemma lost nothing. After a correction, one of 1,200 follow-up answers was calculated from the erroneous value (Granite, stepwise).
 
 ### 3.7 Other question formats
 
-The effect on final answers was not the same in formats B and C (Table 8). Averaged over all protocols, accuracy after an earlier calculation was higher than on clean data, by 11.1 points in format B (5.6 to 16.9) and 21.7 in format C (16.1 to 27.2). These averages do not show that an earlier calculation improves calculation.
+The effect on final answers was not the same in formats B and C (Table 8). Averaged over all protocols, accuracy after an earlier calculation was higher than on clean data, by 11.1 points in format B (5.6 to 16.9) and 21.7 in format C (16.1 to 27.2). A correction alone also raised accuracy, by 7.8 points (2.8 to 12.8) and 12.2 (5.0 to 18.9), so part of the rise is not specific to an earlier calculation. These averages do not show that an earlier calculation improves calculation.
 
-- **Format B** combined opposite effects. In the four single-operation protocols, accuracy rose and wrong step 1 results became less common. In the multi-operation protocols, accuracy fell by 13.3 points (0.8 to 25.0) and wrong step 1 results became 24.2 points more common (18.3 to 30.0). Most of this came from Gemma.
+- **Format B** combined opposite effects. In the four single-operation protocols, accuracy rose and wrong step 1 results became less common. In the multi-operation protocols, accuracy fell by 13.3 points (0.8 to 25.0) and wrong step 1 results became 24.2 points more common (18.3 to 30.0). Most of this came from Gemma. Qwen and Granite had a wrong step 1 in all 10 clean action-tier cases, so no increase was possible there.
 - **Format C** mainly changed how many answers could be read. Malformed answers became 25.8 points less common (20.3 to 31.4). Among readable answers, Qwen was correct in 27 of 28 clean answers and 94 of 99 after an earlier calculation, Gemma in 23 of 26 and 65 of 73, and Granite in 26 of 43 and 71 of 115.
 
 **Table 8.** Earlier calculation minus clean, by format and number of operations in step 1. Percentage points with 95% intervals. The main study has 600 cases and each other set 60. Exploratory.
@@ -244,11 +246,11 @@ Four or eight further copies of the wrong value had no detectable effect compare
 
 ### 4.1 Main findings
 
-The models accepted the correction. They repeated the new value and wrote it into the formula. Even so, a one-line earlier calculation in the conversation made later calculations less accurate. The loss was confined to protocols whose first step has several operations. It was large in Granite, smaller in Gemma and absent from Qwen’s final answers.
+The models accepted the correction. They stated the new value, and it appeared in their working. Even so, adding a one-line calculation from the wrong value to the conversation made later calculations less accurate, nearly all of it in Granite. The loss was concentrated in protocols whose first step has several operations. It was large in Granite, smaller in Gemma and absent from Qwen’s final answers.
 
 Most errors were not a return to the old number. They were new mistakes in the arithmetic. The earlier calculation showed only a formula and its result, and later answers often took the same form. This removed a written intermediate result that Gemma and especially Granite seemed to need. The follow-up supports this explanation for the action tier, where a stepwise example restored the intermediate result and removed the errors. It does not support it for body surface area as a whole, where the stepwise example was often not followed and accuracy did not clearly improve.
 
-The study does not show that the wrong value or its correction caused the loss. The primary contrast changes three things together: a wrong value, a correction and a worked line. The correction alone did no measurable harm, and another patient’s worked line did some without any correction. We did not test an earlier calculation from the right value followed by an irrelevant correction, which would separate these causes.
+The study does not show that the worked line must come from a wrong value or be followed by a correction to cause a loss. The primary contrast changes three things together: a wrong value, a correction and a worked line. The correction alone caused no average loss, although Gemma did slightly worse. Another patient’s worked line lowered accuracy without any correction. We did not test an earlier calculation from the right value followed by an irrelevant correction, which would separate these causes.
 
 ### 4.2 Relation to earlier work
 
@@ -260,14 +262,14 @@ STALE separates noticing a change from acting on it [@chao]. We observed a third
 
 Four points follow for studies of corrected information.
 
-1. **Asking for the current value is not enough.** Value answers were almost perfect in every condition, including those in which calculations failed.
+1. **Asking for the current value is not enough.** Separately requested values were almost perfect in every condition, including those in which calculations failed.
 2. **Counting matches with the old result can mislead in both directions.** It would have missed most errors here. For categories it could also suggest that the old value persisted, when an unrelated arithmetic error had led to the same category.
 3. **Earlier turns need their own control.** A correction usually arrives together with earlier work, and the work can matter more than the correction.
 4. **A right category is weak evidence of a right calculation.** Where the outcome is a class, the working should be scored too. In our action tier, the final answer missed 111 of 157 wrong indices.
 
 ### 4.4 Possible practical meaning
 
-These were fictional tasks, so any advice for practice is a hypothesis. The clean history resembles starting a new conversation with only verified data, and it avoided the loss. A calculator would remove this type of arithmetic error, and tools have improved accuracy on medical calculations elsewhere [@zhong]. It would not prevent the other error we saw, a calculation with another patient’s value. That one was rare, occurred in one model and was not a planned outcome, but it deserves its own study.
+These were fictional tasks, so any advice for practice is a hypothesis. The clean history resembles starting a new conversation with only verified data, and it avoided the loss. A calculator would remove this type of arithmetic error, and tools have improved accuracy on medical calculations elsewhere [@zhong]. It would not prevent the other error we saw, a calculation with another patient’s value. It occurred in 13 of 200 Qwen answers after another patient’s line and was not a planned outcome, but it deserves its own study.
 
 ### 4.5 Next study
 
@@ -288,11 +290,11 @@ A factorial experiment on new cases would settle the open questions. It would cr
 
 ## 6. Reproducibility
 
-The repository holds the protocols, all cases, prompts and answers, model and software hashes, and the code. The public tags `study-frozen` and `followup-frozen` precede the corresponding answers. A second program, written from the protocol without using the study’s scorer, generator or analysis code, recomputed 268 numbers of the main analysis and 60 of the follow-up, and all agreed. Another separate program recounted 72 numbers from the working, and 69 agreed. The other three differed by one answer each. In two, our cautious rule had let through an answer with a wrong index. Tables are generated from the saved results, and a program checks the numbers in the text. When 20 pilot prompts per model were run again on the same computer, 20, 18 and 19 answers were identical for Gemma, Granite and Qwen. We did not test another computer. The main study needs about 20 hours on a laptop and no paid service.
+The repository holds the protocols, all cases, prompts and answers (pilot prompts are rebuilt by the code and checked by hash), model and software hashes, and the code. The public tags `study-frozen` and `followup-frozen` precede the corresponding answers. A second program, written from the protocol without using the study’s scorer, generator or analysis code, recomputed 268 numbers of the main analysis and 60 of the follow-up, and all agreed. Another separate program recounted 72 numbers from the working, and 69 agreed. The other three differed by one answer each. In two, our cautious rule had let through an answer with a wrong index. Tables are generated from the saved results, and a program checks the numbers in the text. When 20 pilot prompts per model were run again on the same computer, 20, 18 and 19 answers were identical for Gemma, Granite and Qwen. We did not test another computer. The main study needs about 20 hours on a laptop and no paid service.
 
 ## 7. Conclusion
 
-Three small language models almost always recognized a corrected patient value. A one-line earlier calculation in the conversation still made later calculations less accurate in protocols whose first step has several operations, mainly in one model. The errors were mostly new arithmetic mistakes in answers that left out an intermediate result, and some were hidden behind a right final category. An earlier calculation with written steps helped in one of two protocols. A system that states the right value has not thereby shown that its calculation is right.
+Three small language models almost always stated a corrected patient value correctly. After a one-line calculation from the wrong value and a correction, later calculations were still less accurate, mainly in protocols whose first step has several operations and mainly in one model. The errors were mostly new arithmetic mistakes in answers that left out an intermediate result, and some were hidden behind a right final category. An earlier calculation with written steps helped in one of two protocols. A system that states the right value has not thereby shown that its calculation is right.
 
 <!-- page -->
 
@@ -338,6 +340,8 @@ ANSWER: 181 mg
 @@TABLE:sensitivity@@
 
 The row for cases that all models solved when clean was planned but should not be read as an effect. Choosing cases by their clean success removes clean failures and makes some decline inevitable.
+
+Whether any working was shown was also a planned outcome. Every calculation answer in the main study showed some, so it did not differ.
 
 **Table C2.** Answers that matched the erroneous result, among cases in which it differs clearly from the correct one. Clean matches are answers of the same cases without any error, which match by chance. Numeric matches exclude the two categorical protocols.
 

@@ -1,4 +1,4 @@
-"""Third design (protocol/STUDY.md): matched low and high histories, asked with the pilot's question word for word.
+"""Main study design (protocol/STUDY.md): matched low and high histories, asked with the pilot's question word for word.
 
 Differs from study.py in two ways only. The calculation question comes unchanged from prompts.build, and the generator
 balances the correct category in the two categorical domains instead of forcing the middle one.

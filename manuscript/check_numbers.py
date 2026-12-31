@@ -51,11 +51,20 @@ sc, sx, se = (split('bsa', Gr, a) for a in (['clean'], ['correct'], ER))
 ss = split('bsa', Gr, ['stepwise'], 'followup')
 fx = lambda k: XC['followup ' + k]
 rd = X['readable']['repair']
+ou = X['other_patient_used']
+assert {v[0] for v in ou} == {Q}
+tp = lambda m: [a3(v) for v in X['pull'][f'threshold|{m}']['mean']]
 CLAIMS = [
     f"In {hid} of the {w}, the final category was still right", f"the working of all {wrong} readable wrong calculations", f"appeared in step 1 in all {wrong}",
     f"In the {after} that followed an earlier calculation, the step 1 result was wrong in {step1}",
     f"the average loss of the other two was {L(XC['accuracy_without_granite']['average'])} point ({I(XC['accuracy_without_granite']['average'])}, *P* = {XC['accuracy_without_granite']['p']:.2f})",
-    f"lost {L(op['main']['ok']['multi']['average'])} points ({I(op['main']['ok']['multi']['average'])}). The other four did not change ({n(op['main']['ok']['single']['average'][0])}, {G_(op['main']['ok']['single']['average'])})",
+    f"lost {L(op['main']['ok']['multi']['average'])} points ({I(op['main']['ok']['multi']['average'])})",
+    f"no average change ({n(op['main']['ok']['single']['average'][0])}, {G_(op['main']['ok']['single']['average'])})",
+    f"fluid replacement ({n(XC['accuracy_fluid']['average'][0])}, {G_(XC['accuracy_fluid']['average'])}) with small losses in renal dose ({n(XC['accuracy_renal']['average'][0])}, {G_(XC['accuracy_renal']['average'])}) and infusion duration ({n(XC['accuracy_infusion']['average'][0])}, {G_(XC['accuracy_infusion']['average'])})",
+    f"in these four protocols ({n(XC['readable_wrong_single']['average'][0])}, {G_(XC['readable_wrong_single']['average'])})",
+    f"attraction was {tp(Ge)[0]} for Gemma ({tp(Ge)[1]} to {tp(Ge)[2]}), {tp(Q)[0]} for Qwen ({tp(Q)[1]} to {tp(Q)[2]}) and {tp(Gr)[0]} for Granite ({tp(Gr)[1]} to {tp(Gr)[2]})",
+    f"by {n(FO['trial']['correction_only']['average'][0])} points ({G_(FO['trial']['correction_only']['average'])}) and {n(FO['repair']['correction_only']['average'][0])} ({G_(FO['repair']['correction_only']['average'])})",
+    f"accuracy was {L(rest['average'])} points below clean ({I(rest['average'])})",
     f"was {n(op['main']['wrong']['multi']['average'][0])} points in the multi-operation protocols ({G_(op['main']['wrong']['multi']['average'])}) and {n(op['main']['wrong']['single']['average'][0])} in the other four ({G_(op['main']['wrong']['single']['average'])})",
     f"in all {y['main', Ge, 'threshold', 'clean']['written']} clean answers for the action tier and in {one(Ge, 'written')} of 200",
     f"in {sc[3]} of 100 clean answers for body surface area and in {se[3]} of 200 afterwards",
@@ -88,7 +97,7 @@ CLAIMS = [
     f"accuracy fell by {L(prim['average'])} percentage points on average (95% CI {I(prim['average'])})",
     f"reduced accuracy by {L(prim['average'])} percentage points (95% CI {I(prim['average'])}",
     f"Granite lost {L(prim['models'][Gr])} points, Gemma {L(prim['models'][Ge])} and Qwen none",
-    f"{right:,} of {asked:,}", f"all {sum(c['n'] for c in core):,} in the three core histories",
+    f"{right:,} of {asked:,}", f"including all {sum(c['n'] for c in facts if c['arm'] not in ('clean', 'clear', 'ambiguous')):,} after a correction of that value",
     f"({sum(K[m, 'shown'] for m, _ in M)} and {sum(K[m, 'not shown'] for m, _ in M)} of 3,600 answers)",
     f"({n(C['correction']['average'][0])} points, {G_(C['correction']['average'])})",
     f"cost {L(C['added']['average'])} points ({I(C['added']['average'])})",
@@ -102,7 +111,7 @@ CLAIMS = [
     f"replicated, at {L(rep['average'])} points ({I(rep['average'])}",
     f"{n(layout['models'][Gr][0])} points in Granite ({G_(layout['models'][Gr])}) and {n(layout['models'][Ge][0])} in Gemma ({G_(layout['models'][Ge])})",
     f"lowered average accuracy by {L(other['average'])} points ({I(other['average'])}, adjusted *P* = {other['holm']:.3f})",
-    f"Granite lost {L(other['models'][Gr])} points and still", f"Qwen gave {f[Q, 'threshold', 'other']['wrong']} wrong answers of 100",
+    f"Granite lost {L(other['models'][Gr])} points and still", "in %d of 100 action-tier answers. In %d the tier was wrong, and in %d it was still right" % (len(ou), sum(not v[1] for v in ou), sum(v[1] for v in ou)),
     f"of {L(S['text after a stray closing tag']['average'])} and {L(S['last number when the label is missing']['average'])} points",
 ]
 assert f[Q, 'threshold', 'other']['wrong_with_corrected'] == 0

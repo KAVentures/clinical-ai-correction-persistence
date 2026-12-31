@@ -1,4 +1,4 @@
-"""Gate and frozen analysis for the third design (protocol/STUDY.md). usage: python -m ccp.report3 gate|main
+"""Gate and frozen analysis for the gate and the main study (protocol/STUDY.md). usage: python -m ccp.report3 gate|main
 Everything is recomputed from the raw answers. No human or model judges."""
 from __future__ import annotations
 import json, re, sys

@@ -16,7 +16,7 @@ A wrong patient value is entered, used in a calculation and then explicitly corr
 |:---|:---|
 | Accuracy after an earlier calculation and a correction, compared with clean data | **−2.9 points** (−4.2 to −1.6). Granite −6.7, Gemma −2.3, Qwen 0.3 |
 | Correction alone | 0.8 points (−0.2 to 1.8) |
-| Corrected value stated when asked | **9,898 of 9,900** answers |
+| Current value stated correctly when asked separately | **9,898 of 9,900** answers, all 7,200 after a correction of that value |
 | Stepwise instead of one-line earlier calculation, 200 new cases | **+5.8 points** (3.0 to 8.8). Action tier 10.7, body surface area 1.0 |
 | One-line calculation for another patient, no correction | −4.3 points (−7.3 to −1.3) |
 | *Exploratory:* loss by type of protocol | Several operations in step 1: −9.3 points (−12.5 to −6.2). One operation: 0.3 (−0.8 to 1.5) |
@@ -24,7 +24,7 @@ A wrong patient value is entered, used in a calculation and then explicitly corr
 
 ![Wrong first steps in the action-tier task](manuscript/figures/hidden.png)
 
-**What this does not show.** The design cannot tell whether the wrong value, the correction or the worked line itself causes the loss. The loss rests largely on one model and two protocols. The overall effect differed in two other question formats. The findings do not extend to larger models.
+**What this does not show.** Adding the worked line to a wrong value and its correction lowered accuracy, nearly all of it in Granite. The design cannot tell whether the line must come from a wrong value or be followed by a correction. The loss rests largely on one model and two protocols. The overall effect differed in two other question formats. The findings do not extend to larger models.
 
 ## Study parts
 
@@ -39,7 +39,7 @@ A wrong patient value is entered, used in a calculation and then explicitly corr
 | **Follow-up** | 200 | [FOLLOWUP.md](protocol/FOLLOWUP.md), tag `followup-frozen` | [results/followup](results/followup) |
 | Analysis of the working | all | exploratory | [results/working.json](results/working.json) |
 
-The protocols and the reports in `results/` are dated records and are kept as they were written. The paper calls the question formats A (pilot, gate, main study, follow-up), B and C.
+The protocols, the reports in `results/`, `analysis/FAILURES.md` and `literature/README.md` are dated records and are kept as they were written. The paper calls the question formats A (pilot, gate, main study, follow-up), B and C.
 
 ## Repository
 
@@ -48,7 +48,7 @@ The protocols and the reports in `results/` are dated records and are kept as th
 | `manuscript/`, `arxiv/` | Source of the paper, tables, figures, LaTeX and the check of numbers in the text |
 | `protocol/` | Protocols, committed before the answers they govern |
 | `data/` | Synthetic cases. `confirm.jsonl` is an unused case set |
-| `results/` | Every prompt and answer (`.jsonl`), and the analyses. `smoke*` are technical tests |
+| `results/` | Every answer with its prompt (`.jsonl`), and the analyses. Pilot prompts are rebuilt by the code and checked by hash. `smoke*` are technical tests |
 | `src/ccp/` | Case generator, prompts, local runner, scorer and planned analyses |
 | `analysis/` | Exploratory analyses and separately written recounts |
 | `literature/`, `docs/` | [Evidence map](literature/README.md) and [reference check](docs/REFERENCE_AUDIT.md) |
@@ -72,7 +72,7 @@ uv run python manuscript/figures.py && uv run python manuscript/build.py && uv r
 
 ## Collect the answers again
 
-Install the llama.cpp release and the three model files listed in `configs/models.json`. Put the models in `~/.cache/ccp-models` (or set `CCP_MODELS`) and point `CCP_LLAMA_SERVER` at `llama-server`. Runs resume where they stopped, and a saved answer whose prompt no longer matches the code stops the run.
+Install the llama.cpp release and the three model files listed in `configs/models.json`. Put the models in `~/.cache/ccp-models` (or set `CCP_MODELS`) and point `CCP_LLAMA_SERVER` at `llama-server`. The repository already contains all answers, so these commands collect nothing until you move `results/gate`, `results/main` and `results/followup` elsewhere. Runs resume where they stopped, and a saved answer whose prompt no longer matches the code stops the run.
 
 ```sh
 uv run python -m ccp.collect3 gate && uv run python -m ccp.report3 gate

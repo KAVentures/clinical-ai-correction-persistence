@@ -37,6 +37,7 @@ def wrong(text, c):
 
 def written(text, c):
     """Step 1 contains a sum of two plain numbers followed by a result (0.912 + 0.72 = 1.632).
+    Written for format A: a sum whose result stands on the next line is missed.
     A lone product does not count: "0.012 x 70 + 0.42 = 0.84" leaves out the addition and states no intermediate result."""
     if c["domain"] not in MULTI:
         return None
@@ -114,6 +115,9 @@ def main():
     labelled = {i for m, i, a in R if a == "clear"}
     out["contrasts"]["accuracy_without_fluid"] = contrast(cases, R, lambda r: r["ok"], keep=lambda c: c["domain"] != "fluid")
     out["contrasts"]["accuracy_vs_irrelevant_correction"] = contrast(cases, R, lambda r: r["ok"], base="clear", keep=lambda c: c["case_id"] in labelled)
+    for d in ("fluid", "renal", "infusion"):
+        out["contrasts"][f"accuracy_{d}"] = contrast(cases, R, lambda r: r["ok"], keep=lambda c: c["domain"] == d)
+    out["contrasts"]["readable_wrong_single"] = contrast(cases, R, lambda r: not r["ok"] and not r["bad"], keep=lambda c: c["domain"] not in MULTI)
     two = MODELS[:2]
     d = np.array([np.mean([100 * (np.mean([R[m, i, a]["ok"] for a in EARLIER]) - R[m, i, "clean"]["ok"]) for m in two]) for i in cases])
     out["contrasts"]["accuracy_without_granite"] = dict(average=boot(d, np.array([c["domain"] for c in cases.values()])), models={}, p=flip(d))
@@ -149,8 +153,13 @@ def main():
             v = {s: np.array([sign(i, m, a) for i, c in fc.items() if c["domain"] == d and c["side"] == s]) for s in EARLIER}
             rng = np.random.default_rng(349); b = [(rng.choice(v["high"], len(v["high"])).mean() - rng.choice(v["low"], len(v["low"])).mean()) * 50 for _ in range(10000)]
             out["pull"][f"followup {d} {a}|{m}"] = [float(v["high"].mean() - v["low"].mean()) * 50, *map(float, np.quantile(b, [.025, .975]))]
+    # Another patient's numbers used in the action tier: the other value or its result in step 1, without the current patient's value.
+    from errors import numbers as N
+    q = [(m, F[m, i, "other"]["ok"], i) for m in MODELS for i, c in fc.items() if c["domain"] == "threshold"
+         for n in [N(step1_text(F[m, i, "other"]["text"]))] if D(c["new"]) not in n and (D(c[c["side"]]) in n or D(c[c["side"] + "1"]) in n)]
+    out["other_patient_used"] = q
     out["same_text"] = {m: sum(R[m, i, "low"]["text"] == R[m, i, "high"]["text"] for i in cases) for m in MODELS}
-    # Other question formats: the two failed trials, and the gate, which used the final format.
+    # Other question formats: the formats B and C, and the gate (format A).
     out["formats"], out["format_counts"], out["readable"] = {}, {}, {}
     out["operations"] = {}
     for s in ("main", "gate", "trial", "repair"):

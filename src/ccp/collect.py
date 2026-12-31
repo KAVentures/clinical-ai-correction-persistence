@@ -1,4 +1,4 @@
-"""Resumable trial and frozen study collection."""
+"""Resumable collection for the format B and C tests."""
 import json, random, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
