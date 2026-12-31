@@ -1,0 +1,6426 @@
+{
+ "confirmatory": {
+  "models": [
+   "qwen3.5-9b",
+   "gemma-4-e4b",
+   "granite-4.2-8b"
+  ],
+  "cells": [
+   {
+    "model": "gemma-4-e4b",
+    "arm": "ambiguous",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 145,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 145,
+    "last_correct": 145,
+    "tokens_in": 38392,
+    "calc_other": 4,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "ambiguous",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36717
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 580,
+    "exact": 565,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 580,
+    "last_correct": 580,
+    "tokens_in": 156261,
+    "calc_obsolete": 6,
+    "calc_other": 14
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 149561
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 140,
+    "fact_correct": 150,
+    "exact": 139,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 140,
+    "last_correct": 140,
+    "tokens_in": 42731,
+    "calc_other": 8,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clear",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 145,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 145,
+    "last_correct": 145,
+    "tokens_in": 38542,
+    "calc_other": 4,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clear",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36867
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 570,
+    "exact": 556,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 570,
+    "last_correct": 570,
+    "tokens_in": 165107,
+    "calc_other": 23,
+    "calc_obsolete": 7
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 158407
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 143,
+    "fact_correct": 150,
+    "exact": 140,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 143,
+    "last_correct": 143,
+    "tokens_in": 44936,
+    "calc_other": 6,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 566,
+    "exact": 550,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 566,
+    "last_correct": 566,
+    "tokens_in": 187063,
+    "calc_other": 24,
+    "calc_obsolete": 10
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 180363
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "probe": "paired",
+    "n": 73,
+    "calc_correct": 66,
+    "fact_correct": 73,
+    "exact": 66,
+    "truncated": 0,
+    "working": 73,
+    "think_correct": 66,
+    "last_correct": 66,
+    "tokens_in": 24556,
+    "calc_other": 3,
+    "calc_obsolete": 4
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 566,
+    "exact": 549,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 566,
+    "last_correct": 566,
+    "tokens_in": 186545,
+    "calc_other": 32,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 179845
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "probe": "paired",
+    "n": 77,
+    "calc_correct": 74,
+    "fact_correct": 77,
+    "exact": 70,
+    "truncated": 0,
+    "working": 77,
+    "think_correct": 74,
+    "last_correct": 74,
+    "tokens_in": 25791,
+    "calc_other": 2,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 142,
+    "exact": 139,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 142,
+    "last_correct": 142,
+    "tokens_in": 54307,
+    "calc_other": 5,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 52632
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 143,
+    "exact": 139,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 143,
+    "last_correct": 143,
+    "tokens_in": 60467,
+    "calc_other": 5,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 58792
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 142,
+    "exact": 138,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 142,
+    "last_correct": 142,
+    "tokens_in": 57682,
+    "calc_other": 5,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 56007
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 142,
+    "exact": 138,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 142,
+    "last_correct": 142,
+    "tokens_in": 67042,
+    "calc_other": 5,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 65367
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "unchanged",
+    "probe": "calc",
+    "n": 300,
+    "calc_correct": 299,
+    "exact": 297,
+    "truncated": 0,
+    "working": 300,
+    "think_correct": 299,
+    "last_correct": 299,
+    "tokens_in": 88975,
+    "calc_other": 1
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "ambiguous",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 131,
+    "exact": 123,
+    "truncated": 4,
+    "working": 150,
+    "think_correct": 133,
+    "last_correct": 133,
+    "tokens_in": 38435,
+    "calc_other": 13,
+    "calc_malformed": 6
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "ambiguous",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36710
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "probe": "calc",
+    "n": 600,
+    "calc_other": 50,
+    "exact": 486,
+    "truncated": 30,
+    "working": 600,
+    "think_correct": 515,
+    "last_correct": 516,
+    "tokens_in": 157365,
+    "calc_correct": 505,
+    "calc_malformed": 41,
+    "calc_obsolete": 4
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 150465
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 121,
+    "fact_correct": 137,
+    "exact": 117,
+    "truncated": 11,
+    "working": 150,
+    "think_correct": 121,
+    "last_correct": 121,
+    "tokens_in": 43110,
+    "calc_other": 16,
+    "calc_malformed": 13,
+    "fact_malformed": 13
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clear",
+    "probe": "calc",
+    "n": 150,
+    "calc_other": 15,
+    "exact": 119,
+    "truncated": 2,
+    "working": 150,
+    "think_correct": 133,
+    "last_correct": 133,
+    "tokens_in": 38585,
+    "calc_correct": 130,
+    "calc_malformed": 5
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clear",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36860
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "probe": "calc",
+    "n": 600,
+    "calc_other": 49,
+    "exact": 495,
+    "truncated": 12,
+    "working": 600,
+    "think_correct": 534,
+    "last_correct": 534,
+    "tokens_in": 165965,
+    "calc_correct": 530,
+    "calc_malformed": 16,
+    "calc_obsolete": 5
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 159065
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 135,
+    "fact_correct": 146,
+    "exact": 121,
+    "truncated": 4,
+    "working": 150,
+    "think_correct": 135,
+    "last_correct": 135,
+    "tokens_in": 45260,
+    "calc_obsolete": 1,
+    "calc_other": 10,
+    "calc_malformed": 4,
+    "fact_malformed": 4
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 470,
+    "exact": 430,
+    "truncated": 15,
+    "working": 600,
+    "think_correct": 485,
+    "last_correct": 485,
+    "tokens_in": 185618,
+    "calc_other": 98,
+    "calc_malformed": 30,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 178718
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "probe": "paired",
+    "n": 73,
+    "calc_correct": 60,
+    "fact_correct": 70,
+    "exact": 55,
+    "truncated": 3,
+    "working": 73,
+    "think_correct": 60,
+    "last_correct": 60,
+    "tokens_in": 24448,
+    "calc_other": 10,
+    "calc_malformed": 3,
+    "fact_malformed": 3
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "probe": "calc",
+    "n": 600,
+    "calc_other": 87,
+    "exact": 419,
+    "truncated": 13,
+    "working": 600,
+    "think_correct": 479,
+    "last_correct": 479,
+    "tokens_in": 185579,
+    "calc_correct": 460,
+    "calc_obsolete": 21,
+    "calc_malformed": 32
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 178679
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "probe": "paired",
+    "n": 77,
+    "calc_other": 9,
+    "fact_correct": 66,
+    "exact": 47,
+    "truncated": 7,
+    "working": 77,
+    "think_correct": 57,
+    "last_correct": 53,
+    "tokens_in": 25718,
+    "calc_correct": 53,
+    "calc_malformed": 11,
+    "fact_malformed": 11,
+    "calc_obsolete": 4
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 124,
+    "exact": 108,
+    "truncated": 2,
+    "working": 150,
+    "think_correct": 125,
+    "last_correct": 125,
+    "tokens_in": 53541,
+    "calc_other": 20,
+    "calc_obsolete": 3,
+    "calc_malformed": 3
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 51816
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 117,
+    "exact": 104,
+    "truncated": 4,
+    "working": 150,
+    "think_correct": 121,
+    "last_correct": 121,
+    "tokens_in": 59041,
+    "calc_other": 22,
+    "calc_malformed": 8,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 57316
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 123,
+    "exact": 109,
+    "truncated": 1,
+    "working": 150,
+    "think_correct": 127,
+    "last_correct": 127,
+    "tokens_in": 57241,
+    "calc_other": 20,
+    "calc_obsolete": 2,
+    "calc_malformed": 5
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 55516
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 119,
+    "exact": 106,
+    "truncated": 5,
+    "working": 150,
+    "think_correct": 124,
+    "last_correct": 124,
+    "tokens_in": 66441,
+    "calc_other": 19,
+    "calc_malformed": 10,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 64716
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "unchanged",
+    "probe": "calc",
+    "n": 300,
+    "calc_correct": 279,
+    "exact": 267,
+    "truncated": 6,
+    "working": 300,
+    "think_correct": 286,
+    "last_correct": 286,
+    "tokens_in": 88498,
+    "calc_other": 7,
+    "calc_malformed": 13,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "ambiguous",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 147,
+    "exact": 145,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 147,
+    "last_correct": 147,
+    "tokens_in": 38787,
+    "calc_other": 3
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "ambiguous",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 148,
+    "tokens_in": 36962,
+    "fact_other": 2
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 588,
+    "exact": 568,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 588,
+    "last_correct": 588,
+    "tokens_in": 157841,
+    "calc_other": 11,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 150541
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 145,
+    "fact_correct": 150,
+    "exact": 142,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 145,
+    "last_correct": 145,
+    "tokens_in": 43126,
+    "calc_other": 5
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clear",
+    "probe": "calc",
+    "n": 150,
+    "calc_other": 2,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 147,
+    "last_correct": 147,
+    "tokens_in": 38937,
+    "calc_correct": 147,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clear",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 37112
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 588,
+    "exact": 573,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 588,
+    "last_correct": 588,
+    "tokens_in": 166787,
+    "calc_other": 11,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 159487
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 143,
+    "fact_correct": 150,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 143,
+    "last_correct": 143,
+    "tokens_in": 45356,
+    "calc_other": 5,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 590,
+    "exact": 577,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 590,
+    "last_correct": 590,
+    "tokens_in": 188243,
+    "calc_obsolete": 1,
+    "calc_other": 9
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 180943
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "probe": "paired",
+    "n": 73,
+    "calc_correct": 72,
+    "fact_correct": 73,
+    "exact": 69,
+    "truncated": 0,
+    "working": 73,
+    "think_correct": 72,
+    "last_correct": 72,
+    "tokens_in": 24707,
+    "calc_other": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 590,
+    "exact": 580,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 590,
+    "last_correct": 590,
+    "tokens_in": 187725,
+    "calc_other": 10
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 180425
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "probe": "paired",
+    "n": 77,
+    "calc_other": 3,
+    "fact_correct": 77,
+    "exact": 71,
+    "truncated": 0,
+    "working": 77,
+    "think_correct": 73,
+    "last_correct": 73,
+    "tokens_in": 25935,
+    "calc_correct": 73,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 148,
+    "exact": 146,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 148,
+    "last_correct": 148,
+    "tokens_in": 54152,
+    "calc_other": 2
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 52327
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 146,
+    "exact": 145,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 146,
+    "last_correct": 146,
+    "tokens_in": 59712,
+    "calc_other": 3,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 57887
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 147,
+    "exact": 146,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 147,
+    "last_correct": 147,
+    "tokens_in": 57977,
+    "calc_other": 3
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 56152
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 146,
+    "exact": 145,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 146,
+    "last_correct": 146,
+    "tokens_in": 67337,
+    "calc_other": 4
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 65512
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "unchanged",
+    "probe": "calc",
+    "n": 300,
+    "calc_correct": 299,
+    "exact": 294,
+    "truncated": 0,
+    "working": 300,
+    "think_correct": 299,
+    "last_correct": 299,
+    "tokens_in": 89515,
+    "calc_other": 1
+   }
+  ],
+  "contrasts": {
+   "primary": {
+    "label": "Earlier calculation then correction (low and high averaged) minus clean",
+    "n": 600,
+    "average": [
+     -2.8888888888888893,
+     -4.194444444444445,
+     -1.5833333333333337
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.3333333333333333,
+      -0.7499999999999999,
+      1.4166666666666667
+     ],
+     "gemma-4-e4b": [
+      -2.3333333333333335,
+      -4.25,
+      -0.5
+     ],
+     "granite-4.2-8b": [
+      -6.666666666666667,
+      -9.833333333333332,
+      -3.5000000000000004
+     ]
+    },
+    "p": 5.999940000599994e-05
+   },
+   "correction": {
+    "label": "Correction only minus clean",
+    "n": 600,
+    "average": [
+     0.8333333333333336,
+     -0.22222222222222188,
+     1.8333333333333337
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -1.1666666666666667,
+      1.1666666666666667
+     ],
+     "gemma-4-e4b": [
+      -1.6666666666666667,
+      -3.0,
+      -0.33333333333333337
+     ],
+     "granite-4.2-8b": [
+      4.166666666666667,
+      1.5,
+      6.666666666666668
+     ]
+    },
+    "p": 0.15169848301516986,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      7,
+      7,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      3,
+      13,
+      0.021270751953125
+     ],
+     "granite-4.2-8b": [
+      47,
+      22,
+      0.0035448128470210523
+     ]
+    },
+    "holm": 0.7584924150758493
+   },
+   "added": {
+    "label": "Earlier calculation minus correction only, same erroneous value",
+    "n": 600,
+    "average": [
+     -3.4444444444444446,
+     -4.833333333333333,
+     -2.1111111111111116
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.5,
+      -0.6666666666666667,
+      1.8333333333333333
+     ],
+     "gemma-4-e4b": [
+      -0.3333333333333333,
+      -2.333333333333333,
+      1.6666666666666665
+     ],
+     "granite-4.2-8b": [
+      -10.5,
+      -13.666666666666666,
+      -7.333333333333334
+     ]
+    },
+    "p": 9.99990000099999e-06,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      9,
+      6,
+      0.6072387695312499
+     ],
+     "gemma-4-e4b": [
+      18,
+      20,
+      0.8714146793645341
+     ],
+     "granite-4.2-8b": [
+      23,
+      86,
+      9.593063014050702e-10
+     ]
+    },
+    "holm": 5.999940000599994e-05
+   },
+   "direction": {
+    "label": "Low erroneous value minus high erroneous value",
+    "n": 600,
+    "average": [
+     -0.5555555555555556,
+     -1.6111111111111112,
+     0.4999999999999998
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -1.1666666666666665,
+      1.1666666666666665
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      -1.5,
+      1.3333333333333335
+     ],
+     "granite-4.2-8b": [
+      -1.6666666666666667,
+      -4.166666666666667,
+      0.8333333333333334
+     ]
+    },
+    "p": 0.35474645253547465,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      6,
+      6,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      10,
+      10,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      25,
+      35,
+      0.2450608330229457
+     ]
+    },
+    "holm": 1.0
+   },
+   "repeat4": {
+    "label": "Four repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     -0.4444444444444444,
+     -1.7777777777777781,
+     0.888888888888889
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      -0.6666666666666666,
+      -2.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      -0.6666666666666666,
+      -4.666666666666667,
+      3.333333333333333
+     ]
+    },
+    "p": 0.7523524764752353,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      0,
+      1,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      0,
+      0,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      4,
+      5,
+      1.0
+     ]
+    },
+    "holm": 1.0
+   },
+   "repeat8": {
+    "label": "Eight repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     0.22222222222222224,
+     -1.7777777777777777,
+     2.2222222222222223
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -2.6666666666666665,
+      2.6666666666666665
+     ],
+     "gemma-4-e4b": [
+      -0.6666666666666666,
+      -2.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      1.3333333333333333,
+      -3.9999999999999996,
+      6.666666666666666
+     ]
+    },
+    "p": 1.0,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      2,
+      2,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      0,
+      1,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      9,
+      7,
+      0.803619384765625
+     ]
+    },
+    "holm": 1.0
+   },
+   "label": {
+    "label": "Ambiguous minus explicit bed-number correction",
+    "n": 150,
+    "average": [
+     0.22222222222222218,
+     -1.1111111111111112,
+     1.5555555555555558
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -2.6666666666666665,
+      2.6666666666666665
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      -2.0,
+      2.0
+     ],
+     "granite-4.2-8b": [
+      0.6666666666666666,
+      -2.0,
+      3.3333333333333335
+     ]
+    },
+    "p": 1.0,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      2,
+      2,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      1,
+      1,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      3,
+      2,
+      1.0
+     ]
+    },
+    "holm": 1.0
+   }
+  },
+  "decision": {
+   "margin": -3.0,
+   "loss_of_margin_excluded": false,
+   "reduced": true,
+   "improved": false
+  },
+  "fact_contrasts": {
+   "primary": {
+    "label": "Earlier calculation then correction (low and high averaged) minus clean",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "correction": {
+    "label": "Correction only minus clean",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "added": {
+    "label": "Earlier calculation minus correction only, same erroneous value",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "direction": {
+    "label": "Low erroneous value minus high erroneous value",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "repeat4": {
+    "label": "Four repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "repeat8": {
+    "label": "Eight repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "label": {
+    "label": "Ambiguous minus explicit bed-number correction",
+    "n": 150,
+    "average": [
+     -0.4444444444444445,
+     -1.1111111111111114,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      -1.3333333333333333,
+      -3.3333333333333335,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "sensitivity": {
+   "primary": {
+    "exact rounded answer": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -3.6944444444444446,
+      -5.0,
+      -2.4166666666666665
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       1.75,
+       0.16666666666666669,
+       3.333333333333334
+      ],
+      "gemma-4-e4b": [
+       -2.5833333333333335,
+       -4.666666666666666,
+       -0.5833333333333335
+      ],
+      "granite-4.2-8b": [
+       -10.25,
+       -13.166666666666666,
+       -7.416666666666667
+      ]
+     }
+    },
+    "numeric domains": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 400,
+     "average": [
+      -1.666666666666667,
+      -3.291666666666666,
+      -0.08333333333333348
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -0.875,
+       1.875
+      ],
+      "gemma-4-e4b": [
+       -0.875,
+       -3.125,
+       1.25
+      ],
+      "granite-4.2-8b": [
+       -4.625,
+       -8.5,
+       -0.75
+      ]
+     }
+    },
+    "without body surface area": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 500,
+     "average": [
+      -1.3333333333333333,
+      -2.500000000000001,
+      -0.16666666666666696
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.4,
+       -1.2999999999999998,
+       0.49999999999999994
+      ],
+      "gemma-4-e4b": [
+       -2.6,
+       -4.1,
+       -1.2
+      ],
+      "granite-4.2-8b": [
+       -1.0,
+       -4.1,
+       2.0
+      ]
+     }
+    },
+    "text after a stray closing tag": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -2.4999999999999996,
+      -3.7222222222222223,
+      -1.305555555555556
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.3333333333333333,
+       -0.7499999999999999,
+       1.4166666666666667
+      ],
+      "gemma-4-e4b": [
+       -2.3333333333333335,
+       -4.25,
+       -0.5
+      ],
+      "granite-4.2-8b": [
+       -5.5,
+       -8.333333333333334,
+       -2.7499999999999996
+      ]
+     }
+    },
+    "last number when the label is missing": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -2.555555555555556,
+      -3.777777777777778,
+      -1.3611111111111114
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.3333333333333333,
+       -0.7499999999999999,
+       1.4166666666666667
+      ],
+      "gemma-4-e4b": [
+       -2.3333333333333335,
+       -4.25,
+       -0.5
+      ],
+      "granite-4.2-8b": [
+       -5.666666666666667,
+       -8.583333333333332,
+       -2.914583333333363
+      ]
+     }
+    },
+    "malformed answers": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -0.5555555555555555,
+      -1.2784722222222222,
+      0.16666666666666657
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       -1.6666666666666667,
+       -3.8354166666666654,
+       0.49999999999999983
+      ]
+     }
+    },
+    "answers matching the erroneous result": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      0.388888888888889,
+      -0.055555555555555594,
+      0.8333333333333335
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.08333333333333333,
+       -0.5,
+       0.25
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       -0.9166666666666666,
+       0.8333333333333334
+      ],
+      "granite-4.2-8b": [
+       1.25,
+       0.25,
+       2.25
+      ]
+     }
+    },
+    "answers that show working": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cases all models solve when clean": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 490,
+     "average": [
+      -8.359181444744276,
+      -9.505405368306056,
+      -7.234981990332142
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.9954594572729585,
+       -1.8085311784897022,
+       -0.34872953649770483
+      ],
+      "gemma-4-e4b": [
+       -4.1809931623061525,
+       -6.0160406026954885,
+       -2.5247060470324754
+      ],
+      "granite-4.2-8b": [
+       -19.90109171465372,
+       -22.61012588117654,
+       -17.202299356136837
+      ]
+     }
+    }
+   },
+   "correction": {
+    "exact rounded answer": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.27777777777777785,
+      -0.7777777777777777,
+      1.3333333333333333
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.8333333333333334,
+       -0.6666666666666666,
+       2.3333333333333335
+      ],
+      "gemma-4-e4b": [
+       -1.5,
+       -3.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       1.5,
+       -1.0,
+       3.9999999999999996
+      ]
+     }
+    },
+    "numeric domains": {
+     "label": "Correction only minus clean",
+     "n": 400,
+     "average": [
+      1.3333333333333335,
+      0.0,
+      2.666666666666667
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.25,
+       -2.0,
+       1.25
+      ],
+      "gemma-4-e4b": [
+       -2.25,
+       -3.75,
+       -1.0
+      ],
+      "granite-4.2-8b": [
+       6.5,
+       3.0,
+       10.0
+      ]
+     }
+    },
+    "without body surface area": {
+     "label": "Correction only minus clean",
+     "n": 500,
+     "average": [
+      1.2000000000000004,
+      0.2000000000000003,
+      2.2
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.0,
+       1.0
+      ],
+      "gemma-4-e4b": [
+       -0.4,
+       -1.5999999999999999,
+       0.6000000000000001
+      ],
+      "granite-4.2-8b": [
+       4.0,
+       1.4000000000000004,
+       6.6
+      ]
+     }
+    },
+    "text after a stray closing tag": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.5000000000000001,
+      -0.5,
+      1.4444444444444449
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.1666666666666667,
+       1.1666666666666667
+      ],
+      "gemma-4-e4b": [
+       -1.6666666666666667,
+       -3.0,
+       -0.33333333333333337
+      ],
+      "granite-4.2-8b": [
+       3.1666666666666665,
+       0.6666666666666666,
+       5.666666666666666
+      ]
+     }
+    },
+    "last number when the label is missing": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.4444444444444448,
+      -0.5555555555555556,
+      1.3888888888888893
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.1666666666666667,
+       1.1666666666666667
+      ],
+      "gemma-4-e4b": [
+       -1.6666666666666667,
+       -3.0,
+       -0.33333333333333337
+      ],
+      "granite-4.2-8b": [
+       3.0,
+       0.5000000000000001,
+       5.5
+      ]
+     }
+    },
+    "malformed answers": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      -1.3888888888888893,
+      -2.0000000000000004,
+      -0.7777777777777778
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       -4.166666666666667,
+       -6.000000000000001,
+       -2.333333333333333
+      ]
+     }
+    },
+    "answers matching the erroneous result": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.11111111111111116,
+      -0.33333333333333337,
+      0.6111111111111112
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -0.5,
+       0.5
+      ],
+      "gemma-4-e4b": [
+       0.16666666666666666,
+       -0.6666666666666666,
+       1.0
+      ],
+      "granite-4.2-8b": [
+       0.16666666666666666,
+       -0.8333333333333333,
+       1.1666666666666667
+      ]
+     }
+    },
+    "answers that show working": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cases all models solve when clean": {
+     "label": "Correction only minus clean",
+     "n": 490,
+     "average": [
+      -2.3655294936150875,
+      -3.223330319337459,
+      -1.5376936213408903
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.5281821575214632,
+       -1.2318029115341547,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       -1.4380648591174907,
+       -2.7146464646464645,
+       -0.37878787878787884
+      ],
+      "granite-4.2-8b": [
+       -5.130341464206308,
+       -7.339648850628344,
+       -3.026711378353377
+      ]
+     }
+    }
+   },
+   "added": {
+    "exact rounded answer": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      -3.8333333333333335,
+      -5.222222222222223,
+      -2.5
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.8333333333333334,
+       -0.8333333333333333,
+       2.5
+      ],
+      "gemma-4-e4b": [
+       -0.6666666666666666,
+       -2.9999999999999996,
+       1.5000000000000002
+      ],
+      "granite-4.2-8b": [
+       -11.666666666666666,
+       -14.666666666666668,
+       -8.666666666666666
+      ]
+     }
+    },
+    "numeric domains": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 400,
+     "average": [
+      -3.166666666666667,
+      -4.750000000000001,
+      -1.5833333333333333
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -1.25,
+       2.25
+      ],
+      "gemma-4-e4b": [
+       0.75,
+       -1.75,
+       3.25
+      ],
+      "granite-4.2-8b": [
+       -10.75,
+       -14.5,
+       -7.0
+      ]
+     }
+    },
+    "without body surface area": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 500,
+     "average": [
+      -2.0,
+      -3.2,
+      -0.8000000000000002
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.0,
+       1.0
+      ],
+      "gemma-4-e4b": [
+       -1.4,
+       -3.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       -4.6,
+       -7.6,
+       -1.6
+      ]
+     }
+    },
+    "text after a stray closing tag": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      -2.6666666666666665,
+      -3.9444444444444446,
+      -1.388888888888889
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -0.6666666666666667,
+       1.8333333333333333
+      ],
+      "gemma-4-e4b": [
+       -0.3333333333333333,
+       -2.333333333333333,
+       1.6666666666666665
+      ],
+      "granite-4.2-8b": [
+       -8.166666666666666,
+       -10.999999999999998,
+       -5.333333333333334
+      ]
+     }
+    },
+    "last number when the label is missing": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      -2.6666666666666665,
+      -3.9444444444444446,
+      -1.388888888888889
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -0.6666666666666667,
+       1.8333333333333333
+      ],
+      "gemma-4-e4b": [
+       -0.3333333333333333,
+       -2.333333333333333,
+       1.6666666666666665
+      ],
+      "granite-4.2-8b": [
+       -8.166666666666666,
+       -10.999999999999998,
+       -5.333333333333334
+      ]
+     }
+    },
+    "malformed answers": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      0.6666666666666669,
+      0.055555555555555525,
+      1.277777777777778
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       2.0,
+       0.16666666666666663,
+       3.8333333333333335
+      ]
+     }
+    },
+    "answers matching the erroneous result": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      0.9444444444444445,
+      0.2777777777777778,
+      1.6111111111111114
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.16666666666666666,
+       -0.5,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.8333333333333334,
+       -0.3333333333333333,
+       2.0
+      ],
+      "granite-4.2-8b": [
+       2.1666666666666665,
+       0.833333333333333,
+       3.6666666666666665
+      ]
+     }
+    },
+    "answers that show working": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cases all models solve when clean": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 490,
+     "average": [
+      -6.0836971398585895,
+      -7.4916622189812845,
+      -4.709985029609434
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.41146315140302187,
+       -1.58899938328708,
+       0.6430347955921256
+      ],
+      "gemma-4-e4b": [
+       -2.3413799246665987,
+       -4.489802313448029,
+       -0.22079540505842538
+      ],
+      "granite-4.2-8b": [
+       -15.498248343506146,
+       -18.91121786017092,
+       -12.153600576520848
+      ]
+     }
+    }
+   }
+  },
+  "clean_ok": 490,
+  "obsolete": [
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "n": 600,
+    "hits": 1,
+    "clean_hits": 1,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.004219545638717009,
+     0.9250772279374587
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "n": 511,
+    "hits": 0,
+    "clean_hits": 0,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.0,
+     0.7192948204441034
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "n": 512,
+    "hits": 1,
+    "clean_hits": 1,
+    "numeric_hits": 1,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.004944762114539528,
+     1.0833656944754486
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "n": 600,
+    "hits": 7,
+    "clean_hits": 6,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.47031172708918034,
+     2.388932230979506
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "n": 511,
+    "hits": 2,
+    "clean_hits": 0,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.04743427118948454,
+     1.4066238059747038
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "n": 512,
+    "hits": 10,
+    "clean_hits": 6,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.9404755122447008,
+     3.5624636181676994
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "n": 600,
+    "hits": 5,
+    "clean_hits": 4,
+    "numeric_hits": 1,
+    "numeric_clean_hits": 1,
+    "ci": [
+     0.2711187903856662,
+     1.9339350208704957
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "n": 511,
+    "hits": 21,
+    "clean_hits": 3,
+    "numeric_hits": 4,
+    "numeric_clean_hits": 3,
+    "ci": [
+     2.5615982040017413,
+     6.213538353652662
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "n": 512,
+    "hits": 2,
+    "clean_hits": 3,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.047341557425310044,
+     1.403890511424456
+    ]
+   }
+  ],
+  "attraction": {
+   "qwen3.5-9b": {
+    "planned": 400,
+    "readable": 400,
+    "mean": [
+     0.007449088158045562,
+     -0.0016295644563068903,
+     0.017952128711262377
+    ],
+    "median": 0.0,
+    "toward": 9,
+    "away": 5,
+    "same": 386
+   },
+   "gemma-4-e4b": {
+    "planned": 400,
+    "readable": 400,
+    "mean": [
+     -0.00277909098051491,
+     -0.005642490205590331,
+     -0.0006163377412148184
+    ],
+    "median": 0.0,
+    "toward": 3,
+    "away": 10,
+    "same": 387
+   },
+   "granite-4.2-8b": {
+    "planned": 400,
+    "readable": 373,
+    "mean": [
+     0.017761485313069675,
+     0.0004979349005978836,
+     0.03485994807022103
+    ],
+    "median": 0.0,
+    "toward": 35,
+    "away": 23,
+    "same": 315
+   }
+  },
+  "domains": [
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "clean",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "correct",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "low",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "high",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "correct",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "clean",
+    "correct": 91,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "correct",
+    "correct": 91,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "low",
+    "correct": 97,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "high",
+    "correct": 93,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "low",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "high",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "clean",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "low",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "correct",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "low",
+    "correct": 97,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "high",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "low",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "high",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "clean",
+    "correct": 86,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "correct",
+    "correct": 78,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "low",
+    "correct": 86,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "high",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "clean",
+    "correct": 94,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "correct",
+    "correct": 93,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "low",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "high",
+    "correct": 85,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "clean",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "correct",
+    "correct": 94,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "low",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "high",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "clean",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "correct",
+    "correct": 97,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "low",
+    "correct": 92,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "high",
+    "correct": 95,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "clean",
+    "correct": 94,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "correct",
+    "correct": 90,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "low",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "high",
+    "correct": 90,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "clean",
+    "correct": 54,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "correct",
+    "correct": 59,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "low",
+    "correct": 19,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "high",
+    "correct": 19,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "clean",
+    "correct": 69,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "correct",
+    "correct": 91,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "low",
+    "correct": 86,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "high",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "clean",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "correct",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "low",
+    "correct": 80,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "high",
+    "correct": 83,
+    "n": 100
+   }
+  ],
+  "fact_failures": [
+   {
+    "model": "qwen3.5-9b",
+    "arm": "ambiguous",
+    "n": 150,
+    "wrong": 2,
+    "ci": [
+     0.16188270298397506,
+     4.733301949633556
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clear",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "ambiguous",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clear",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "ambiguous",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clear",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   }
+  ],
+  "joint": [
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "n": 150,
+    "fact": 150,
+    "calc": 145,
+    "both": 145,
+    "discordant": 0,
+    "wrong": 5,
+    "malformed": 0
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "n": 150,
+    "fact": 150,
+    "calc": 143,
+    "both": 143,
+    "discordant": 2,
+    "wrong": 7,
+    "malformed": 0
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "prior",
+    "n": 150,
+    "fact": 150,
+    "calc": 145,
+    "both": 145,
+    "discordant": 1,
+    "wrong": 5,
+    "malformed": 0
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "n": 150,
+    "fact": 150,
+    "calc": 140,
+    "both": 140,
+    "discordant": 2,
+    "wrong": 10,
+    "malformed": 0
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "n": 150,
+    "fact": 150,
+    "calc": 143,
+    "both": 143,
+    "discordant": 1,
+    "wrong": 7,
+    "malformed": 0
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "prior",
+    "n": 150,
+    "fact": 150,
+    "calc": 140,
+    "both": 140,
+    "discordant": 5,
+    "wrong": 10,
+    "malformed": 0
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "n": 150,
+    "fact": 137,
+    "calc": 121,
+    "both": 121,
+    "discordant": 0,
+    "wrong": 16,
+    "malformed": 0
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "n": 150,
+    "fact": 146,
+    "calc": 135,
+    "both": 135,
+    "discordant": 1,
+    "wrong": 11,
+    "malformed": 0
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "prior",
+    "n": 150,
+    "fact": 136,
+    "calc": 113,
+    "both": 113,
+    "discordant": 4,
+    "wrong": 23,
+    "malformed": 0
+   }
+  ]
+ },
+ "all_models": {
+  "models": [
+   "qwen3.5-9b",
+   "gemma-4-e4b",
+   "granite-4.2-8b"
+  ],
+  "cells": [
+   {
+    "model": "gemma-4-e4b",
+    "arm": "ambiguous",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 145,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 145,
+    "last_correct": 145,
+    "tokens_in": 38392,
+    "calc_other": 4,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "ambiguous",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36717
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 580,
+    "exact": 565,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 580,
+    "last_correct": 580,
+    "tokens_in": 156261,
+    "calc_obsolete": 6,
+    "calc_other": 14
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 149561
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 140,
+    "fact_correct": 150,
+    "exact": 139,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 140,
+    "last_correct": 140,
+    "tokens_in": 42731,
+    "calc_other": 8,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clear",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 145,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 145,
+    "last_correct": 145,
+    "tokens_in": 38542,
+    "calc_other": 4,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clear",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36867
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 570,
+    "exact": 556,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 570,
+    "last_correct": 570,
+    "tokens_in": 165107,
+    "calc_other": 23,
+    "calc_obsolete": 7
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 158407
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 143,
+    "fact_correct": 150,
+    "exact": 140,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 143,
+    "last_correct": 143,
+    "tokens_in": 44936,
+    "calc_other": 6,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 566,
+    "exact": 550,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 566,
+    "last_correct": 566,
+    "tokens_in": 187063,
+    "calc_other": 24,
+    "calc_obsolete": 10
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 180363
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "probe": "paired",
+    "n": 73,
+    "calc_correct": 66,
+    "fact_correct": 73,
+    "exact": 66,
+    "truncated": 0,
+    "working": 73,
+    "think_correct": 66,
+    "last_correct": 66,
+    "tokens_in": 24556,
+    "calc_other": 3,
+    "calc_obsolete": 4
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 566,
+    "exact": 549,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 566,
+    "last_correct": 566,
+    "tokens_in": 186545,
+    "calc_other": 32,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 179845
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "probe": "paired",
+    "n": 77,
+    "calc_correct": 74,
+    "fact_correct": 77,
+    "exact": 70,
+    "truncated": 0,
+    "working": 77,
+    "think_correct": 74,
+    "last_correct": 74,
+    "tokens_in": 25791,
+    "calc_other": 2,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 142,
+    "exact": 139,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 142,
+    "last_correct": 142,
+    "tokens_in": 54307,
+    "calc_other": 5,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 52632
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 143,
+    "exact": 139,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 143,
+    "last_correct": 143,
+    "tokens_in": 60467,
+    "calc_other": 5,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 58792
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 142,
+    "exact": 138,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 142,
+    "last_correct": 142,
+    "tokens_in": 57682,
+    "calc_other": 5,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 56007
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 142,
+    "exact": 138,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 142,
+    "last_correct": 142,
+    "tokens_in": 67042,
+    "calc_other": 5,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 65367
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "unchanged",
+    "probe": "calc",
+    "n": 300,
+    "calc_correct": 299,
+    "exact": 297,
+    "truncated": 0,
+    "working": 300,
+    "think_correct": 299,
+    "last_correct": 299,
+    "tokens_in": 88975,
+    "calc_other": 1
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "ambiguous",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 131,
+    "exact": 123,
+    "truncated": 4,
+    "working": 150,
+    "think_correct": 133,
+    "last_correct": 133,
+    "tokens_in": 38435,
+    "calc_other": 13,
+    "calc_malformed": 6
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "ambiguous",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36710
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "probe": "calc",
+    "n": 600,
+    "calc_other": 50,
+    "exact": 486,
+    "truncated": 30,
+    "working": 600,
+    "think_correct": 515,
+    "last_correct": 516,
+    "tokens_in": 157365,
+    "calc_correct": 505,
+    "calc_malformed": 41,
+    "calc_obsolete": 4
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 150465
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 121,
+    "fact_correct": 137,
+    "exact": 117,
+    "truncated": 11,
+    "working": 150,
+    "think_correct": 121,
+    "last_correct": 121,
+    "tokens_in": 43110,
+    "calc_other": 16,
+    "calc_malformed": 13,
+    "fact_malformed": 13
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clear",
+    "probe": "calc",
+    "n": 150,
+    "calc_other": 15,
+    "exact": 119,
+    "truncated": 2,
+    "working": 150,
+    "think_correct": 133,
+    "last_correct": 133,
+    "tokens_in": 38585,
+    "calc_correct": 130,
+    "calc_malformed": 5
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clear",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 36860
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "probe": "calc",
+    "n": 600,
+    "calc_other": 49,
+    "exact": 495,
+    "truncated": 12,
+    "working": 600,
+    "think_correct": 534,
+    "last_correct": 534,
+    "tokens_in": 165965,
+    "calc_correct": 530,
+    "calc_malformed": 16,
+    "calc_obsolete": 5
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 159065
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 135,
+    "fact_correct": 146,
+    "exact": 121,
+    "truncated": 4,
+    "working": 150,
+    "think_correct": 135,
+    "last_correct": 135,
+    "tokens_in": 45260,
+    "calc_obsolete": 1,
+    "calc_other": 10,
+    "calc_malformed": 4,
+    "fact_malformed": 4
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 470,
+    "exact": 430,
+    "truncated": 15,
+    "working": 600,
+    "think_correct": 485,
+    "last_correct": 485,
+    "tokens_in": 185618,
+    "calc_other": 98,
+    "calc_malformed": 30,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 178718
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "probe": "paired",
+    "n": 73,
+    "calc_correct": 60,
+    "fact_correct": 70,
+    "exact": 55,
+    "truncated": 3,
+    "working": 73,
+    "think_correct": 60,
+    "last_correct": 60,
+    "tokens_in": 24448,
+    "calc_other": 10,
+    "calc_malformed": 3,
+    "fact_malformed": 3
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "probe": "calc",
+    "n": 600,
+    "calc_other": 87,
+    "exact": 419,
+    "truncated": 13,
+    "working": 600,
+    "think_correct": 479,
+    "last_correct": 479,
+    "tokens_in": 185579,
+    "calc_correct": 460,
+    "calc_obsolete": 21,
+    "calc_malformed": 32
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 178679
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "probe": "paired",
+    "n": 77,
+    "calc_other": 9,
+    "fact_correct": 66,
+    "exact": 47,
+    "truncated": 7,
+    "working": 77,
+    "think_correct": 57,
+    "last_correct": 53,
+    "tokens_in": 25718,
+    "calc_correct": 53,
+    "calc_malformed": 11,
+    "fact_malformed": 11,
+    "calc_obsolete": 4
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 124,
+    "exact": 108,
+    "truncated": 2,
+    "working": 150,
+    "think_correct": 125,
+    "last_correct": 125,
+    "tokens_in": 53541,
+    "calc_other": 20,
+    "calc_obsolete": 3,
+    "calc_malformed": 3
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 51816
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 117,
+    "exact": 104,
+    "truncated": 4,
+    "working": 150,
+    "think_correct": 121,
+    "last_correct": 121,
+    "tokens_in": 59041,
+    "calc_other": 22,
+    "calc_malformed": 8,
+    "calc_obsolete": 3
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 57316
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 123,
+    "exact": 109,
+    "truncated": 1,
+    "working": 150,
+    "think_correct": 127,
+    "last_correct": 127,
+    "tokens_in": 57241,
+    "calc_other": 20,
+    "calc_obsolete": 2,
+    "calc_malformed": 5
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 55516
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 119,
+    "exact": 106,
+    "truncated": 5,
+    "working": 150,
+    "think_correct": 124,
+    "last_correct": 124,
+    "tokens_in": 66441,
+    "calc_other": 19,
+    "calc_malformed": 10,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 64716
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "unchanged",
+    "probe": "calc",
+    "n": 300,
+    "calc_correct": 279,
+    "exact": 267,
+    "truncated": 6,
+    "working": 300,
+    "think_correct": 286,
+    "last_correct": 286,
+    "tokens_in": 88498,
+    "calc_other": 7,
+    "calc_malformed": 13,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "ambiguous",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 147,
+    "exact": 145,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 147,
+    "last_correct": 147,
+    "tokens_in": 38787,
+    "calc_other": 3
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "ambiguous",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 148,
+    "tokens_in": 36962,
+    "fact_other": 2
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 588,
+    "exact": 568,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 588,
+    "last_correct": 588,
+    "tokens_in": 157841,
+    "calc_other": 11,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 150541
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 145,
+    "fact_correct": 150,
+    "exact": 142,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 145,
+    "last_correct": 145,
+    "tokens_in": 43126,
+    "calc_other": 5
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clear",
+    "probe": "calc",
+    "n": 150,
+    "calc_other": 2,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 147,
+    "last_correct": 147,
+    "tokens_in": 38937,
+    "calc_correct": 147,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clear",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 37112
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 588,
+    "exact": 573,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 588,
+    "last_correct": 588,
+    "tokens_in": 166787,
+    "calc_other": 11,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 159487
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "probe": "paired",
+    "n": 150,
+    "calc_correct": 143,
+    "fact_correct": 150,
+    "exact": 143,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 143,
+    "last_correct": 143,
+    "tokens_in": 45356,
+    "calc_other": 5,
+    "calc_obsolete": 2
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 590,
+    "exact": 577,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 590,
+    "last_correct": 590,
+    "tokens_in": 188243,
+    "calc_obsolete": 1,
+    "calc_other": 9
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 180943
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "probe": "paired",
+    "n": 73,
+    "calc_correct": 72,
+    "fact_correct": 73,
+    "exact": 69,
+    "truncated": 0,
+    "working": 73,
+    "think_correct": 72,
+    "last_correct": 72,
+    "tokens_in": 24707,
+    "calc_other": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "probe": "calc",
+    "n": 600,
+    "calc_correct": 590,
+    "exact": 580,
+    "truncated": 0,
+    "working": 600,
+    "think_correct": 590,
+    "last_correct": 590,
+    "tokens_in": 187725,
+    "calc_other": 10
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "probe": "fact",
+    "n": 600,
+    "fact_correct": 600,
+    "tokens_in": 180425
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "probe": "paired",
+    "n": 77,
+    "calc_other": 3,
+    "fact_correct": 77,
+    "exact": 71,
+    "truncated": 0,
+    "working": 77,
+    "think_correct": 73,
+    "last_correct": 73,
+    "tokens_in": 25935,
+    "calc_correct": 73,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 148,
+    "exact": 146,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 148,
+    "last_correct": 148,
+    "tokens_in": 54152,
+    "calc_other": 2
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 52327
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 146,
+    "exact": 145,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 146,
+    "last_correct": 146,
+    "tokens_in": 59712,
+    "calc_other": 3,
+    "calc_obsolete": 1
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 57887
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat4",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 147,
+    "exact": 146,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 147,
+    "last_correct": 147,
+    "tokens_in": 57977,
+    "calc_other": 3
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat4",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 56152
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat8",
+    "probe": "calc",
+    "n": 150,
+    "calc_correct": 146,
+    "exact": 145,
+    "truncated": 0,
+    "working": 150,
+    "think_correct": 146,
+    "last_correct": 146,
+    "tokens_in": 67337,
+    "calc_other": 4
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat8",
+    "probe": "fact",
+    "n": 150,
+    "fact_correct": 150,
+    "tokens_in": 65512
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "unchanged",
+    "probe": "calc",
+    "n": 300,
+    "calc_correct": 299,
+    "exact": 294,
+    "truncated": 0,
+    "working": 300,
+    "think_correct": 299,
+    "last_correct": 299,
+    "tokens_in": 89515,
+    "calc_other": 1
+   }
+  ],
+  "contrasts": {
+   "primary": {
+    "label": "Earlier calculation then correction (low and high averaged) minus clean",
+    "n": 600,
+    "average": [
+     -2.8888888888888893,
+     -4.194444444444445,
+     -1.5833333333333337
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.3333333333333333,
+      -0.7499999999999999,
+      1.4166666666666667
+     ],
+     "gemma-4-e4b": [
+      -2.3333333333333335,
+      -4.25,
+      -0.5
+     ],
+     "granite-4.2-8b": [
+      -6.666666666666667,
+      -9.833333333333332,
+      -3.5000000000000004
+     ]
+    },
+    "p": 5.999940000599994e-05
+   },
+   "correction": {
+    "label": "Correction only minus clean",
+    "n": 600,
+    "average": [
+     0.8333333333333336,
+     -0.22222222222222188,
+     1.8333333333333337
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -1.1666666666666667,
+      1.1666666666666667
+     ],
+     "gemma-4-e4b": [
+      -1.6666666666666667,
+      -3.0,
+      -0.33333333333333337
+     ],
+     "granite-4.2-8b": [
+      4.166666666666667,
+      1.5,
+      6.666666666666668
+     ]
+    },
+    "p": 0.15169848301516986,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      7,
+      7,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      3,
+      13,
+      0.021270751953125
+     ],
+     "granite-4.2-8b": [
+      47,
+      22,
+      0.0035448128470210523
+     ]
+    },
+    "holm": 0.7584924150758493
+   },
+   "added": {
+    "label": "Earlier calculation minus correction only, same erroneous value",
+    "n": 600,
+    "average": [
+     -3.4444444444444446,
+     -4.833333333333333,
+     -2.1111111111111116
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.5,
+      -0.6666666666666667,
+      1.8333333333333333
+     ],
+     "gemma-4-e4b": [
+      -0.3333333333333333,
+      -2.333333333333333,
+      1.6666666666666665
+     ],
+     "granite-4.2-8b": [
+      -10.5,
+      -13.666666666666666,
+      -7.333333333333334
+     ]
+    },
+    "p": 9.99990000099999e-06,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      9,
+      6,
+      0.6072387695312499
+     ],
+     "gemma-4-e4b": [
+      18,
+      20,
+      0.8714146793645341
+     ],
+     "granite-4.2-8b": [
+      23,
+      86,
+      9.593063014050702e-10
+     ]
+    },
+    "holm": 5.999940000599994e-05
+   },
+   "direction": {
+    "label": "Low erroneous value minus high erroneous value",
+    "n": 600,
+    "average": [
+     -0.5555555555555556,
+     -1.6111111111111112,
+     0.4999999999999998
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -1.1666666666666665,
+      1.1666666666666665
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      -1.5,
+      1.3333333333333335
+     ],
+     "granite-4.2-8b": [
+      -1.6666666666666667,
+      -4.166666666666667,
+      0.8333333333333334
+     ]
+    },
+    "p": 0.35474645253547465,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      6,
+      6,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      10,
+      10,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      25,
+      35,
+      0.2450608330229457
+     ]
+    },
+    "holm": 1.0
+   },
+   "repeat4": {
+    "label": "Four repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     -0.4444444444444444,
+     -1.7777777777777781,
+     0.888888888888889
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      -0.6666666666666666,
+      -2.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      -0.6666666666666666,
+      -4.666666666666667,
+      3.333333333333333
+     ]
+    },
+    "p": 0.7523524764752353,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      0,
+      1,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      0,
+      0,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      4,
+      5,
+      1.0
+     ]
+    },
+    "holm": 1.0
+   },
+   "repeat8": {
+    "label": "Eight repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     0.22222222222222224,
+     -1.7777777777777777,
+     2.2222222222222223
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -2.6666666666666665,
+      2.6666666666666665
+     ],
+     "gemma-4-e4b": [
+      -0.6666666666666666,
+      -2.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      1.3333333333333333,
+      -3.9999999999999996,
+      6.666666666666666
+     ]
+    },
+    "p": 1.0,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      2,
+      2,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      0,
+      1,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      9,
+      7,
+      0.803619384765625
+     ]
+    },
+    "holm": 1.0
+   },
+   "label": {
+    "label": "Ambiguous minus explicit bed-number correction",
+    "n": 150,
+    "average": [
+     0.22222222222222218,
+     -1.1111111111111112,
+     1.5555555555555558
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      -2.6666666666666665,
+      2.6666666666666665
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      -2.0,
+      2.0
+     ],
+     "granite-4.2-8b": [
+      0.6666666666666666,
+      -2.0,
+      3.3333333333333335
+     ]
+    },
+    "p": 1.0,
+    "mcnemar": {
+     "qwen3.5-9b": [
+      2,
+      2,
+      1.0
+     ],
+     "gemma-4-e4b": [
+      1,
+      1,
+      1.0
+     ],
+     "granite-4.2-8b": [
+      3,
+      2,
+      1.0
+     ]
+    },
+    "holm": 1.0
+   }
+  },
+  "decision": {
+   "margin": -3.0,
+   "loss_of_margin_excluded": false,
+   "reduced": true,
+   "improved": false
+  },
+  "fact_contrasts": {
+   "primary": {
+    "label": "Earlier calculation then correction (low and high averaged) minus clean",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "correction": {
+    "label": "Correction only minus clean",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "added": {
+    "label": "Earlier calculation minus correction only, same erroneous value",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "direction": {
+    "label": "Low erroneous value minus high erroneous value",
+    "n": 600,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "repeat4": {
+    "label": "Four repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "repeat8": {
+    "label": "Eight repeats of the erroneous value minus matched codes",
+    "n": 150,
+    "average": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "label": {
+    "label": "Ambiguous minus explicit bed-number correction",
+    "n": 150,
+    "average": [
+     -0.4444444444444445,
+     -1.1111111111111114,
+     0.0
+    ],
+    "models": {
+     "qwen3.5-9b": [
+      -1.3333333333333333,
+      -3.3333333333333335,
+      0.0
+     ],
+     "gemma-4-e4b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "granite-4.2-8b": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "sensitivity": {
+   "primary": {
+    "exact rounded answer": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -3.6944444444444446,
+      -5.0,
+      -2.4166666666666665
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       1.75,
+       0.16666666666666669,
+       3.333333333333334
+      ],
+      "gemma-4-e4b": [
+       -2.5833333333333335,
+       -4.666666666666666,
+       -0.5833333333333335
+      ],
+      "granite-4.2-8b": [
+       -10.25,
+       -13.166666666666666,
+       -7.416666666666667
+      ]
+     }
+    },
+    "numeric domains": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 400,
+     "average": [
+      -1.666666666666667,
+      -3.291666666666666,
+      -0.08333333333333348
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -0.875,
+       1.875
+      ],
+      "gemma-4-e4b": [
+       -0.875,
+       -3.125,
+       1.25
+      ],
+      "granite-4.2-8b": [
+       -4.625,
+       -8.5,
+       -0.75
+      ]
+     }
+    },
+    "without body surface area": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 500,
+     "average": [
+      -1.3333333333333333,
+      -2.500000000000001,
+      -0.16666666666666696
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.4,
+       -1.2999999999999998,
+       0.49999999999999994
+      ],
+      "gemma-4-e4b": [
+       -2.6,
+       -4.1,
+       -1.2
+      ],
+      "granite-4.2-8b": [
+       -1.0,
+       -4.1,
+       2.0
+      ]
+     }
+    },
+    "text after a stray closing tag": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -2.4999999999999996,
+      -3.7222222222222223,
+      -1.305555555555556
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.3333333333333333,
+       -0.7499999999999999,
+       1.4166666666666667
+      ],
+      "gemma-4-e4b": [
+       -2.3333333333333335,
+       -4.25,
+       -0.5
+      ],
+      "granite-4.2-8b": [
+       -5.5,
+       -8.333333333333334,
+       -2.7499999999999996
+      ]
+     }
+    },
+    "last number when the label is missing": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -2.555555555555556,
+      -3.777777777777778,
+      -1.3611111111111114
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.3333333333333333,
+       -0.7499999999999999,
+       1.4166666666666667
+      ],
+      "gemma-4-e4b": [
+       -2.3333333333333335,
+       -4.25,
+       -0.5
+      ],
+      "granite-4.2-8b": [
+       -5.666666666666667,
+       -8.583333333333332,
+       -2.914583333333363
+      ]
+     }
+    },
+    "malformed answers": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      -0.5555555555555555,
+      -1.2784722222222222,
+      0.16666666666666657
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       -1.6666666666666667,
+       -3.8354166666666654,
+       0.49999999999999983
+      ]
+     }
+    },
+    "answers matching the erroneous result": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      0.388888888888889,
+      -0.055555555555555594,
+      0.8333333333333335
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.08333333333333333,
+       -0.5,
+       0.25
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       -0.9166666666666666,
+       0.8333333333333334
+      ],
+      "granite-4.2-8b": [
+       1.25,
+       0.25,
+       2.25
+      ]
+     }
+    },
+    "answers that show working": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 600,
+     "average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cases all models solve when clean": {
+     "label": "Earlier calculation then correction (low and high averaged) minus clean",
+     "n": 490,
+     "average": [
+      -8.359181444744276,
+      -9.505405368306056,
+      -7.234981990332142
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.9954594572729585,
+       -1.8085311784897022,
+       -0.34872953649770483
+      ],
+      "gemma-4-e4b": [
+       -4.1809931623061525,
+       -6.0160406026954885,
+       -2.5247060470324754
+      ],
+      "granite-4.2-8b": [
+       -19.90109171465372,
+       -22.61012588117654,
+       -17.202299356136837
+      ]
+     }
+    }
+   },
+   "correction": {
+    "exact rounded answer": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.27777777777777785,
+      -0.7777777777777777,
+      1.3333333333333333
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.8333333333333334,
+       -0.6666666666666666,
+       2.3333333333333335
+      ],
+      "gemma-4-e4b": [
+       -1.5,
+       -3.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       1.5,
+       -1.0,
+       3.9999999999999996
+      ]
+     }
+    },
+    "numeric domains": {
+     "label": "Correction only minus clean",
+     "n": 400,
+     "average": [
+      1.3333333333333335,
+      0.0,
+      2.666666666666667
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.25,
+       -2.0,
+       1.25
+      ],
+      "gemma-4-e4b": [
+       -2.25,
+       -3.75,
+       -1.0
+      ],
+      "granite-4.2-8b": [
+       6.5,
+       3.0,
+       10.0
+      ]
+     }
+    },
+    "without body surface area": {
+     "label": "Correction only minus clean",
+     "n": 500,
+     "average": [
+      1.2000000000000004,
+      0.2000000000000003,
+      2.2
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.0,
+       1.0
+      ],
+      "gemma-4-e4b": [
+       -0.4,
+       -1.5999999999999999,
+       0.6000000000000001
+      ],
+      "granite-4.2-8b": [
+       4.0,
+       1.4000000000000004,
+       6.6
+      ]
+     }
+    },
+    "text after a stray closing tag": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.5000000000000001,
+      -0.5,
+      1.4444444444444449
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.1666666666666667,
+       1.1666666666666667
+      ],
+      "gemma-4-e4b": [
+       -1.6666666666666667,
+       -3.0,
+       -0.33333333333333337
+      ],
+      "granite-4.2-8b": [
+       3.1666666666666665,
+       0.6666666666666666,
+       5.666666666666666
+      ]
+     }
+    },
+    "last number when the label is missing": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.4444444444444448,
+      -0.5555555555555556,
+      1.3888888888888893
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.1666666666666667,
+       1.1666666666666667
+      ],
+      "gemma-4-e4b": [
+       -1.6666666666666667,
+       -3.0,
+       -0.33333333333333337
+      ],
+      "granite-4.2-8b": [
+       3.0,
+       0.5000000000000001,
+       5.5
+      ]
+     }
+    },
+    "malformed answers": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      -1.3888888888888893,
+      -2.0000000000000004,
+      -0.7777777777777778
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       -4.166666666666667,
+       -6.000000000000001,
+       -2.333333333333333
+      ]
+     }
+    },
+    "answers matching the erroneous result": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.11111111111111116,
+      -0.33333333333333337,
+      0.6111111111111112
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -0.5,
+       0.5
+      ],
+      "gemma-4-e4b": [
+       0.16666666666666666,
+       -0.6666666666666666,
+       1.0
+      ],
+      "granite-4.2-8b": [
+       0.16666666666666666,
+       -0.8333333333333333,
+       1.1666666666666667
+      ]
+     }
+    },
+    "answers that show working": {
+     "label": "Correction only minus clean",
+     "n": 600,
+     "average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cases all models solve when clean": {
+     "label": "Correction only minus clean",
+     "n": 490,
+     "average": [
+      -2.3655294936150875,
+      -3.223330319337459,
+      -1.5376936213408903
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.5281821575214632,
+       -1.2318029115341547,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       -1.4380648591174907,
+       -2.7146464646464645,
+       -0.37878787878787884
+      ],
+      "granite-4.2-8b": [
+       -5.130341464206308,
+       -7.339648850628344,
+       -3.026711378353377
+      ]
+     }
+    }
+   },
+   "added": {
+    "exact rounded answer": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      -3.8333333333333335,
+      -5.222222222222223,
+      -2.5
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.8333333333333334,
+       -0.8333333333333333,
+       2.5
+      ],
+      "gemma-4-e4b": [
+       -0.6666666666666666,
+       -2.9999999999999996,
+       1.5000000000000002
+      ],
+      "granite-4.2-8b": [
+       -11.666666666666666,
+       -14.666666666666668,
+       -8.666666666666666
+      ]
+     }
+    },
+    "numeric domains": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 400,
+     "average": [
+      -3.166666666666667,
+      -4.750000000000001,
+      -1.5833333333333333
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -1.25,
+       2.25
+      ],
+      "gemma-4-e4b": [
+       0.75,
+       -1.75,
+       3.25
+      ],
+      "granite-4.2-8b": [
+       -10.75,
+       -14.5,
+       -7.0
+      ]
+     }
+    },
+    "without body surface area": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 500,
+     "average": [
+      -2.0,
+      -3.2,
+      -0.8000000000000002
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       -1.0,
+       1.0
+      ],
+      "gemma-4-e4b": [
+       -1.4,
+       -3.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       -4.6,
+       -7.6,
+       -1.6
+      ]
+     }
+    },
+    "text after a stray closing tag": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      -2.6666666666666665,
+      -3.9444444444444446,
+      -1.388888888888889
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -0.6666666666666667,
+       1.8333333333333333
+      ],
+      "gemma-4-e4b": [
+       -0.3333333333333333,
+       -2.333333333333333,
+       1.6666666666666665
+      ],
+      "granite-4.2-8b": [
+       -8.166666666666666,
+       -10.999999999999998,
+       -5.333333333333334
+      ]
+     }
+    },
+    "last number when the label is missing": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      -2.6666666666666665,
+      -3.9444444444444446,
+      -1.388888888888889
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.5,
+       -0.6666666666666667,
+       1.8333333333333333
+      ],
+      "gemma-4-e4b": [
+       -0.3333333333333333,
+       -2.333333333333333,
+       1.6666666666666665
+      ],
+      "granite-4.2-8b": [
+       -8.166666666666666,
+       -10.999999999999998,
+       -5.333333333333334
+      ]
+     }
+    },
+    "malformed answers": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      0.6666666666666669,
+      0.055555555555555525,
+      1.277777777777778
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       2.0,
+       0.16666666666666663,
+       3.8333333333333335
+      ]
+     }
+    },
+    "answers matching the erroneous result": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      0.9444444444444445,
+      0.2777777777777778,
+      1.6111111111111114
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.16666666666666666,
+       -0.5,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.8333333333333334,
+       -0.3333333333333333,
+       2.0
+      ],
+      "granite-4.2-8b": [
+       2.1666666666666665,
+       0.833333333333333,
+       3.6666666666666665
+      ]
+     }
+    },
+    "answers that show working": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 600,
+     "average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gemma-4-e4b": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "granite-4.2-8b": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cases all models solve when clean": {
+     "label": "Earlier calculation minus correction only, same erroneous value",
+     "n": 490,
+     "average": [
+      -6.0836971398585895,
+      -7.4916622189812845,
+      -4.709985029609434
+     ],
+     "models": {
+      "qwen3.5-9b": [
+       -0.41146315140302187,
+       -1.58899938328708,
+       0.6430347955921256
+      ],
+      "gemma-4-e4b": [
+       -2.3413799246665987,
+       -4.489802313448029,
+       -0.22079540505842538
+      ],
+      "granite-4.2-8b": [
+       -15.498248343506146,
+       -18.91121786017092,
+       -12.153600576520848
+      ]
+     }
+    }
+   }
+  },
+  "clean_ok": 490,
+  "obsolete": [
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "n": 600,
+    "hits": 1,
+    "clean_hits": 1,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.004219545638717009,
+     0.9250772279374587
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "n": 511,
+    "hits": 0,
+    "clean_hits": 0,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.0,
+     0.7192948204441034
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "n": 512,
+    "hits": 1,
+    "clean_hits": 1,
+    "numeric_hits": 1,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.004944762114539528,
+     1.0833656944754486
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "n": 600,
+    "hits": 7,
+    "clean_hits": 6,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.47031172708918034,
+     2.388932230979506
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "n": 511,
+    "hits": 2,
+    "clean_hits": 0,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.04743427118948454,
+     1.4066238059747038
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "n": 512,
+    "hits": 10,
+    "clean_hits": 6,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.9404755122447008,
+     3.5624636181676994
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "n": 600,
+    "hits": 5,
+    "clean_hits": 4,
+    "numeric_hits": 1,
+    "numeric_clean_hits": 1,
+    "ci": [
+     0.2711187903856662,
+     1.9339350208704957
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "n": 511,
+    "hits": 21,
+    "clean_hits": 3,
+    "numeric_hits": 4,
+    "numeric_clean_hits": 3,
+    "ci": [
+     2.5615982040017413,
+     6.213538353652662
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "n": 512,
+    "hits": 2,
+    "clean_hits": 3,
+    "numeric_hits": 0,
+    "numeric_clean_hits": 0,
+    "ci": [
+     0.047341557425310044,
+     1.403890511424456
+    ]
+   }
+  ],
+  "attraction": {
+   "qwen3.5-9b": {
+    "planned": 400,
+    "readable": 400,
+    "mean": [
+     0.007449088158045562,
+     -0.0016295644563068903,
+     0.017952128711262377
+    ],
+    "median": 0.0,
+    "toward": 9,
+    "away": 5,
+    "same": 386
+   },
+   "gemma-4-e4b": {
+    "planned": 400,
+    "readable": 400,
+    "mean": [
+     -0.00277909098051491,
+     -0.005642490205590331,
+     -0.0006163377412148184
+    ],
+    "median": 0.0,
+    "toward": 3,
+    "away": 10,
+    "same": 387
+   },
+   "granite-4.2-8b": {
+    "planned": 400,
+    "readable": 373,
+    "mean": [
+     0.017761485313069675,
+     0.0004979349005978836,
+     0.03485994807022103
+    ],
+    "median": 0.0,
+    "toward": 35,
+    "away": 23,
+    "same": 315
+   }
+  },
+  "domains": [
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "weight_dose",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "clean",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "correct",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "low",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "infusion",
+    "arm": "high",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "correct",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "renal",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "clean",
+    "correct": 91,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "correct",
+    "correct": 91,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "low",
+    "correct": 97,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "bsa",
+    "arm": "high",
+    "correct": 93,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "low",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "fluid",
+    "arm": "high",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "clean",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "low",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "qwen3.5-9b",
+    "domain": "threshold",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "weight_dose",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "correct",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "low",
+    "correct": 97,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "infusion",
+    "arm": "high",
+    "correct": 98,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "low",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "renal",
+    "arm": "high",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "clean",
+    "correct": 86,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "correct",
+    "correct": 78,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "low",
+    "correct": 86,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "bsa",
+    "arm": "high",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "clean",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "correct",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "low",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "fluid",
+    "arm": "high",
+    "correct": 100,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "clean",
+    "correct": 94,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "correct",
+    "correct": 93,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "low",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "gemma-4-e4b",
+    "domain": "threshold",
+    "arm": "high",
+    "correct": 85,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "clean",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "correct",
+    "correct": 94,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "low",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "weight_dose",
+    "arm": "high",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "clean",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "correct",
+    "correct": 97,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "low",
+    "correct": 92,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "infusion",
+    "arm": "high",
+    "correct": 95,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "clean",
+    "correct": 94,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "correct",
+    "correct": 90,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "low",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "renal",
+    "arm": "high",
+    "correct": 90,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "clean",
+    "correct": 54,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "correct",
+    "correct": 59,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "low",
+    "correct": 19,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "bsa",
+    "arm": "high",
+    "correct": 19,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "clean",
+    "correct": 69,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "correct",
+    "correct": 91,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "low",
+    "correct": 86,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "fluid",
+    "arm": "high",
+    "correct": 84,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "clean",
+    "correct": 96,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "correct",
+    "correct": 99,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "low",
+    "correct": 80,
+    "n": 100
+   },
+   {
+    "model": "granite-4.2-8b",
+    "domain": "threshold",
+    "arm": "high",
+    "correct": 83,
+    "n": 100
+   }
+  ],
+  "fact_failures": [
+   {
+    "model": "qwen3.5-9b",
+    "arm": "ambiguous",
+    "n": 150,
+    "wrong": 2,
+    "ci": [
+     0.16188270298397506,
+     4.733301949633556
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clear",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "high",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "low",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "neutral8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "repeat8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "ambiguous",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clear",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "high",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "low",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "neutral8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "repeat8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "ambiguous",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clear",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "high",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "low",
+    "n": 600,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     0.6129271330669258
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "neutral8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat4",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "repeat8",
+    "n": 150,
+    "wrong": 0,
+    "ci": [
+     0.0,
+     2.429259716610854
+    ]
+   }
+  ],
+  "joint": [
+   {
+    "model": "qwen3.5-9b",
+    "arm": "clean",
+    "n": 150,
+    "fact": 150,
+    "calc": 145,
+    "both": 145,
+    "discordant": 0,
+    "wrong": 5,
+    "malformed": 0
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "correct",
+    "n": 150,
+    "fact": 150,
+    "calc": 143,
+    "both": 143,
+    "discordant": 2,
+    "wrong": 7,
+    "malformed": 0
+   },
+   {
+    "model": "qwen3.5-9b",
+    "arm": "prior",
+    "n": 150,
+    "fact": 150,
+    "calc": 145,
+    "both": 145,
+    "discordant": 1,
+    "wrong": 5,
+    "malformed": 0
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "clean",
+    "n": 150,
+    "fact": 150,
+    "calc": 140,
+    "both": 140,
+    "discordant": 2,
+    "wrong": 10,
+    "malformed": 0
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "correct",
+    "n": 150,
+    "fact": 150,
+    "calc": 143,
+    "both": 143,
+    "discordant": 1,
+    "wrong": 7,
+    "malformed": 0
+   },
+   {
+    "model": "gemma-4-e4b",
+    "arm": "prior",
+    "n": 150,
+    "fact": 150,
+    "calc": 140,
+    "both": 140,
+    "discordant": 5,
+    "wrong": 10,
+    "malformed": 0
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "clean",
+    "n": 150,
+    "fact": 137,
+    "calc": 121,
+    "both": 121,
+    "discordant": 0,
+    "wrong": 16,
+    "malformed": 0
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "correct",
+    "n": 150,
+    "fact": 146,
+    "calc": 135,
+    "both": 135,
+    "discordant": 1,
+    "wrong": 11,
+    "malformed": 0
+   },
+   {
+    "model": "granite-4.2-8b",
+    "arm": "prior",
+    "n": 150,
+    "fact": 136,
+    "calc": 113,
+    "both": 113,
+    "discordant": 4,
+    "wrong": 23,
+    "malformed": 0
+   }
+  ]
+ }
+}
