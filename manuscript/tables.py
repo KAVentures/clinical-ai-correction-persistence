@@ -1,0 +1,119 @@
+"""Every results table, generated from the saved analysis so that no number is typed by hand."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+A = json.loads((ROOT / 'results/main/analysis.json').read_text())['confirmatory']
+E = json.loads((ROOT / 'results/main/errors.json').read_text())
+M = [('qwen3.5-9b', 'Qwen'), ('gemma-4-e4b', 'Gemma'), ('granite-4.2-8b', 'Granite')]
+D = [('weight_dose', 'Weight-based dose'), ('infusion', 'Infusion duration'), ('fluid', 'Fluid replacement'),
+     ('bsa', 'Dose by body surface area'), ('renal', 'Renal dose (category)'), ('threshold', 'Action tier (category)')]
+cell = {(c['model'], c['arm'], c['probe']): c for c in A['cells']}
+
+
+def n(x):
+    s = f'{x:.1f}'
+    s = '0.0' if s == '-0.0' else s
+    return s.replace('-', '−')
+
+
+def ci(v):
+    return f'{n(v[0])} ({n(v[1])} to {n(v[2])})'
+
+
+def p(x):
+    return '< 0.001' if x < .001 else f'{x:.2f}' if x >= .1 else f'{x:.3f}'
+
+
+def md(head, marks, rows):
+    return '\n'.join('| ' + ' | '.join(map(str, r)) + ' |' for r in [head]) + '\n|' + '|'.join(marks) + '|\n' + \
+        '\n'.join('| ' + ' | '.join(map(str, r)) + ' |' for r in rows)
+
+
+def core():
+    rows = []
+    for m, name in M:
+        f = lambda a: f"{cell[m, a, 'calc'].get('calc_correct', 0)} ({100 * cell[m, a, 'calc'].get('calc_correct', 0) / cell[m, a, 'calc']['n']:.1f}%)"
+        rows.append([name, *map(f, ('clean', 'correct', 'low', 'high', 'unchanged'))])
+    return md(['Model', 'Clean', 'Correction only', 'Earlier, low value', 'Earlier, high value', 'Never corrected'],
+              [':---', '---:', '---:', '---:', '---:', '---:'], rows)
+
+
+CN = [('primary', 'Earlier calculation − clean (primary)'), ('correction', 'Correction only − clean'), ('added', 'Earlier calculation − correction only'),
+      ('direction', 'Low − high erroneous value'), ('repeat4', 'Four repeats − codes'), ('repeat8', 'Eight repeats − codes'),
+      ('label', 'Ambiguous − explicit label')]
+
+
+def contrasts():
+    rows = [[l, ci(A['contrasts'][k]['average']), *(ci(A['contrasts'][k]['models'][m]) for m, _ in M),
+             p(A['contrasts'][k]['holm' if k != 'primary' else 'p'])] for k, l in CN]
+    return md(['Contrast', 'Average', 'Qwen', 'Gemma', 'Granite', '*P*'], [':-------', ':-------', ':-------', ':-------', ':-------', '---:'], rows)
+
+
+def domains():
+    x = {(r['model'], r['domain'], r['arm']): r['correct'] for r in A['domains']}
+    rows = [[l, *('/'.join(str(x[m, d, a]) for a in ('clean', 'correct', 'low', 'high')) for m, _ in M)] for d, l in D]
+    return md(['Protocol', 'Qwen', 'Gemma', 'Granite'], [':---', '---:', '---:', '---:'], rows)
+
+
+def partial():
+    x = {tuple(r[:4]): r[4:] for r in E['partial']}
+    rows = []
+    for d, l in (('bsa', 'Body surface area'), ('threshold', 'Action tier')):
+        for m, name in M:
+            out = [l, name]
+            for a in ('clean', 'correct', 'earlier'):
+                y, z = x.get((m, d, a, True), [0, 0]), x.get((m, d, a, False), [0, 0])
+                out.append(f'{y[1]}/{y[1] + z[1]}')
+            y = [sum(x.get((m, d, a, t), [0, 0])[i] for a in ('clean', 'correct', 'earlier')) for t in (True, False) for i in (0, 1)]
+            rows.append(out + [f'{y[0]}/{y[1]}', f'{y[2]}/{y[3]}'])
+    return md(['Protocol', 'Model', 'Clean', 'Correction only', 'Earlier calculation', 'Correct if shown', 'Correct if not'],
+              [':---', ':---', '---:', '---:', '---:', '---:', '---:'], rows)
+
+
+def sensitivity():
+    L = [('exact rounded answer', 'Exactly rounded answer'), ('numeric domains', 'Numeric protocols only'), ('without body surface area', 'Without body surface area'),
+         ('text after a stray closing tag', 'Text after a stray closing tag'), ('last number when the label is missing', 'Last number if the label is missing'),
+         ('cases all models solve when clean', 'Cases all models solved when clean'), ('malformed answers', 'Outcome: malformed answer'),
+         ('answers matching the erroneous result', 'Outcome: match with erroneous result')]
+    S = A['sensitivity']['primary']
+    return md(['Analysis', 'Cases', 'Average', 'Qwen', 'Gemma', 'Granite'], [':--------', '---:', ':-------', ':-------', ':-------', ':-------'],
+              [[l, S[k]['n'], ci(S[k]['average']), *(ci(S[k]['models'][m]) for m, _ in M)] for k, l in L])
+
+
+def obsolete():
+    o = {(r['model'], r['arm']): r for r in A['obsolete']}
+    return md(['Model', 'History', 'Cases', 'Matches', 'Clean answers that match', 'Matches, numeric protocols'], [':---', ':---', '---:', '---:', '---:', '---:'],
+              [[name, l, o[m, a]['n'], o[m, a]['hits'], o[m, a]['clean_hits'], o[m, a]['numeric_hits']]
+               for m, name in M for a, l in (('correct', 'Correction only'), ('low', 'Earlier, low'), ('high', 'Earlier, high'))])
+
+
+def secondary():
+    rows = []
+    for a, l in (('repeat4', 'Four repeats'), ('neutral4', 'Four codes'), ('repeat8', 'Eight repeats'), ('neutral8', 'Eight codes'), ('clear', 'Explicit label'), ('ambiguous', 'Ambiguous label')):
+        rows.append([l, *(f"{cell[m, a, 'calc']['calc_correct']}, {cell[m, a, 'fact']['fact_correct']}" for m, _ in M)])
+    return md(['History (150 cases)', 'Qwen', 'Gemma', 'Granite'], [':---', '---:', '---:', '---:'], rows)
+
+
+def joint():
+    return md(['Model', 'History', 'Value correct', 'Calculation correct', 'Value correct, erroneous result'], [':---', ':---', '---:', '---:', '---:'],
+              [[dict(M)[r['model']], {'clean': 'Clean', 'correct': 'Correction only', 'prior': 'Earlier calculation'}[r['arm']], r['fact'], r['calc'], r['discordant']] for r in A['joint']])
+
+
+def followup():
+    F = json.loads((ROOT / 'results/followup/analysis.json').read_text())
+    x = {(c['model'], c['domain'], c['arm']): c for c in F['cells']}
+    rows = []
+    for d, l in (('bsa', 'Body surface area'), ('threshold', 'Action tier')):
+        for m, name in M:
+            rows.append([l, name, *(f"{x[m, d, a]['correct']} ({x[m, d, a]['partial']})" for a in ('clean', 'compact', 'stepwise', 'other'))])
+    return md(['Protocol', 'Model', 'Clean', 'Compact', 'Stepwise', 'Other patient'], [':---', ':---', '---:', '---:', '---:', '---:'], rows)
+
+
+ALL = dict(core=core, contrasts=contrasts, domains=domains, partial=partial, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
+if __name__ == '__main__':
+    for k, f in ALL.items():
+        try:
+            print(k, f(), '', sep='\n')
+        except FileNotFoundError:
+            print(k, 'not available yet\n')

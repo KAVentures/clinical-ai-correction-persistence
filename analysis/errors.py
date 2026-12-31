@@ -33,14 +33,16 @@ def read(text, case, old):
     shown = None
     if case['domain'] in part:
         shown = part[case['domain']]() in n
-    return dict(used=used, step1=first in n, partial=shown)
+    # An earlier result copied next to the corrected value. The result of the side that was never shown is the chance level.
+    copied = {x: Decimal(case[x + '1']) in n and first not in n for x in ('low', 'high')}
+    return dict(used=used, step1=first in n, partial=shown, copied=copied)
 
 
 def main():
     cases = {c['case_id']: c for c in map(json.loads, open(ROOT / 'data/main.jsonl'))}
     score = {(s['model'], s['id'], s['arm']): s for s in map(json.loads, open(ROOT / 'results/main/scores.jsonl')) if s['probe'] == 'calc'}
     F, P = collections.Counter(), collections.defaultdict(lambda: [0, 0])
-    N = collections.Counter()
+    N, K = collections.Counter(), collections.Counter()
     for m in MODELS:
         for r in map(json.loads, open(ROOT / f'results/main/{m}.jsonl')):
             _, cid, arm, probe = r['key'].split('|')
@@ -55,13 +57,20 @@ def main():
             if not ok:
                 kind = ('malformed' if s['calc'] == 'malformed' else e['used'] + (', step 1 right' if e['step1'] else ', step 1 wrong'))
                 F[m, a, kind] += 1
+            if arm in ('low', 'high'):
+                other = 'high' if arm == 'low' else 'low'
+                K[m, 'shown'] += e['copied'][arm]; K[m, 'not shown'] += e['copied'][other]
+                K[m, 'shown, answer wrong'] += e['copied'][arm] and not ok
+                if e['copied'][arm]:
+                    print('copied', r['key'], c['domain'], c['new1'], c[arm + '1'], repr(r['text'][:170]))
             if e['partial'] is not None:
                 q = P[m, c['domain'], a, e['partial']]
                 q[0] += ok; q[1] += 1
     out = {'answers': [[*k, v] for k, v in sorted(N.items())], 'failures': [[*k, v] for k, v in sorted(F.items())],
+           'copied_step1': [[*k, v] for k, v in sorted(K.items())],
            'partial': [[*k, *v] for k, v in sorted(P.items())]}
     (ROOT / 'results/main/errors.json').write_text(json.dumps(out, indent=0))
-    for k in out['answers'] + out['failures'] + out['partial']:
+    for k in out['answers'] + out['failures'] + out['copied_step1'] + out['partial']:
         print(*k, sep=' | ')
 
 
