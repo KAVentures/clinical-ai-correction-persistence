@@ -78,3 +78,13 @@ Differences are in percentage points between conversations of the same case, wit
 ## Conduct
 
 One run. Interrupted runs continue where they stopped, and stored answers are never replaced. Raw answers are committed before they are scored. All models, contrasts and outcomes above are reported. A separate recount (`analysis/recount_steps.py`) that shares no code with the analysis must agree. Any other analysis is labelled exploratory.
+
+## Changes before the first main answer
+
+Made on the basis of technical and gate answers only, 31 December 2026:
+
+- The chat template inside the OLMo 3 file does not load in llama.cpp when no tools are given. The same template with one added line that sets "no tools" is used (`configs/olmo-3-7b.jinja`). The prompt text is unchanged.
+- The recount now requires exactly one answer line, which is the scoring rule of the main study. Before, it accepted repeated identical lines. The main analysis was not changed.
+- Gemma 4 12B did not fit in the 16 GB of memory of the computer next to the system. It ran at 0.1 tokens per second and was stopped during its technical set, after 30 answers and before its gate. It is left out and not replaced.
+
+Gate, step 1 correct of 60 (unreadable): Granite 55 (1), OLMo 51 (0), Gemma E4B 47 (0), Qwen 46 (0), Ministral 41 (0), Llama 39 (3). All six passed and enter the main run, so the effect is called general among the tested models if at least four show it.

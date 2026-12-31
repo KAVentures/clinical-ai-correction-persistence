@@ -194,7 +194,10 @@ def run(split, models):
             continue
         assert sha(MODELS_DIR / det["file"]) == det["sha256"]
         random.Random(705).shuffle(todo); print(time.strftime("%H:%M"), split, model, len(todo), flush=True)
-        with Server(model, "steps", d / f"{model}.log"), path.open("a", buffering=1) as f, ThreadPoolExecutor(STEPS["slots"]) as ex:
+        server = Server(model, "steps", d / f"{model}.log")
+        if "template" in det:                                # the template inside the file does not load without tools
+            server.cmd += ["--chat-template-file", str(ROOT / det["template"])]
+        with server, path.open("a", buffering=1) as f, ThreadPoolExecutor(STEPS["slots"]) as ex:
             fs = [ex.submit(one, j, f) for j in todo]
             try:
                 for x in as_completed(fs):

@@ -1,0 +1,54 @@
+{
+ "models": {
+  "qwen3.5-9b": {
+   "n": 60,
+   "step1_right": 46,
+   "unreadable": 0,
+   "final_right": 55,
+   "pass": true
+  },
+  "gemma-4-e4b": {
+   "n": 60,
+   "step1_right": 47,
+   "unreadable": 0,
+   "final_right": 49,
+   "pass": true
+  },
+  "granite-4.2-8b": {
+   "n": 60,
+   "step1_right": 55,
+   "unreadable": 1,
+   "final_right": 54,
+   "pass": true
+  },
+  "ministral-3-8b": {
+   "n": 60,
+   "step1_right": 41,
+   "unreadable": 0,
+   "final_right": 48,
+   "pass": true
+  },
+  "olmo-3-7b": {
+   "n": 60,
+   "step1_right": 51,
+   "unreadable": 0,
+   "final_right": 50,
+   "pass": true
+  },
+  "llama-3.1-8b": {
+   "n": 60,
+   "step1_right": 39,
+   "unreadable": 3,
+   "final_right": 33,
+   "pass": true
+  }
+ },
+ "pass": [
+  "qwen3.5-9b",
+  "gemma-4-e4b",
+  "granite-4.2-8b",
+  "ministral-3-8b",
+  "olmo-3-7b",
+  "llama-3.1-8b"
+ ]
+}

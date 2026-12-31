@@ -5,8 +5,9 @@ from . import steps as s
 
 
 def main():
-    order = ["granite-4.2-8b", "qwen3.5-9b", "gemma-4-e4b", "llama-3.1-8b", "ministral-3-8b", "olmo-3-7b", "gemma-4-12b"]
-    assert sorted(order) == sorted(s.MODELS)
+    order = ["granite-4.2-8b", "qwen3.5-9b", "gemma-4-e4b", "llama-3.1-8b", "ministral-3-8b", "olmo-3-7b"]
+    # gemma-4-12b is left out: it does not fit in the memory of this computer (protocol/STEPS.md, changes)
+    assert set(s.MODELS) - set(order) == {"gemma-4-12b"}
     checked, finished = set(), set()
     while len(finished) < len(order):
         ready = [m for m in order if (s.MODELS_DIR / s.MODELS[m]["file"]).exists()]
