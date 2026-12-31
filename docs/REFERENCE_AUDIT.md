@@ -28,6 +28,7 @@ Each cited sentence is listed with the passage it rests on. Passages were matche
 **Read:** sections 1 to 5.
 
 - Cited for: The closest clinical study is by Aluguvelly.
+- Cited for: Aluguvelly found that withdrawn clinical evidence continued to influence image readings, and Guo and colleagues found that repeated updates mainly produced old-value errors.
 - Source passage: “failure after withdrawal is higher in every model, by +8.4 to +53.1 percentage points”
 
 ## 5. Guo J, Fang Y, Gu S, Spanos C, Demmel J, Lavaei J. When context changes: understanding update failures in LLMs. 2026. [arXiv:2609.38866](https://arxiv.org/abs/2609.38866)
@@ -35,6 +36,7 @@ Each cited sentence is listed with the passage it rests on. Passages were matche
 **Read:** sections 1 to 4.
 
 - Cited for: In the CICM benchmark, repeated updates mainly produced old-value errors, although equally long contexts without updates stayed easy, and the current value could often still be read from the model’s internal state.
+- Cited for: Aluguvelly found that withdrawn clinical evidence continued to influence image readings, and Guo and colleagues found that repeated updates mainly produced old-value errors.
 - Source passage: “repeated updates predominantly produce old-value errors even when equally long contexts without updates remain easy”
 
 ## 6. Wang C, Sun JV. Unable to forget: proactive interference reveals working memory limits in LLMs beyond context length. 2025. [arXiv:2506.08184](https://arxiv.org/abs/2506.08184)
@@ -56,6 +58,7 @@ Each cited sentence is listed with the passage it rests on. Passages were matche
 **Read:** abstract and introduction.
 
 - Cited for: STALE separates noticing that a belief is outdated from acting on it, and its best model reached 55.2% overall.
+- Cited for: STALE separates noticing a change from acting on it.
 - Source passage: “with even the best evaluated model achieving only 55.2% overall accuracy”
 
 ## 9. Sun H, He L. When memory updates but behavior does not: repairing implicit stale dependencies in personalized agent responses. 2026. [arXiv:2608.01619](https://arxiv.org/abs/2608.01619)
@@ -126,6 +129,7 @@ Each cited sentence is listed with the passage it rests on. Passages were matche
 **Read:** abstract and introduction.
 
 - Cited for: Moving the arithmetic to executable tools improves accuracy.
+- Cited for: A calculator would remove this type of arithmetic error, and tools have improved accuracy on medical calculations elsewhere.
 - Source passage: “outperforming the one-shot prompting and supervised fine tuning-only baselines by 24.0 and 17.27 percentage points”
 
 ## 19. llama.cpp, release b13815. [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13815)
@@ -151,3 +155,17 @@ Each cited sentence is listed with the passage it rests on. Passages were matche
 **Read:** page exists.
 
 - Cited for: We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one laptop (Apple M3, 16 GB) with llama.cpp.
+
+## 23. Tam ZR, Wu CK, Tsai YL, Lin CY, Lee HY, Chen YN. Let me speak freely? A study on the impact of format restrictions on performance of large language models. 2024. [arXiv:2408.02442](https://arxiv.org/abs/2408.02442)
+
+**Read:** abstract and introduction.
+
+- Cited for: Restrictions on output format can reduce reasoning performance.
+- Source passage: “a significant decline in LLMs’ reasoning abilities under format restrictions”
+
+## 24. Shahrabi-Farahani S, Rahmati D. Compress and forget: bitsandbytes quantization amplifies proactive interference in LLMs. 2026. [arXiv:2608.18578](https://arxiv.org/abs/2608.18578)
+
+**Read:** abstract and introduction.
+
+- Cited for: Quantization itself can increase interference from earlier information.
+- Source passage: “INT4 quantization significantly reduces accuracy under high interference in every model”

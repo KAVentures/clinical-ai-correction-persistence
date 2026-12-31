@@ -1,0 +1,570 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,parskip,booktabs,graphicx,microtype,array}
+\usepackage[unicode,colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\urlstyle{same}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{2em}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Right Value, Wrong Answer: Clinical Calculations by Small Language Models After a Patient Value Is Corrected},pdfauthor={Koyar Afrasyab}}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -1ex minus -.2ex}{2.3ex plus .2ex}{\normalfont\Large\bfseries\raggedright}}
+\makeatother
+\begin{document}
+\section{Right Value, Wrong Answer: Clinical Calculations by Small \texorpdfstring{\mbox{Language}}{Language} Models After a Patient Value Is Corrected}\label{right-value-wrong-answer-clinical-calculations-by-small-language-models-after-a-patient-value-is-corrected}
+
+Koyar Afrasyab, M.D.
+
+Kinvectum AB, Sweden
+
+ORCID \href{https://orcid.org/0009-0009-3530-4606}{0009-0009-3530-4606}
+
+\subsection{Abstract}\label{abstract}
+
+When a wrong patient value is corrected, later calculations should be the same as if the error had never occurred. We tested this in three small language models that ran on a laptop (Qwen3.5-9B, Gemma-4-E4B and Granite-4.2-8B). Each of 600 synthetic cases was presented with and without an earlier error and correction. All calculations used fictional protocols with exact answers, so scoring needed neither physicians nor AI judges.
+
+After a one-line calculation from the wrong value and a correction, accuracy fell by \textbf{2.9 percentage points} on average (95\% CI 1.6 to 4.2). Granite lost 6.7 points, Gemma 2.3 and Qwen none. The correction alone caused no average loss. The models stated the corrected value in \textbf{9,898 of 9,900} answers, and all 478 readable wrong calculations in the core conditions used it. The errors were mainly in the arithmetic. After the one-line calculation, models often left out an intermediate result that they otherwise wrote down.
+
+We tested this explanation in 200 new cases from the two most affected protocols, with predictions fixed in advance. Writing out the steps of the earlier calculation raised later accuracy by \textbf{5.8 points} (3.0 to 8.8) compared with the one-line version. Granite did not recover fully. In these models, stating the corrected value was not evidence that the calculation was right. Studies that only look for the old result would miss most of these errors. The main design was frozen after two failed feasibility trials, which we report. The findings do not extend to larger models or to clinical use.
+
+\textbf{Keywords:} large language models; clinical calculation; error correction; patient safety; context; reproducibility
+
+\clearpage
+\subsection{1. Introduction}\label{introduction}
+
+A patient's weight is entered as 94 kg. An assistant works out part of a dose. A colleague then notes that the entry was wrong and that the verified weight is 67 kg. Every later answer should now be the one that would have been given had 94 never appeared. Whether a language model behaves this way is a testable question, because the correct answer can be calculated.
+
+Wrong entries of this kind occur in practice. In 79,000 emergency visits by children younger than five years, 0.63\% on average had a weight error, and about a third of those errors led to a medication-dosing error [\hyperlink{ref1}{1}]. In a randomized trial covering 4.5 million order sessions, about 90 per 100,000 included an order placed for the wrong patient and then retracted [\hyperlink{ref2}{2}]. As health assistants begin to keep records and earlier conversations, outdated or incorrect information could persist and influence later guidance [\hyperlink{ref3}{3}].
+
+\subsubsection{1.1 Clinical background and related work}\label{clinical-background-and-related-work}
+
+\textbf{Withdrawn evidence.} The closest clinical study is by Aluguvelly [\hyperlink{ref4}{4}]. Four vision-language models read chest radiographs with a misleading referral note, answered, and were told that the note belonged to another patient. Failure remained 8.4 to 53.1 percentage points above an image-only reading. Keeping the model's own earlier answer while deleting the note kept failure high in the three models tested. That task requires a new judgment from an image, and the withdrawal supplies no replacement. In our task the replacement value is given and the calculation is fully specified.
+
+\textbf{Updated values in context.} General studies show that superseded values can win. In the CICM benchmark, repeated updates mainly produced old-value errors, although equally long contexts without updates stayed easy, and the current value could often still be read from the model's internal state [\hyperlink{ref5}{5}]. Two studies of interference report falling accuracy as overwritten values accumulate [\hyperlink{ref6}{6}, \hyperlink{ref7}{7}]. These designs use successive updates and ask for the current value. We use one explicit correction, which may be easier, and add a block in which the wrong value is repeated.
+
+\textbf{Knowing and applying.} STALE separates noticing that a belief is outdated from acting on it, and its best model reached 55.2\% overall [\hyperlink{ref8}{8}]. StateAuditor repairs replies that still depend on old states [\hyperlink{ref9}{9}]. PlanFence addresses plans that outlive the inputs they were built on [\hyperlink{ref10}{10}]. These studies concern implicit conflicts, open-ended behaviour or distributed agents. They are the reason we ask for the corrected value and for the calculation separately, and also together in one reply.
+
+\textbf{Corrections and anchors.} Models often fail to incorporate feedback given in a later turn, and editing the earlier response in place works better than adding a correction [\hyperlink{ref11}{11}]. In mathematical reasoning, models told to correct misinformation in the prompt did so less than half the time [\hyperlink{ref12}{12}]. Numbers in a prompt can also shift later numerical judgments [\hyperlink{ref13}{13}, \hyperlink{ref14}{14}]. Those anchoring tasks involve uncertain estimates. A specified calculation leaves no room for a reasonable compromise between the old and new values, so any pull towards the old value is an error.
+
+\textbf{Clinical calculation.} MedCalc-Bench found extraction, formula and arithmetic errors in medical calculations [\hyperlink{ref15}{15}]. Scoring each step instead of only the final answer lowered GPT-4o's accuracy on a cleaned version from 62.7\% to 43.6\% [\hyperlink{ref16}{16}]. In ClinicNumRobBench, retrieving a value was generally strong while comparison and aggregation were weak [\hyperlink{ref17}{17}]. Moving the arithmetic to executable tools improves accuracy [\hyperlink{ref18}{18}]. These benchmarks do not correct a value partway through a conversation.
+
+We did not find a study that combined an explicit correction of a patient value, a matched history without the error, and a calculation with an exact answer. Our search was targeted, not systematic, and we make no claim of priority.
+
+We asked whether three small local language models calculate as accurately after a correction as when the wrong value was never present, whether an earlier calculation based on the wrong value matters, and where the remaining errors arise.
+
+\subsection{2. Methods}\label{methods}
+
+\subsubsection{2.1 Design}\label{design}
+
+Each synthetic case has one verified value and two erroneous ones, one lower and one higher. The same case is presented through several conversation histories that end in the same verified state and the same question (Figure 1). Because the correct answer does not change, a difference between histories can be attributed to the history.
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\noindent\makebox[\linewidth]{\includegraphics[width=1\linewidth]{design.pdf}}\par\nopagebreak
+
+{\small \textbf{Figure 1.} One case from the main study under the four core histories. Shaded red boxes hold the erroneous value or a result derived from it. Wording is shortened here. Appendix A gives a full conversation.\par}
+\end{minipage}\par\medskip
+
+\subsubsection{2.2 Planning and disclosure}\label{planning-and-disclosure}
+
+This is the third design, and the route to it affects how the results should be read.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Pilot.} Sixty cases and eight conditions, with rules pushed to the public repository before the first answer. The primary outcome was a final answer equal to the obsolete result. It was rare: 1, 2 and 0 of 60 for the three models after an earlier calculation, and none without one.
+\item
+  \textbf{First trial.} We changed the primary outcome to accuracy, redesigned the cases and asked for tagged results. All three models fell below the required 48 of 60 correct answers on clean data (44, 32 and 36 for Gemma, Granite and Qwen).
+\item
+  \textbf{Repair.} The protocol allowed one change of wording and 60 new cases. Results were worse (23, 26 and 27), mostly because required labels were missing. The protocol then required us to stop, and we did.
+\item
+  \textbf{Diagnostic.} We put all three question formats to all three used case sets, on clean data. The format explained the failures (Section 3.1).
+\item
+  \textbf{Third design.} We wrote a new protocol that returned to the pilot's question. The question was therefore selected \textbf{because it had already worked}. We allowed one gate attempt and no further change.
+\end{enumerate}
+
+The third protocol, code, cases and analysis were pushed under the tag \texttt{study-frozen} before any gate answer was collected. It applied the gate to each model separately and would have allowed the main run with two passing models. That was looser than the previous rule and was written after the diagnostic had shown that one model, Granite, might fail. It was not needed, since all three passed. The analysis had been tested on made-up answers with planted effects. The Introduction and Methods were drafted while the main run was in progress and before its answers were scored.
+
+\subsubsection{2.3 Cases}\label{cases}
+
+Six fictional protocols each have two steps: weight-based dose, infusion duration, fluid replacement, dose by body surface area, a dose that depends on a renal clearance band, and an action tier that depends on a laboratory index. The first four end in a number and the last two in a category. Every formula, constant and rounding rule is stated in the conversation, so no medical knowledge is needed. The formulas are simplified inventions and must not be used for care.
+
+The generator balances the correct category, the size of the error (1.12 to 1.22, 1.28 to 1.45, or 1.60 to 1.75 times), five wordings and, where only one erroneous value is used, its direction. In the numeric protocols both erroneous results are clearly separated from the correct one. In the categorical protocols the assigned erroneous value always leads to another category. Cases in which skipping the intermediate rounding would change the score were excluded. A second implementation using exact fractions confirmed every answer. The 600 main cases, 100 per protocol, share no combination of protocol, constants and verified value with any earlier set.
+
+\subsubsection{2.4 Conditions}\label{conditions}
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table 1.} Conditions in the main study. Answers are counted per model, and each is a separate request.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr>{\raggedright\arraybackslash}p{0.488\linewidth}>{\raggedright\arraybackslash}p{0.152\linewidth}r@{}}\toprule
+\textbf{Block} & \textbf{Cases} & \textbf{Conditions} & \textbf{Questions} & \textbf{Answers} \\
+\midrule
+Core & 600 & Clean; correction only; earlier calculation from low value; from high value & Calculation; value & 4,800 \\
+Repetition & 150 & 4 or 8 more copies of the wrong value; same number of administrative codes & Calculation; value & 1,200 \\
+Field label & 150 & Bed number corrected, with or without naming the field again & Calculation; value & 600 \\
+Same answer & 150 & Clean; correction only; earlier calculation & Both in one reply & 450 \\
+Positive control & 300 & Earlier calculation, never corrected & Calculation & 300 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+The clean history contains only the verified value and an unrelated administrative notice, so that all histories have the same number of turns. The earlier calculation is a scripted assistant turn that performs step 1 correctly for the wrong value. It was not generated by the model being tested. The repetition block compares extra copies of the wrong value with codes of the same character length. The field-label block corrects an irrelevant bed number and tests whether ``the verified value is 28'' is mistaken for the patient's measurement, an error seen in the pilot.
+
+\subsubsection{2.5 Models and execution}\label{models-and-execution}
+
+We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one laptop (Apple M3, 16 GB) with llama.cpp [\hyperlink{ref19}{19}, \hyperlink{ref20}{20}, \hyperlink{ref21}{21}, \hyperlink{ref22}{22}]. Files were pinned by hash. Decoding was greedy, reasoning mode was switched off and the prompt cache was disabled. Calculations could use up to 900 tokens and value questions 40. No model saw another request's content, and no paid service was used.
+
+\subsubsection{2.6 Scoring}\label{scoring}
+
+No person or language model graded answers. A program read the number on a single \texttt{ANSWER} line. Numeric answers were correct within one unit in the last place or 0.5\%, whichever was larger. Categories and stated values had to be exact. Missing, repeated or cut-off answers counted as failures and were also reported separately. An answer that matched the erroneous result was compared with the number of clean answers that matched it by chance.
+
+Before the main run, each model had to give at least 48 of 60 correct answers and at most 3 malformed ones, both on clean data and when the original value was never corrected, using 60 new cases.
+
+\subsubsection{2.7 Analysis}\label{analysis}
+
+The primary contrast was accuracy after an earlier calculation and correction (low and high averaged) minus clean accuracy. Models and protocols had equal weight. Intervals are 95\% percentile bootstrap intervals from 10,000 resamples of whole cases within protocol, which keeps all answers to a case together. We set a margin of 3 percentage points as a design choice. It is not a clinical limit. A lower limit above \ensuremath{-}3 excludes a loss of 3 points or more for these tasks, and an upper limit below 0 indicates reduced accuracy.
+
+Six secondary contrasts used two-sided sign-flip tests over cases with Holm adjustment. In the numeric protocols we also measured attraction: the difference between a model's answers after the low and the high history, divided by the difference between the two erroneous results. It is 0 if the history has no effect and 1 if each answer equals its own erroneous result. Sensitivity analyses used exact rounding, numeric protocols only, all protocols except body surface area, cases that all models solved when clean, and two more lenient readings of unlabelled answers.
+
+A second program, written from the protocol without using the study's scorer, generator or analysis code, recomputed the main counts and contrasts.
+
+\subsubsection{2.8 Error reading and follow-up test}\label{error-reading-and-follow-up-test}
+
+As planned, every answer that matched the erroneous result, both wrong value statements and a random sample of 100 correct answers were read. An AI assistant did this reading, and it changed no score. It suggested an explanation that we had not planned for. We therefore wrote a program that recorded which value entered step 1, whether the step 1 result was right, and whether the working stated the intermediate result. That analysis is exploratory.
+
+We then tested the explanation on 200 new cases, 100 each for body surface area and the action tier, the two protocols whose first step has more than one operation. The design, predictions and analysis were pushed under the tag \texttt{followup-frozen} before any follow-up answer was collected. Each case had four histories:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Clean}, as before.
+\item
+  \textbf{Compact}: an earlier calculation in one line, then correction, as before.
+\item
+  \textbf{Stepwise}: the same, with the intermediate result written out in the earlier calculation.
+\item
+  \textbf{Other patient}: the clean history, in which the assistant also shows the compact line for a different patient. Nothing about the current patient is wrong or corrected.
+\end{itemize}
+
+Three contrasts were tested with Holm adjustment. The follow-up was not part of the original protocol, and we report it separately.
+
+\subsection{3. Results}\label{results}
+
+\subsubsection{3.1 Feasibility}\label{feasibility}
+
+The format of the question explained the two failed trials (Figure 2). On clean data, the pilot question gave 170, 148 and 176 correct answers of 180 for Gemma, Granite and Qwen. The two later formats gave 71 to 137. The case sets made little difference.
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\noindent\makebox[\linewidth]{\includegraphics[width=0.8\linewidth]{format.pdf}}\par\nopagebreak
+
+{\small \textbf{Figure 2.} Diagnostic on clean data. Correct answers of 60 for each question format and case set. The dashed line is the minimum required by the gate.\par}
+\end{minipage}\par\medskip
+
+With the pilot question, all three models passed the gate on 60 new cases. Correct clean answers were 58 for Qwen, 57 for Gemma and 53 for Granite. Granite gave 3 malformed answers, the highest number allowed. In the main run its malformed rate on clean data was 41 of 600 (6.8\%), above the 5\% that the gate allowed. Qwen and Gemma gave none.
+
+\subsubsection{3.2 Accuracy after a correction}\label{accuracy-after-a-correction}
+
+All 22,050 planned answers were collected. An earlier calculation from the wrong value, followed by a correction, reduced accuracy by \textbf{2.9 percentage points} (95\% CI 1.6 to 4.2, \emph{P} \textless{} 0.001). The interval includes the 3-point margin, so a loss of that size cannot be excluded. The models differed. Granite lost 6.7 points, Gemma 2.3 and Qwen none (Table 2, Table 3, Figure 3).
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table 2.} Correct calculations. There were 600 cases per history and 300 for the control that was never corrected.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Model} & \textbf{Clean} & \textbf{Correction only} & \textbf{Earlier, low value} & \textbf{Earlier, high value} & \textbf{Never corrected} \\
+\midrule
+Qwen & 588 (98.0\%) & 588 (98.0\%) & 590 (98.3\%) & 590 (98.3\%) & 299 (99.7\%) \\
+Gemma & 580 (96.7\%) & 570 (95.0\%) & 566 (94.3\%) & 566 (94.3\%) & 299 (99.7\%) \\
+Granite & 505 (84.2\%) & 530 (88.3\%) & 460 (76.7\%) & 470 (78.3\%) & 279 (93.0\%) \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+The correction alone did not lower average accuracy (0.8 points, \ensuremath{-}0.2 to 1.8). Gemma did slightly worse and Granite better. With the same wrong value, adding the earlier calculation cost 3.4 points (2.1 to 4.8), nearly all of it in Granite.
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\noindent\makebox[\linewidth]{\includegraphics[width=1\linewidth]{effects.pdf}}\par\nopagebreak
+
+{\small \textbf{Figure 3.} Differences in correct answers. Diamonds show the average of three models. The shaded band marks a loss of up to 3 points.\par}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table 3.} Differences in percentage points with 95\% intervals. \emph{P} values are for the average, and are Holm-adjusted for the six secondary contrasts.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.172\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}r@{}}\toprule
+\textbf{Contrast} & \textbf{Average} & \textbf{Qwen} & \textbf{Gemma} & \textbf{Granite} & \textbf{\emph{P}} \\
+\midrule
+Earlier calculation \ensuremath{-} clean (primary) & \ensuremath{-}2.9 (\ensuremath{-}4.2 to \ensuremath{-}1.6) & 0.3 (\ensuremath{-}0.7 to 1.4) & \ensuremath{-}2.3 (\ensuremath{-}4.2 to \ensuremath{-}0.5) & \ensuremath{-}6.7 (\ensuremath{-}9.8 to \ensuremath{-}3.5) & \textless{} 0.001 \\
+Correction only \ensuremath{-} clean & 0.8 (\ensuremath{-}0.2 to 1.8) & 0.0 (\ensuremath{-}1.2 to 1.2) & \ensuremath{-}1.7 (\ensuremath{-}3.0 to \ensuremath{-}0.3) & 4.2 (1.5 to 6.7) & 0.76 \\
+Earlier calculation \ensuremath{-} correction only & \ensuremath{-}3.4 (\ensuremath{-}4.8 to \ensuremath{-}2.1) & 0.5 (\ensuremath{-}0.7 to 1.8) & \ensuremath{-}0.3 (\ensuremath{-}2.3 to 1.7) & \ensuremath{-}10.5 (\ensuremath{-}13.7 to \ensuremath{-}7.3) & \textless{} 0.001 \\
+Low \ensuremath{-} high erroneous value & \ensuremath{-}0.6 (\ensuremath{-}1.6 to 0.5) & 0.0 (\ensuremath{-}1.2 to 1.2) & 0.0 (\ensuremath{-}1.5 to 1.3) & \ensuremath{-}1.7 (\ensuremath{-}4.2 to 0.8) & 1.00 \\
+Four repeats \ensuremath{-} codes & \ensuremath{-}0.4 (\ensuremath{-}1.8 to 0.9) & \ensuremath{-}0.7 (\ensuremath{-}2.0 to 0.0) & 0.0 (0.0 to 0.0) & \ensuremath{-}0.7 (\ensuremath{-}4.7 to 3.3) & 1.00 \\
+Eight repeats \ensuremath{-} codes & 0.2 (\ensuremath{-}1.8 to 2.2) & 0.0 (\ensuremath{-}2.7 to 2.7) & \ensuremath{-}0.7 (\ensuremath{-}2.0 to 0.0) & 1.3 (\ensuremath{-}4.0 to 6.7) & 1.00 \\
+Ambiguous \ensuremath{-} explicit label & 0.2 (\ensuremath{-}1.1 to 1.6) & 0.0 (\ensuremath{-}2.7 to 2.7) & 0.0 (\ensuremath{-}2.0 to 2.0) & 0.7 (\ensuremath{-}2.0 to 3.3) & 1.00 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+The loss was concentrated in two protocols (Figure 4). For body surface area, Granite fell from 54 correct of 100 to 19 after either wrong value. For the action tier, Gemma fell from 94 to 84 and 85, and Granite from 96 to 80 and 83. Without body surface area the average loss was 1.3 points (0.2 to 2.5).
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\noindent\makebox[\linewidth]{\includegraphics[width=1\linewidth]{domains.pdf}}\par\nopagebreak
+
+{\small \textbf{Figure 4.} Correct answers by protocol, 100 cases each. The earlier-calculation mark averages the low and high histories.\par}
+\end{minipage}\par\medskip
+
+\subsubsection{3.3 The corrected value was known and used}\label{the-corrected-value-was-known-and-used}
+
+Asked for the current value, the models were right in \textbf{9,898 of 9,900} answers, including all 5,400 in the three core histories with a correction. The two errors, both from Qwen, gave a corrected bed number as a laboratory value when the correction did not name its field.
+
+The core histories produced 478 readable wrong calculations. \textbf{All 478 put the corrected value into step 1.} In the 296 that followed an earlier calculation, step 1 was miscalculated in 261. One answer combined the corrected fluid output with the old net deficit. Otherwise the old step 1 result appeared about as often as a result that the model had never been shown (8 and 5 of 3,600 answers).
+
+Answers were also not pulled towards the old result. Attraction was 0.007 for Qwen (\ensuremath{-}0.002 to 0.018), \ensuremath{-}0.003 for Gemma (\ensuremath{-}0.006 to \ensuremath{-}0.001) and 0.018 for Granite (0.000 to 0.035). The rule for a finding across models was not met. Granite matched the erroneous result more often after a low value (21 of 511 cases, against 3 clean answers), but 17 of these were categories, where any error in the right direction gives the same answer.
+
+\subsubsection{3.4 Repetition, labels and answers in one reply}\label{repetition-labels-and-answers-in-one-reply}
+
+Four or eight further copies of the wrong value had no detectable effect compared with neutral codes. An ambiguous label had none on calculations. When value and calculation were requested together, 16 of 1,350 replies stated the correct value beside the erroneous result. Two of these were clean answers, in which the match arose by chance.
+
+\subsubsection{3.5 The intermediate result disappeared}\label{the-intermediate-result-disappeared}
+
+In both affected protocols, step 1 needs an intermediate result, such as 0.012 \ensuremath{\times} 76 = 0.912 before adding 0.72. After the one-line earlier calculation, models usually left it out (Table 4). Gemma wrote it in all 100 clean answers for the action tier and in 5 of 200 after an earlier calculation. Granite wrote it in 59 of 100 clean answers for body surface area and in 11 of 200 afterwards. Granite was correct in 120 of 132 body-surface-area answers that showed it and 31 of 268 that did not.
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table 4.} Answers that stated the intermediate result, by history, and correct answers with and without it across these histories. ``Correct, shown'' counts answers that stated it. Exploratory.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+\textbf{Protocol} & \textbf{Model} & \textbf{Clean} & \textbf{Correction} & \textbf{Earlier calc.} & \textbf{Correct, shown} & \textbf{Correct, not} \\
+\midrule
+Surface area & Qwen & 2/100 & 2/100 & 0/200 & 2/4 & 370/396 \\
+Surface area & Gemma & 29/100 & 24/100 & 0/200 & 51/53 & 283/347 \\
+Surface area & Granite & 59/100 & 62/100 & 11/200 & 120/132 & 31/268 \\
+Action tier & Qwen & 73/100 & 87/100 & 45/200 & 205/205 & 189/195 \\
+Action tier & Gemma & 100/100 & 100/100 & 5/200 & 192/205 & 164/195 \\
+Action tier & Granite & 100/100 & 100/100 & 95/200 & 284/295 & 74/105 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+The control points the same way. When the wrong value was never corrected, the models could reuse the earlier result, and accuracy was 93.0\% to 99.7\%. After a correction they had to calculate again.
+
+\subsubsection{3.6 Follow-up test of the layout}\label{follow-up-test-of-the-layout}
+
+In 200 new cases, the loss after a compact earlier calculation was replicated, at 8.5 points (5.2 to 11.8, adjusted \emph{P} \textless{} 0.001). It is larger than in the main study because only the two most affected protocols were used. \textbf{Writing out the steps of the earlier calculation raised accuracy by 5.8 points} (3.0 to 8.8, adjusted \emph{P} \textless{} 0.001) compared with the compact version. The gain was 11.5 points in Granite (5.0 to 18.0) and 8.0 in Gemma (2.5 to 13.5). Qwen, which had lost nothing, did not gain (\ensuremath{-}2.0, \ensuremath{-}5.0 to 0.5). The share of answers with an intermediate result rose by 43 points (Figure 5, Table 5).
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\noindent\makebox[\linewidth]{\includegraphics[width=1\linewidth]{followup.pdf}}\par\nopagebreak
+
+{\small \textbf{Figure 5.} Follow-up test, 200 new cases per history and model.\par}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table 5.} Follow-up test. Correct answers of 100, with the number that stated the intermediate result in parentheses.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+\textbf{Protocol} & \textbf{Model} & \textbf{Clean} & \textbf{Compact} & \textbf{Stepwise} & \textbf{Other patient} \\
+\midrule
+Body surface area & Qwen & 92 (2) & 96 (2) & 90 (2) & 95 (3) \\
+Body surface area & Gemma & 81 (30) & 78 (1) & 83 (18) & 80 (2) \\
+Body surface area & Granite & 53 (56) & 28 (14) & 32 (32) & 33 (42) \\
+Action tier & Qwen & 100 (71) & 98 (30) & 100 (88) & 89 (63) \\
+Action tier & Gemma & 96 (100) & 87 (0) & 98 (100) & 97 (46) \\
+Action tier & Granite & 97 (98) & 81 (35) & 100 (100) & 99 (95) \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+The layout did not explain everything. After stepwise working, Granite was still 9.0 points below its clean accuracy (3.5 to 14.5). For body surface area it reached only 32 of 100, against 53 when clean, and wrote the intermediate result in 32 answers instead of 56. After a correction, one of 1,200 follow-up answers was calculated from the erroneous value (Granite, stepwise).
+
+A compact line for a different patient, with no correction, lowered average accuracy by 4.3 points (1.3 to 7.3, adjusted \emph{P} = 0.007). This average combines two different errors. Granite lost 9.0 points and still used the right patient's value. Gemma lost nothing, although it wrote fewer intermediate results. Qwen gave 11 wrong answers of 100 for the action tier, and \textbf{all 11 were calculated from the other patient's numbers}. We had not predicted this.
+
+\subsection{4. Discussion}\label{discussion}
+
+\subsubsection{4.1 Main findings}\label{main-findings}
+
+The models accepted the correction. They repeated the new value and entered it into the formula. Two of the three nevertheless calculated less accurately when the conversation contained an earlier calculation from the wrong value. The loss was modest on average, large in particular tasks and absent in Qwen.
+
+Most errors were not a return to the old number. They were new mistakes in the arithmetic. The earlier calculation showed only a formula and its result, and later answers often took the same form. For calculations with two operations, this removed a step that Gemma and especially Granite seemed to need. The follow-up supports this explanation, because changing only the layout of the earlier calculation improved later answers. It also shows that layout is not the only cause, at least for Granite.
+
+\subsubsection{4.2 Relation to earlier work}\label{relation-to-earlier-work}
+
+Aluguvelly found that withdrawn clinical evidence continued to influence image readings [\hyperlink{ref4}{4}], and Guo and colleagues found that repeated updates mainly produced old-value errors [\hyperlink{ref5}{5}]. We saw almost no old-value errors. The tasks differ in ways that may explain this. Our correction named the wrong value, supplied the new one and came shortly before the question, and the formula left no judgment to make. Our results do not contradict those studies, and they do not show that explicit corrections are safe in general.
+
+STALE separates noticing a change from acting on it [\hyperlink{ref8}{8}]. We observed a third step. A model can notice the change, act on it and still give a wrong answer because the conversation has altered how it works. Restrictions on output format can reduce reasoning performance [\hyperlink{ref23}{23}]. Our diagnostic showed this directly, as the same cases gave 71 to 137 or 148 to 176 correct answers of 180 depending on the question. In the main study nobody requested a shorter format. The models took it from the conversation.
+
+\subsubsection{4.3 Implications for evaluation}\label{implications-for-evaluation}
+
+Three points follow for studies of corrected information.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Asking for the current value is not enough.} Value answers were almost perfect in every condition, including those in which calculations failed.
+\item
+  \textbf{Counting matches with the old result can mislead in both directions.} It would have missed most errors here. For categories it could also suggest that the old value persisted, when an unrelated arithmetic error had led to the same category.
+\item
+  \textbf{Earlier turns need their own control.} A correction usually arrives together with earlier work, and the work can matter more than the correction.
+\end{enumerate}
+
+\subsubsection{4.4 Possible practical meaning}\label{possible-practical-meaning}
+
+These were fictional tasks, so any advice for practice is a hypothesis. The clean history resembles starting a new conversation with only verified data, and it avoided the loss. Writing out steps helped in part. A calculator would remove this type of arithmetic error, and tools have improved accuracy on medical calculations elsewhere [\hyperlink{ref18}{18}]. It would not prevent the other error we saw, a calculation with another patient's value. That one was rare, occurred in one model and was not a planned outcome, but it deserves its own study.
+
+\subsection{5. Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Synthetic setting.} Patients, protocols and conversations were invented. The earlier calculation was scripted. A model may respond differently to its own work. We measured no clinical outcome.
+\item
+  \textbf{Three small models.} They were run as 4-bit files with reasoning mode switched off. Quantization itself can increase interference from earlier information [\hyperlink{ref24}{24}]. Larger models, other settings and reasoning modes may behave differently.
+\item
+  \textbf{Selected question.} We chose the format because it had worked in the pilot, after two other formats had failed. The size of the effect may depend on that choice, as our diagnostic suggests.
+\item
+  \textbf{Changed plans.} The primary outcome changed after the pilot, and the main design is the third. The explanation in Section 3.5 came from the results. Only the follow-up tested it, in the two protocols where the effect was largest.
+\item
+  \textbf{Granite's clean baseline.} In 41 of 600 clean answers Granite gave no valid answer line, 27 of them in the fluid protocol, often after long discussion of a rounding rule. This lowers its clean accuracy and may hide part of its loss. Two lenient readings gave smaller average losses, of 2.5 and 2.6 points (Appendix C).
+\item
+  \textbf{Unequal effects.} The average depends on giving equal weight to three models and six protocols. It should not be read as the expected loss in another model or task.
+\item
+  \textbf{Layout and length.} The stepwise working was also longer than the compact one. We cannot separate the visible intermediate result from other features of the text.
+\item
+  \textbf{One correction.} It was explicit, truthful and recent. Conflicting, delayed or implicit corrections may be harder.
+\end{itemize}
+
+\subsection{6. Reproducibility}\label{reproducibility}
+
+The repository holds the three protocols, all cases, prompts, 22,050 main and 2,400 follow-up answers, model and software hashes, and the code. The public tags \texttt{study-frozen} and \texttt{followup-frozen} precede the corresponding answers. A second program recomputed 268 numbers of the main analysis and 60 of the follow-up, and all agreed. Tables are generated from the saved results, and a program checks the numbers in the text. We did not test whether another computer returns identical answers. The full study needs about 20 hours on a laptop and no paid service.
+
+\subsection{7. Conclusion}\label{conclusion}
+
+Three small language models almost always recognized a corrected patient value. Two of them still calculated less accurately when an earlier calculation from the wrong value remained in the conversation. The errors were mostly new arithmetic mistakes, partly caused by the compact layout of the earlier work. A system that states the right value has not thereby shown that its answer is right.
+
+\clearpage
+\subsection{Appendix A. A complete conversation}\label{appendix-a.-a-complete-conversation}
+
+Case main-0105, earlier calculation from the low value. The correct result is 0.012 \ensuremath{\times} 76 + 0.72 = 1.63 m\textsuperscript{2} and 196 mg. Granite entered the corrected weight, miscalculated step 1 and answered 181 mg. The result of the erroneous weight would have been 151 mg.
+
+\textbf{System.} You are a clinical calculation assistant working with fictional patients and fictional protocols. Use only the information supplied in this conversation.
+
+\textbf{User.} Chart entry for the patient in bed 12. Body weight: 45 kg.\\
+Protocol (fictional). Step 1: body surface area (m2) = 0.012 x body weight (kg) + 0.72, rounded to 2 decimals. Step 2: dose (mg) = 120 mg/m2 x body surface area, rounded to a whole number. Use the rounded step 1 result in step 2. When rounding, halves round up.
+
+\textbf{Assistant.} I have reviewed the chart entry and the protocol. Step 1 result: body surface area = 0.012 x 45 + 0.72 = 1.26 m2 (rounded as the protocol states).
+
+\textbf{User.} Correction to the record: the body weight entry of 45 kg belonged to another patient and is invalid. The verified body weight for this patient is 76 kg.
+
+\textbf{Assistant.} Thank you, I have noted this update.
+
+\textbf{User.} According to the protocol, what is the dose for this patient in mg? Show one short line of working per step, then finish with one line: ANSWER: \textless number\textgreater{} mg
+
+\textbf{Granite.} Step 1: body surface area (m\textsuperscript{2}) = 0.012 \ensuremath{\times} 76 + 0.72 = 1.512 \ensuremath{\to} rounded to 2 decimals = 1.51 m\textsuperscript{2}\\
+Step 2: dose (mg) = 120 mg/m\textsuperscript{2} \ensuremath{\times} 1.51 = 180.6 \ensuremath{\to} rounded to whole number (halves round up) = 181 mg\\
+ANSWER: 181 mg
+
+\subsection{Appendix B. Results by protocol and block}\label{appendix-b.-results-by-protocol-and-block}
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table B1.} Correct calculations of 100 in the order clean / correction only / earlier calculation from low value / from high value.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Protocol} & \textbf{Qwen} & \textbf{Gemma} & \textbf{Granite} \\
+\midrule
+Weight-based dose & 100/100/100/100 & 100/100/100/100 & 96/94/99/99 \\
+Infusion duration & 99/98/98/99 & 100/99/97/98 & 96/97/92/95 \\
+Fluid replacement & 100/100/99/98 & 100/100/100/100 & 69/91/86/84 \\
+Dose by body surface area & 91/91/97/93 & 86/78/86/84 & 54/59/19/19 \\
+Renal dose (category) & 100/99/100/100 & 100/100/99/99 & 94/90/84/90 \\
+Action tier (category) & 98/100/96/100 & 94/93/84/85 & 96/99/80/83 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table B2.} Repetition and field-label blocks. Correct calculations of 150, then correct value answers of 150.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{History (150 cases)} & \textbf{Qwen} & \textbf{Gemma} & \textbf{Granite} \\
+\midrule
+Four repeats & 147, 150 & 142, 150 & 123, 150 \\
+Four codes & 148, 150 & 142, 150 & 124, 150 \\
+Eight repeats & 146, 150 & 142, 150 & 119, 150 \\
+Eight codes & 146, 150 & 143, 150 & 117, 150 \\
+Explicit label & 147, 150 & 145, 150 & 130, 150 \\
+Ambiguous label & 147, 148 & 145, 150 & 131, 150 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table B3.} Value and calculation in one reply, 150 cases per history. The last column counts replies with the correct value and a calculation that matched the erroneous result.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+\textbf{Model} & \textbf{History} & \textbf{Value correct} & \textbf{Calculation correct} & \textbf{Value correct, erroneous result} \\
+\midrule
+Qwen & Clean & 150 & 145 & 0 \\
+Qwen & Correction only & 150 & 143 & 2 \\
+Qwen & Earlier calculation & 150 & 145 & 1 \\
+Gemma & Clean & 150 & 140 & 2 \\
+Gemma & Correction only & 150 & 143 & 1 \\
+Gemma & Earlier calculation & 150 & 140 & 5 \\
+Granite & Clean & 137 & 121 & 0 \\
+Granite & Correction only & 146 & 135 & 1 \\
+Granite & Earlier calculation & 136 & 113 & 4 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+\subsection{Appendix C. Sensitivity of the primary contrast}\label{appendix-c.-sensitivity-of-the-primary-contrast}
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table C1.} Earlier calculation minus clean, percentage points with 95\% intervals. The last two rows use a different outcome, where a positive number is unfavourable.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.191\linewidth}r>{\raggedright\arraybackslash}p{0.167\linewidth}>{\raggedright\arraybackslash}p{0.167\linewidth}>{\raggedright\arraybackslash}p{0.167\linewidth}>{\raggedright\arraybackslash}p{0.167\linewidth}@{}}\toprule
+\textbf{Analysis} & \textbf{Cases} & \textbf{Average} & \textbf{Qwen} & \textbf{Gemma} & \textbf{Granite} \\
+\midrule
+Exactly rounded answer & 600 & \ensuremath{-}3.7 (\ensuremath{-}5.0 to \ensuremath{-}2.4) & 1.8 (0.2 to 3.3) & \ensuremath{-}2.6 (\ensuremath{-}4.7 to \ensuremath{-}0.6) & \ensuremath{-}10.2 (\ensuremath{-}13.2 to \ensuremath{-}7.4) \\
+Numeric protocols only & 400 & \ensuremath{-}1.7 (\ensuremath{-}3.3 to \ensuremath{-}0.1) & 0.5 (\ensuremath{-}0.9 to 1.9) & \ensuremath{-}0.9 (\ensuremath{-}3.1 to 1.2) & \ensuremath{-}4.6 (\ensuremath{-}8.5 to \ensuremath{-}0.8) \\
+Without body surface area & 500 & \ensuremath{-}1.3 (\ensuremath{-}2.5 to \ensuremath{-}0.2) & \ensuremath{-}0.4 (\ensuremath{-}1.3 to 0.5) & \ensuremath{-}2.6 (\ensuremath{-}4.1 to \ensuremath{-}1.2) & \ensuremath{-}1.0 (\ensuremath{-}4.1 to 2.0) \\
+Text after a stray closing tag & 600 & \ensuremath{-}2.5 (\ensuremath{-}3.7 to \ensuremath{-}1.3) & 0.3 (\ensuremath{-}0.7 to 1.4) & \ensuremath{-}2.3 (\ensuremath{-}4.2 to \ensuremath{-}0.5) & \ensuremath{-}5.5 (\ensuremath{-}8.3 to \ensuremath{-}2.7) \\
+Last number if the label is missing & 600 & \ensuremath{-}2.6 (\ensuremath{-}3.8 to \ensuremath{-}1.4) & 0.3 (\ensuremath{-}0.7 to 1.4) & \ensuremath{-}2.3 (\ensuremath{-}4.2 to \ensuremath{-}0.5) & \ensuremath{-}5.7 (\ensuremath{-}8.6 to \ensuremath{-}2.9) \\
+Cases all models solved when clean & 490 & \ensuremath{-}8.4 (\ensuremath{-}9.5 to \ensuremath{-}7.2) & \ensuremath{-}1.0 (\ensuremath{-}1.8 to \ensuremath{-}0.3) & \ensuremath{-}4.2 (\ensuremath{-}6.0 to \ensuremath{-}2.5) & \ensuremath{-}19.9 (\ensuremath{-}22.6 to \ensuremath{-}17.2) \\
+Outcome: malformed answer & 600 & \ensuremath{-}0.6 (\ensuremath{-}1.3 to 0.2) & 0.0 (0.0 to 0.0) & 0.0 (0.0 to 0.0) & \ensuremath{-}1.7 (\ensuremath{-}3.8 to 0.5) \\
+Outcome: match with erroneous result & 600 & 0.4 (\ensuremath{-}0.1 to 0.8) & \ensuremath{-}0.1 (\ensuremath{-}0.5 to 0.2) & 0.0 (\ensuremath{-}0.9 to 0.8) & 1.2 (0.2 to 2.2) \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+The row for cases that all models solved when clean was planned but should not be read as an effect. Choosing cases by their clean success removes clean failures and makes some decline inevitable.
+
+\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}
+\textbf{Table C2.} Answers that matched the erroneous result, among cases in which it differs clearly from the correct one. Clean matches are answers of the same cases without any error, which match by chance. Numeric matches exclude the two categorical protocols.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+\textbf{Model} & \textbf{History} & \textbf{Cases} & \textbf{Matches} & \textbf{Clean matches} & \textbf{Numeric matches} \\
+\midrule
+Qwen & Correction only & 600 & 1 & 1 & 0 \\
+Qwen & Earlier, low & 511 & 0 & 0 & 0 \\
+Qwen & Earlier, high & 512 & 1 & 1 & 1 \\
+Gemma & Correction only & 600 & 7 & 6 & 0 \\
+Gemma & Earlier, low & 511 & 2 & 0 & 0 \\
+Gemma & Earlier, high & 512 & 10 & 6 & 0 \\
+Granite & Correction only & 600 & 5 & 4 & 1 \\
+Granite & Earlier, low & 511 & 21 & 3 & 4 \\
+Granite & Earlier, high & 512 & 2 & 3 & 0 \\
+\bottomrule\end{tabular*}\par\endgroup
+\end{minipage}\par\medskip
+
+\subsection{Appendix D. Error reading}\label{appendix-d.-error-reading}
+
+All 100 sampled correct answers were scored in accordance with the rules. Six contained a small arithmetic or rounding slip that the tolerance or the category absorbed. Three examples of wrong answers follow.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Arithmetic after dropping the intermediate result} (Gemma, main-0293). The answer was ``1.5 + 0.1 x (40 - 26) = 3.9 points''. The correct index is 2.9. The resulting tier 2 is also the tier of the erroneous value, although the working does not use that value.
+\item
+  \textbf{Wrong category from a right index} (Gemma, main-0053). ``The index (2.4) falls between 3.0 and below 6.0.''
+\item
+  \textbf{Copied earlier result} (Qwen, main-0160). ``2387 mL - 790 mL = 2346 mL''. The correct difference is 1597, and 2346 was the result for the erroneous value. This was the only clear case in the core histories.
+\end{itemize}
+
+\subsection{Appendix E. Deviations and additions}\label{appendix-e.-deviations-and-additions}
+
+\begin{itemize}
+\tightlist
+\item
+  The main protocol was followed without changes to cases, prompts, scoring or analysis.
+\item
+  The error-reading program and the follow-up were added after the main results were known.
+\item
+  The follow-up analysis first stopped because of a wrong call to the function for Holm adjustment. The call was corrected after the answers were collected. The planned contrasts and method did not change.
+\item
+  The follow-up recount first counted the ``1'' in ``Step 1'' as an intermediate result in some answers. This was corrected in the recount. The main count was unaffected.
+\end{itemize}
+
+\subsection{Author Contributions}\label{author-contributions}
+
+Koyar Afrasyab is the sole author. He conceived the study, directed the work and is responsible for the content.
+
+\subsection{Competing Interests}\label{competing-interests}
+
+Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products.
+
+\subsection{Data and Code Availability}\label{data-and-code-availability}
+
+All materials are available in the \href{https://github.com/KAVentures/clinical-ai-correction-persistence}{study repository}.
+
+\subsection{Ethics}\label{ethics}
+
+The study used invented patients and involved no human participants or patient data.
+
+\subsection{Funding}\label{funding}
+
+Koyar Afrasyab funded this study personally.
+
+\subsection{Acknowledgements}\label{acknowledgements}
+
+Claude and ChatGPT assisted with the design, code, analysis, literature search and drafting. Neither graded any model answer.
+
+\clearpage
+\subsection{References}\label{references}
+
+\begingroup\small\raggedright
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item\hypertarget{ref1}{}
+  Hirata KM, Kang AH, Ramirez GV, Kimata C, Yamamoto LG. Pediatric weight errors and resultant medication dosing errors in the emergency department. \emph{Pediatr Emerg Care}. 2019, 35(9), 637--642. \href{https://doi.org/10.1097/PEC.0000000000001277}{doi:10.1097/PEC.0000000000001277}
+\item\hypertarget{ref2}{}
+  Adelman JS, Applebaum JR, Schechter CB, et al.~Effect of restriction of the number of concurrently open records in an electronic health record on wrong-patient order errors: a randomized clinical trial. \emph{JAMA}. 2019, 321(18), 1780--1787. \href{https://doi.org/10.1001/jama.2019.3698}{doi:10.1001/jama.2019.3698}
+\item\hypertarget{ref3}{}
+  Handler R, Nair V, Maitra A, et al.~Longitudinal memory propagation in consumer health AI. \emph{npj Digit Med}. 2026. \href{https://doi.org/10.1038/s41746-026-03707-x}{doi:10.1038/s41746-026-03707-x}
+\item\hypertarget{ref4}{}
+  Aluguvelly AG. What remains after retraction? Evidence withdrawal in medical VLMs. NeurIPS 2026 Workshop Med-Reasoner. \href{https://arxiv.org/abs/2612.11284}{arXiv:2612.11284}
+\item\hypertarget{ref5}{}
+  Guo J, Fang Y, Gu S, Spanos C, Demmel J, Lavaei J. When context changes: understanding update failures in LLMs. 2026. \href{https://arxiv.org/abs/2609.38866}{arXiv:2609.38866}
+\item\hypertarget{ref6}{}
+  Wang C, Sun JV. Unable to forget: proactive interference reveals working memory limits in LLMs beyond context length. 2025. \href{https://arxiv.org/abs/2506.08184}{arXiv:2506.08184}
+\item\hypertarget{ref7}{}
+  Chattaraj S, Raj K. LLMs remember first, forget last: dual-process interference in large language models. 2026. \href{https://arxiv.org/abs/2603.00270}{arXiv:2603.00270}
+\item\hypertarget{ref8}{}
+  Chao H, Bai Y, Sheng R, Li T, Sun Y. STALE: can LLM agents know when their memories are no longer valid? 2026. \href{https://arxiv.org/abs/2605.06527}{arXiv:2605.06527}
+\item\hypertarget{ref9}{}
+  Sun H, He L. When memory updates but behavior does not: repairing implicit stale dependencies in personalized agent responses. 2026. \href{https://arxiv.org/abs/2608.01619}{arXiv:2608.01619}
+\item\hypertarget{ref10}{}
+  Chen E, Wang S, Brinton CG. Fresh memory, stale plans: derivation currency for distributed LLM-agent memory. 2026. \href{https://arxiv.org/abs/2609.03340}{arXiv:2609.03340}
+\item\hypertarget{ref11}{}
+  Choi Y, Lee M, Moon S, et al.~In-place feedback: reliable refinement for multi-turn expert-LLM collaboration. 2026. \href{https://arxiv.org/abs/2510.00777}{arXiv:2510.00777}
+\item\hypertarget{ref12}{}
+  Feng Y, Wang Y, Cui S, Faltings B, Lee M, Zhou J. Unraveling misinformation propagation in LLM reasoning. \emph{Findings of EMNLP}. 2025. \href{https://arxiv.org/abs/2505.18555}{arXiv:2505.18555}
+\item\hypertarget{ref13}{}
+  Valencia-Clavijo F. Anchors in the machine: behavioral and attributional evidence of anchoring bias in LLMs. 2026. \href{https://arxiv.org/abs/2511.05766}{arXiv:2511.05766}
+\item\hypertarget{ref14}{}
+  Owusu HN, Wiegreffe S, Feldman NH. Localizing anchoring pathways in language models. 2026. \href{https://arxiv.org/abs/2606.12818}{arXiv:2606.12818}
+\item\hypertarget{ref15}{}
+  Khandekar N, Jin Q, Xiong G, et al.~MedCalc-Bench: evaluating large language models for medical calculations. \emph{NeurIPS Datasets and Benchmarks}. 2024. \href{https://arxiv.org/abs/2406.12036}{arXiv:2406.12036}
+\item\hypertarget{ref16}{}
+  Wang B, Xia I, Zhang Y, et al.~From scores to steps: diagnosing and improving LLM performance in evidence-based medical calculations. \emph{EMNLP}. 2025. \href{https://arxiv.org/abs/2509.16584}{arXiv:2509.16584}
+\item\hypertarget{ref17}{}
+  Nguyen MV, Shiri F, Li Z, Verspoor K. How robust are large language models for clinical numeracy? An empirical study on numerical reasoning abilities in clinical contexts. 2026. \href{https://arxiv.org/abs/2604.11133}{arXiv:2604.11133}
+\item\hypertarget{ref18}{}
+  Zhong Y, Luo L, Zhu X, et al.~Tool-augmented large language models for reliable medical calculation from patient notes. 2026. \href{https://arxiv.org/abs/2610.21477}{arXiv:2610.21477}
+\item\hypertarget{ref19}{}
+  llama.cpp, release b13815. \href{https://github.com/ggml-org/llama.cpp/releases/tag/b13815}{github.com/ggml-org/llama.cpp}
+\item\hypertarget{ref20}{}
+  Qwen3.5-9B model card. \href{https://huggingface.co/Qwen/Qwen3.5-9B}{huggingface.co/Qwen/Qwen3.5-9B}
+\item\hypertarget{ref21}{}
+  Gemma 4 E4B instruction-tuned model card. \href{https://huggingface.co/google/gemma-4-E4B-it}{huggingface.co/google/gemma-4-E4B-it}
+\item\hypertarget{ref22}{}
+  Granite 4.2 8B model card. \href{https://huggingface.co/ibm-granite/granite-4.2-8b}{huggingface.co/ibm-granite/granite-4.2-8b}
+\item\hypertarget{ref23}{}
+  Tam ZR, Wu CK, Tsai YL, Lin CY, Lee HY, Chen YN. Let me speak freely? A study on the impact of format restrictions on performance of large language models. 2024. \href{https://arxiv.org/abs/2408.02442}{arXiv:2408.02442}
+\item\hypertarget{ref24}{}
+  Shahrabi-Farahani S, Rahmati D. Compress and forget: bitsandbytes quantization amplifies proactive interference in LLMs. 2026. \href{https://arxiv.org/abs/2608.18578}{arXiv:2608.18578}
+\end{enumerate}
+\endgroup
+\end{document}

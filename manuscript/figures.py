@@ -94,7 +94,7 @@ def effects(A):
 
 def domains(A):
     """Accuracy by domain and history."""
-    D = [("weight_dose", "Weight-based dose"), ("infusion", "Infusion"), ("fluid", "Fluid balance"), ("bsa", "Body surface area"), ("renal", "Renal dose (category)"), ("threshold", "Threshold (category)")]
+    D = [("weight_dose", "Weight-based dose"), ("infusion", "Infusion duration"), ("fluid", "Fluid replacement"), ("bsa", "Body surface area"), ("renal", "Renal dose (category)"), ("threshold", "Action tier (category)")]
     arms = [("clean", "Clean"), ("correct", "Correction only"), ("prior", "Earlier calculation")]
     n = {(r["model"], r["domain"], r["arm"]): 100 * r["correct"] / r["n"] for r in A["all_models"]["domains"]}
     for m in COL:
@@ -111,7 +111,26 @@ def domains(A):
     fig.legend(h, [l for _, l in arms], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(.55, -.07)); fig.tight_layout(w_pad=1.2); save(fig, "domains")
 
 
+def followup(F):
+    """Follow-up: accuracy and stated intermediate results under four histories."""
+    arms = [("clean", "Clean"), ("compact", "Compact earlier\ncalculation, corrected"), ("stepwise", "Stepwise earlier\ncalculation, corrected"), ("other", "Compact line,\nother patient")]
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True)
+    for ax, key, title in zip(axs, ("correct", "partial"), ("Correct answers, %", "Intermediate result stated, %")):
+        for j, m in enumerate(COL):
+            for y, (a, _) in enumerate(arms):
+                v = sum(c[key] for c in F["cells"] if c["model"] == m and c["arm"] == a) / 2
+                ax.plot(v, y + (j - 1) * .2, MARK[m], color=COL[m], ms=6.5, mec="white", mew=.8); ax.text(v + 2.6, y + (j - 1) * .2, f"{v:g}", va="center", fontsize=6.8, color=MUTE)
+        for y in (.5, 1.5, 2.5): ax.axhline(y, color=GRID, lw=.6)
+        ax.set(xlim=(0, 108), ylim=(3.5, -.5), xticks=range(0, 101, 25), yticks=range(4)); ax.set_yticklabels([l for _, l in arms], fontsize=8.5)
+        ax.set_title(title, fontsize=9.5, fontweight="bold"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
+    h = [plt.Line2D([], [], marker=MARK[m], ls="", color=COL[m], ms=6) for m in COL]
+    fig.legend(h, [NAME[m] for m in COL], loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(.58, -.07)); fig.tight_layout(w_pad=1.4); save(fig, "followup")
+
+
 design(); fmt()
+f = ROOT / "results/followup/analysis.json"
+if f.exists():
+    followup(json.load(open(f)))
 f = ROOT / "results/main/analysis.json"
 if f.exists():
     A = json.load(open(f)); effects(A); domains(A)

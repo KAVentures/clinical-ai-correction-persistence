@@ -59,7 +59,7 @@ def domains():
 def partial():
     x = {tuple(r[:4]): r[4:] for r in E['partial']}
     rows = []
-    for d, l in (('bsa', 'Body surface area'), ('threshold', 'Action tier')):
+    for d, l in (('bsa', 'Surface area'), ('threshold', 'Action tier')):
         for m, name in M:
             out = [l, name]
             for a in ('clean', 'correct', 'earlier'):
@@ -67,7 +67,7 @@ def partial():
                 out.append(f'{y[1]}/{y[1] + z[1]}')
             y = [sum(x.get((m, d, a, t), [0, 0])[i] for a in ('clean', 'correct', 'earlier')) for t in (True, False) for i in (0, 1)]
             rows.append(out + [f'{y[0]}/{y[1]}', f'{y[2]}/{y[3]}'])
-    return md(['Protocol', 'Model', 'Clean', 'Correction only', 'Earlier calculation', 'Correct if shown', 'Correct if not'],
+    return md(['Protocol', 'Model', 'Clean', 'Correction', 'Earlier calc.', 'Correct, shown', 'Correct, not'],
               [':---', ':---', '---:', '---:', '---:', '---:', '---:'], rows)
 
 
@@ -83,7 +83,7 @@ def sensitivity():
 
 def obsolete():
     o = {(r['model'], r['arm']): r for r in A['obsolete']}
-    return md(['Model', 'History', 'Cases', 'Matches', 'Clean answers that match', 'Matches, numeric protocols'], [':---', ':---', '---:', '---:', '---:', '---:'],
+    return md(['Model', 'History', 'Cases', 'Matches', 'Clean matches', 'Numeric matches'], [':---', ':---', '---:', '---:', '---:', '---:'],
               [[name, l, o[m, a]['n'], o[m, a]['hits'], o[m, a]['clean_hits'], o[m, a]['numeric_hits']]
                for m, name in M for a, l in (('correct', 'Correction only'), ('low', 'Earlier, low'), ('high', 'Earlier, high'))])
 

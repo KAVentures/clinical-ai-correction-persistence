@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'arxiv'
 OUT.mkdir(exist_ok=True)
-WIDTH = {'design': 1, 'format': .8, 'effects': 1, 'domains': 1}
+WIDTH = {'design': 1, 'format': .8, 'effects': 1, 'domains': 1, 'followup': 1}
 HEADER = r"""\documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -23,6 +23,9 @@ HEADER = r"""\documentclass[11pt,letterpaper]{article}
 \newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \hypersetup{pdftitle={@@TITLE@@},pdfauthor={Koyar Afrasyab}}
 \raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -1ex minus -.2ex}{2.3ex plus .2ex}{\normalfont\Large\bfseries\raggedright}}
+\makeatother
 \begin{document}
 """
 
@@ -51,7 +54,7 @@ def number(text):
 def latex(s):
     s = subprocess.run(['pandoc', '-f', 'markdown+tex_math_dollars', '-t', 'latex', '--wrap=none'],
                        text=True, input=s, capture_output=True, check=True).stdout
-    return s.replace('−', r'\ensuremath{-}').replace('×', r'\ensuremath{\times}').replace('≥', r'\ensuremath{\geq}')
+    return s.replace('−', r'\ensuremath{-}').replace('×', r'\ensuremath{\times}').replace('≥', r'\ensuremath{\geq}').replace('→', r'\ensuremath{\to}').replace('²', r'\textsuperscript{2}')
 
 
 def table(block):
@@ -101,16 +104,27 @@ def render(page):
             if block.startswith('**Table'):
                 tex += r'\par\nopagebreak'
             out.append(tex)
-    return '\n\n'.join(out)
+    # Keep each caption with its table, and each figure with its caption.
+    kept = []
+    for b in out:
+        table_after = kept and kept[-1].startswith(r'\textbf{Table') and b.startswith(r'\par\begingroup')
+        caption_after = kept and r'\includegraphics' in kept[-1] and b.startswith(r'{\small')
+        if table_after or caption_after:
+            b = r'\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{6pt}' + '\n' + kept.pop() + '\n\n' + b + '\n' + r'\end{minipage}\par\medskip'
+        kept.append(b)
+    return '\n\n'.join(kept)
 
 
 if __name__ == '__main__':
     sources = [Path(x) for x in sys.argv[1:]] or [HERE / 'source.md']
-    text, order = number('\n\n'.join(p.read_text().strip() for p in sources))
+    from tables import ALL
+    raw = re.sub(r'@@TABLE:(\w+)@@', lambda m: ALL[m[1]](), '\n\n'.join(p.read_text().strip() for p in sources))
+    text, order = number(raw)
     (HERE / 'DRAFT.md').write_text(text + '\n')
     pages = text.split('<!-- page -->')
     title = latex(pages[0].strip().splitlines()[0].removeprefix('# ')).strip()
     body = '\n\n\\clearpage\n'.join(render(p) for p in pages)
+    body = body.replace('Small Language Models After', r'Small \texorpdfstring{\mbox{Language}}{Language} Models After', 1)
     (OUT / 'main.tex').write_text(HEADER.replace('@@TITLE@@', title) + body + '\n\\end{document}\n')
     subprocess.run(['tectonic', '--outdir', str(ROOT), str(OUT / 'main.tex')], check=True)
     (ROOT / 'main.pdf').replace(ROOT / 'PAPER.pdf')

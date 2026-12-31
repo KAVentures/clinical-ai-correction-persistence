@@ -110,7 +110,7 @@ def analyse():
                 e["mcnemar"] = {m: (int((d[:, j] > 0).sum()), int((d[:, j] < 0).sum()),
                                     float(mcnemar(int((d[:, j] > 0).sum()), int((d[:, j] < 0).sum())))) for j, m in enumerate(models)}
             out["contrasts"][name + ("" if key == "correct" else "_partial")] = e
-    for n, p in zip(TESTED, holm([out["contrasts"][n]["p"] for n in TESTED])):
+    for n, p in holm({n: out["contrasts"][n]["p"] for n in TESTED}).items():
         out["contrasts"][n]["holm"] = float(p)
     for m in models:
         for k in ("bsa", "threshold"):

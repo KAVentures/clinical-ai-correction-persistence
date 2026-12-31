@@ -14,7 +14,7 @@ for m in R.MODELS:
         ok[m, cid, arm] = R.close(v, R.result(c, c["new"]), k)
         a = {x: F(y) for x, y in c["constants"].items()}
         want = a["slope"] * F(c["new"]) if k == "bsa" else (40 - a["alb"]) / 10
-        first = re.split(r"step\s*2|answer\s*:", re.sub(r"[*$]", "", r["text"]), flags=re.I)[0]
+        first = re.split(r"step\s*2|answer\s*:", re.sub(r"step\s*1|[*$]", "", r["text"], flags=re.I), flags=re.I)[0]
         part[m, cid, arm] = any(F(x) == want for x in re.findall(r"(?<![\d.])\d+(?:\.\d+)?", first))
 assert len(ok) == 2400
 for c in A["cells"]:
