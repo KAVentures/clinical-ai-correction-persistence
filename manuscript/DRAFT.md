@@ -6,6 +6,8 @@ Kinvectum AB, Sweden
 
 ORCID [0009-0009-3530-4606](https://orcid.org/0009-0009-3530-4606)
 
+Correspondence: [koyar@kinvectum.com](mailto:koyar@kinvectum.com)
+
 ## Abstract
 
 When a wrong patient value is corrected, later calculations should be the same as if the error had never occurred. We tested this in three small language models that ran on a laptop (Qwen3.5-9B, Gemma-4-E4B and Granite-4.2-8B). Each of 600 synthetic cases was presented with and without an earlier error and correction. All calculations used fictional protocols with exact answers, so scoring needed neither physicians nor AI judges.
@@ -450,7 +452,7 @@ Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products.
 
 ## Data and Code Availability
 
-All materials are available in the [study repository](https://github.com/KAVentures/clinical-ai-correction-persistence).
+All materials are available in the [study repository](https://github.com/KAVentures/clinical-ai-correction-persistence). The code is released under the MIT License, and the paper and data under CC BY 4.0.
 
 ## Ethics
 

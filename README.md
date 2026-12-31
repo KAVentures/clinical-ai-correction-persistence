@@ -54,3 +54,6 @@ Runs resume where they stopped. A stored answer whose prompt no longer matches t
 
 ## Layout
 `src/ccp`: `domains` (calculators), `generate` (cases), `prompts` (arms and probes), `run` (local runner), `score`, `analyze`, `power`. `configs`: pinned models and run plans. `results`: raw outputs and summaries.
+
+## License
+Code: [MIT](LICENSE). Paper and data: [CC BY 4.0](LICENSE-CC-BY-4.0.md).
