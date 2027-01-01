@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'arxiv'
 OUT.mkdir(exist_ok=True)
-WIDTH = {'design': 1, 'format': .8, 'effects': 1, 'domains': 1, 'followup': 1, 'hidden': 1}
+WIDTH = {'design': 1, 'format': .8, 'effects': 1, 'domains': 1, 'followup': 1, 'hidden': 1, 'steps': 1, 'remedy': 1}
 HEADER = r"""\documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}

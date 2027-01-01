@@ -146,7 +146,70 @@ def formats():
                for s, l in (('gate', 'Gate, format A'), ('trial', 'Format B'), ('repair', 'Format C'))])
 
 
-ALL = dict(step1=step1, step1_counts=step1_counts, formats=formats, core=core, contrasts=contrasts, domains=domains, written=written, operations=operations, mcnemar=mcnemar, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
+SM = [('granite-4.2-8b', 'Granite 4.2 8B'), ('olmo-3-7b', 'OLMo 3 7B'), ('gemma-4-e4b', 'Gemma 4 E4B'), ('llama-3.1-8b', 'Llama 3.1 8B'), ('ministral-3-8b', 'Ministral 3 8B'), ('qwen3.5-9b', 'Qwen 3.5 9B')]
+SH = [('correction-none-short', 'Correction, no line'), ('update-none-short', 'Update, no line'), ('correction-compact-short', 'Correction, compact line'), ('update-compact-short', 'Update, compact line'),
+      ('correction-stepwise-short', 'Correction, stepwise line'), ('correction-own-short', 'Correction, own answer'), ('correction-none-full', 'Correction, no line, full'), ('correction-compact-full', 'Correction, compact line, full')]
+
+
+def steps():
+    return json.loads((ROOT / 'results/steps/analysis.json').read_text())
+
+
+def explore():
+    return json.loads((ROOT / 'results/steps/explore.json').read_text())
+
+
+def scount(S, key, models=None, variant='two', history=None):
+    """(answers with the outcome, answers) in the step 1 experiment."""
+    v = [c for c in S['cells'] if c['variant'] == variant and (models is None or c['model'] in models) and (history is None or c['history'] in history)]
+    return sum(c[key] for c in v), sum(c['n'] for c in v)
+
+
+def steps_models():
+    S = steps(); C = S['contrasts']; f = lambda m, o, h: '%.0f' % (100 * scount(S, o, [m], 'two', h)[0] / 240)
+    none, comp = ('correction-none-short', 'update-none-short'), ('correction-compact-short', 'update-compact-short')
+    rows = [[l, *(f"{f(m, o, none)} → {f(m, o, comp)}" if j == 0 else ci(C[f'{o}|primary']['models'][m]) for o in ('step1_failed', 'final_failed') for j in (0, 1))] for m, l in SM]
+    g = lambda o, h: '%.0f' % (100 * scount(S, o, None, 'two', h)[0] / 1440)
+    rows.append(['**Average**', *(f"{g(o, none)} → {g(o, comp)}" if j == 0 else ci(C[f'{o}|primary']['average']) for o in ('step1_failed', 'final_failed') for j in (0, 1))])
+    return md(['Model', 'Step 1 failed, %', 'Difference', 'Final answer failed, %', 'Difference'], [':-----', ':-----', ':-------', ':-----', ':-------'], rows)
+
+
+def steps_contrasts():
+    C = steps()['contrasts']
+    L = [('primary', 'Compact line − no line (**primary**)'), ('update', 'The same, update only'), ('operations', 'Two − one operation'), ('layout', 'Stepwise − compact line'),
+         ('instruction', 'Full − short instruction, after a compact line'), ('own', 'Own earlier answer − no line')]
+    E = [('correction', 'Compact − no line, correction only'), ('reason', 'Correction loss − update loss'), ('single', 'Compact − no line, one operation'), ('stepwise_baseline', 'Stepwise − no line'),
+         ('full_line', 'Compact − no line, full instruction'), ('full_baseline', 'Full − short instruction, no line')]
+    row = lambda k, l, q: [l, ci(C[f'step1_failed|{k}']['average']), f"{n(C[f'step1_failed|{k}']['wide'][0])} to {n(C[f'step1_failed|{k}']['wide'][1])}", q, ci(C[f'final_failed|{k}']['average'])]
+    return md(['Contrast', 'Step 1 failed', 'Wider interval', '*P*', 'Final answer failed'], [':---------', ':-------', ':-----', '---:', ':-------'],
+              [row(k, l, p(C[f'step1_failed|{k}']['p' if k == 'primary' else 'holm'])) for k, l in L] + [row(k, l, '–') for k, l in E])
+
+
+def steps_counts():
+    S = steps()
+    short = lambda l: l.replace('Correction', 'Corr.').replace('Update', 'Upd.').replace(' line', '').replace('no', 'none')
+    return md(['Conversation', *(l.split(' ')[0] for _, l in SM)], [':---', *['---:'] * 6],
+              [[short(l), *(' / '.join(str(scount(S, o, [m], 'two', [h])[0]) for o in ('step1_failed', 'hidden', 'written')) for m, _ in SM)] for h, l in SH] +
+              [[short(l) + ' (one)', *(' / '.join(str(scount(S, o, [m], 'one', [h])[0]) for o in ('step1_failed', 'hidden', 'written')) for m, _ in SM)] for h, l in SH[:4]])
+
+
+def paths():
+    """Two-operation pairs without and with a compact line, by whether the intermediate was written: {(before, after): [failed before, failed after, pairs]}"""
+    d = {}
+    for m, a, b, x, y, z in explore()['paths']:
+        v = d.setdefault((a, b), [0, 0, 0]); v[0] += x; v[1] += y; v[2] += z
+    return d
+
+
+def steps_paths():
+    d = paths(); tot = [sum(v[i] for v in d.values()) for i in range(3)]
+    L = [((True, False), 'Written → omitted'), ((False, False), 'Omitted → omitted'), ((True, True), 'Written → written'), ((False, True), 'Omitted → written')]
+    f = lambda a, c: f'{a} ({100 * a / c:.0f}%)'
+    return md(['Intermediate result', 'Pairs', 'Failed, no line', 'Failed, compact line', 'Change'], [':---', '---:', '---:', '---:', '---:'],
+              [[l, d[k][2], f(d[k][0], d[k][2]), f(d[k][1], d[k][2]), f'{d[k][1] - d[k][0]:+d}'.replace('-', '−')] for k, l in L] + [['All', tot[2], f(tot[0], tot[2]), f(tot[1], tot[2]), f'+{tot[1] - tot[0]}']])
+
+
+ALL = dict(steps_models=steps_models, steps_contrasts=steps_contrasts, steps_counts=steps_counts, steps_paths=steps_paths, step1=step1, step1_counts=step1_counts, formats=formats, core=core, contrasts=contrasts, domains=domains, written=written, operations=operations, mcnemar=mcnemar, sensitivity=sensitivity, obsolete=obsolete, secondary=secondary, joint=joint, followup=followup)
 if __name__ == '__main__':
     for k, f in ALL.items():
         try:

@@ -1,7 +1,7 @@
 """Rebuilds the numerical statements of the paper from the saved results and stops if one is missing from DRAFT.md."""
 import json
 from pathlib import Path
-from tables import A, E, M, cell, n
+from tables import A, E, M, SM, cell, ci, explore, n, paths, scount, steps
 
 R = Path(__file__).resolve().parents[1]
 F = json.loads((R / 'results/followup/analysis.json').read_text())
@@ -55,7 +55,7 @@ ou = X['other_patient_used']
 assert {v[0] for v in ou} == {Q}
 tp = lambda m: [a3(v) for v in X['pull'][f'threshold|{m}']['mean']]
 CLAIMS = [
-    f"In {hid} of the {w}, the final category was still right", f"the working of all {wrong} readable wrong calculations", f"appeared in step 1 in all {wrong}",
+    f"In {hid} of the {w}, the final tier was still right", f"appeared in step 1 in all {wrong}",
     f"In the {after} that followed an earlier calculation, the step 1 result was wrong in {step1}",
     f"the average loss of the other two was {L(XC['accuracy_without_granite']['average'])} point ({I(XC['accuracy_without_granite']['average'])}, *P* = {XC['accuracy_without_granite']['p']:.2f})",
     f"lost {L(op['main']['ok']['multi']['average'])} points ({I(op['main']['ok']['multi']['average'])})",
@@ -71,7 +71,7 @@ CLAIMS = [
     f"wrong in {sc[0]} of {sc[1]} clean answers, {sx[0]} of {sx[1]} after a correction alone and {se[0]} of {se[1]} after an earlier calculation. With one, it was wrong in {sc[2]} of {sc[3]}, {sx[2]} of {sx[3]} and {se[2]} of {se[3]}",
     f"a wrong step 1 in {O_['main']['expected']:.1f}% of answers. The observed rate was {O_['main']['observed']:.1f}%, against {O_['main']['clean']:.1f}% when clean",
     "%d comparisons had a written intermediate" % O_['main']['pairs'][0], "wrong in %d of them when clean and in %d afterwards" % tuple(O_['main']['pairs'][1:]),
-    f"raised later accuracy by {n(layout['average'][0])} points ({G_(layout['average'])})",
+    f"raised accuracy by {n(layout['average'][0])} points** ({G_(layout['average'])}".replace("**", ""),
     f"at {n(fx('stepwise-compact ok threshold')['average'][0])} points ({G_(fx('stepwise-compact ok threshold')['average'])}). For body surface area there was no clear gain ({n(fx('stepwise-compact ok bsa')['average'][0])}, {G_(fx('stepwise-compact ok bsa')['average'])}), and Qwen did worse there ({n(fx('stepwise-compact ok bsa')['models'][Q][0])}, {G_(fx('stepwise-compact ok bsa')['models'][Q])})",
     f"was {n(fx('stepwise-compact wrong bsa')['average'][0])} points ({G_(fx('stepwise-compact wrong bsa')['average'])})",
     f"wrote it in {ss[3]} of 100, against {y['followup', Gr, 'bsa', 'clean']['written']} when clean, and it stayed {L(fx('stepwise-clean ok bsa')['models'][Gr])} points below its clean accuracy ({I(fx('stepwise-clean ok bsa')['models'][Gr])})",
@@ -80,7 +80,7 @@ CLAIMS = [
     f"accuracy fell by {L(op['trial']['ok']['multi']['average'])} points ({I(op['trial']['ok']['multi']['average'])}) and wrong step 1 results became {n(op['trial']['wrong']['multi']['average'][0])} points more common ({G_(op['trial']['wrong']['multi']['average'])})",
     f"became {L(FO['repair']['bad']['average'])} points less common ({I(FO['repair']['bad']['average'])})",
     "Qwen was correct in %d of %d clean answers and %d of %d after an earlier calculation, Gemma in %d of %d and %d of %d, and Granite in %d of %d and %d of %d" % tuple(v for m in (Q, Ge, Gr) for a in ('clean', 'earlier') for v in rd[m][a]),
-    "was " + ", ".join(f"{n(op[s]['wrong']['difference'][0])}{' points' if s == 'main' else ''} ({G_(op[s]['wrong']['difference'])})" for s in ('main', 'gate')) + f" and {n(op['trial']['wrong']['difference'][0])} ({G_(op['trial']['wrong']['difference'])}). In format C it was unclear ({n(op['repair']['wrong']['difference'][0])}, {G_(op['repair']['wrong']['difference'])})",
+    f"was {n(op['main']['wrong']['difference'][0])} points ({G_(op['main']['wrong']['difference'])}) in the main study, {n(op['gate']['wrong']['difference'][0])} ({G_(op['gate']['wrong']['difference'])}) in the gate, {n(op['trial']['wrong']['difference'][0])} ({G_(op['trial']['wrong']['difference'])}) in format B and {n(op['repair']['wrong']['difference'][0])} ({G_(op['repair']['wrong']['difference'])}) in format C",
 
     f"and in {w} of 600 after one: {one(Gr, 'wrong')} of 200 for Granite, {one(Ge, 'wrong')} for Gemma and {one(Q, 'wrong')} for Qwen",
     f"step 1 was wrong in {fu['clean']} of 300 clean answers, {fu['compact']} after a compact earlier calculation and none after a stepwise one",
@@ -94,9 +94,9 @@ CLAIMS = [
     f"Qwen in {X['same_text'][Q]} of 600 cases, Gemma in {X['same_text'][Ge]} and Granite in {X['same_text'][Gr]}",
     f"wrong in {pil[Ge, 3]} answers for Gemma, {pil[Gr, 3]} for Granite and {pil[Q, 3]} for Qwen", f"it was wrong in {pil[Ge, 5]}, {pil[Gr, 5]} and {pil[Q, 5]}.", f"it was wrong in {pil[Ge, 6]}, {pil[Gr, 6]} and {pil[Q, 6]}.",
 
-    f"accuracy fell by {L(prim['average'])} percentage points on average (95% CI {I(prim['average'])})",
+    f"lowered accuracy by {L(prim['average'])} percentage points (95% CI {I(prim['average'])})",
     f"reduced accuracy by {L(prim['average'])} percentage points (95% CI {I(prim['average'])}",
-    f"Granite lost {L(prim['models'][Gr])} points, Gemma {L(prim['models'][Ge])} and Qwen none",
+    f"Granite lost {L(prim['models'][Gr])} points, Gemma {L(prim['models'][Ge])} and Qwen none (",
     f"{right:,} of {asked:,}", f"including all {sum(c['n'] for c in facts if c['arm'] not in ('clean', 'clear', 'ambiguous')):,} after a correction of that value",
     f"({sum(K[m, 'shown'] for m, _ in M)} and {sum(K[m, 'not shown'] for m, _ in M)} of 3,600 answers)",
     f"({n(C['correction']['average'][0])} points, {G_(C['correction']['average'])})",
@@ -114,6 +114,57 @@ CLAIMS = [
     f"Granite lost {L(other['models'][Gr])} points and still", "in %d of 100 action-tier answers. In %d the tier was wrong, and in %d it was still right" % (len(ou), sum(not v[1] for v in ou), sum(v[1] for v in ou)),
     f"of {L(S['text after a stray closing tag']['average'])} and {L(S['last number when the label is missing']['average'])} points",
 ]
+# step 1 experiment
+SS, SX = steps(), explore()
+SC = {k.split('|')[1]: v for k, v in SS['contrasts'].items() if k.startswith('step1_failed|')}
+FF = {k.split('|')[1]: v for k, v in SS['contrasts'].items() if k.startswith('final_failed|')}
+pc = lambda o, h, m=None, v='two', d=0: f"{100 * scount(SS, o, m, v, h)[0] / scount(SS, o, m, v, h)[1]:.{d}f}"
+NO, CO = ('correction-none-short', 'update-none-short'), ('correction-compact-short', 'update-compact-short')
+ng = lambda v: f"{n(-v[0])} points compared with no line ({n(-v[2])} to {n(-v[1])})"
+own = {}
+for m, a, b, k in SX['own']:
+    q = own.setdefault(a.endswith('written'), [0, 0]); q[0] += k; q[1] += k * (a.split()[-1] == b.split()[-1])
+val = {}
+for m, a, k in SX['value']:
+    val[a] = val.get(a, 0) + k
+PT, tier = paths(), SX['tier_after_line']
+LN = {h: (a, b) for h, a, b in SX['length']}
+RT, RN, HD = SX['right_tier_wrong_step1_compact'], SX['right_tier_wrong_step1_none'], SX['hidden_dose_exact_compact']
+OW = {k: v for k, *v in SX['own_by_first_format']}
+cut = next(x for x in SX['tokens'] if x[:3] == [Gr, 'two', 'correction-compact-full'])
+up = [m for m, _ in SM if SC['primary']['models'][m][1] > 0]
+assert len(up) == 5 and Q not in up and all(SC['layout']['models'][m][2] < 0 for m, _ in SM)
+assert [m for m in up if FF['primary']['models'][m][1] <= 0] == [Ge, 'ministral-3-8b'] and all(FF['primary']['models'][m][0] <= 0 for m in (Ge, 'ministral-3-8b'))
+d5 = SX['dose_off']
+CLAIMS += [
+    f"from {pc('step1_failed', NO)}% to {pc('step1_failed', CO)}% ({n(SC['primary']['average'][0])} points, {G_(SC['primary']['average'])})",
+    f"The difference was {n(SC['primary']['average'][0])} percentage points ({G_(SC['primary']['average'])}", f"was {n(SC['primary']['wide'][0])} to {n(SC['primary']['wide'][1])}. The average",
+    f"between {n(min(SC['primary']['without_model'].values()))} and {n(max(SC['primary']['without_model'].values()))} points without any one model, and between {n(min(SC['primary']['without_topic'].values()))} and {n(max(SC['primary']['without_topic'].values()))}",
+    f"the increase was {n(SC['update']['average'][0])} points ({G_(SC['update']['average'])}). After a correction it was also {n(SC['correction']['average'][0])}. The difference between them was {ci(SC['reason']['average'])}"[:-1],
+    f"changed nothing ({n(SC['single']['average'][0])}, {G_(SC['single']['average'])})",
+    f"step 1 failed in {pc('step1_failed', ['correction-stepwise-short'])}% of answers, against {pc('step1_failed', ['correction-compact-short'])}% after a compact line",
+    f"step 1 failed in {pc('step1_failed', ['correction-compact-full'], d=1)}% after a compact line and {pc('step1_failed', ['correction-none-full'], d=1)}% without one",
+    f"({LN['correction-stepwise-short'][0]:.0f} and {LN['correction-compact-short'][0]:.0f} tokens on average)", f"grew from {LN['correction-compact-short'][0]:.0f} to {LN['correction-compact-full'][0]:.0f} tokens on average, and {LN['correction-compact-full'][1]} of 720 reached the limit of 900, against {LN['correction-compact-short'][1]}. Of these, {cut[4]} were Granite",
+    f"fell from {scount(SS, 'final_failed', None, 'two', ['correction-compact-short'])[0]} to {scount(SS, 'final_failed', None, 'two', ['correction-compact-full'])[0]} of 720",
+    f"{RT[0]:.0f} of {RT[1]:.0f} right answers after a compact line followed a wrong first step, against {RN[0]:.0f} of {RN[1]:.0f} without one",
+    f"{RT[0]:.0f} of {RT[1]:.0f} right tiers ({RT[2]:.0f}%, {RT[3]:.0f} to {RT[4]:.0f}) followed a wrong step 1, against {RN[0]:.0f} of {RN[1]:.0f} ({RN[2]:.0f}%, {RN[3]:.0f} to {RN[4]:.0f})",
+    "In %d of the %d, the wrong result did belong" % tuple(SX['hidden_tier_follows']), f"({HD[0] - HD[1]} of {HD[0]} after a compact line)", f"still rose by {n(SX['final_exact']['primary'][0])} points ({G_(SX['final_exact']['primary'])})",
+    f"the difference was {n(SX['last_number']['primary'][0])} points ({G_(SX['last_number']['primary'])})", f"was {n(SX['last_number']['instruction'][0])} points ({G_(SX['last_number']['instruction'])})",
+    f"by a further {n(-SX['instruction_interaction'][0])} points after a compact line ({n(-SX['instruction_interaction'][2])} to {n(-SX['instruction_interaction'][1])}", f"had failed in {sum(v[3] for v in OW.values())} of the 720 first answers",
+    f"later failed in {OW[True][1]} answers, against {OW[True][2]} in the same cases", f"failed in {OW[False][1]}, against {OW[False][2]}",
+    "hold %d of the %d additional failures" % tuple(SX['increase_where_lost_written'][:2]), "the share was %d of %d" % tuple(SX['increase_where_lost_first_shown'][:2]),
+    f"({n(SS['contrasts']['old|primary']['average'][0])} points, {G_(SS['contrasts']['old|primary']['average'])})",
+    f"({scount(SS, 'final_failed', [Gr], 'two', ['correction-none-full'])[0]} failed of 120, against {scount(SS, 'final_failed', [Gr], 'two', ['correction-none-short'])[0]})",
+    f"lowered step 1 failures by {ng(SC['own']['average'])}", f"Of {own[True][0]} first answers that wrote an intermediate result, {own[True][1]} were", f"Of {own[False][0]} that did not, {own[False][1]} were",
+    f"failed {n(FF['primary']['average'][0])} points more often ({G_(FF['primary']['average'])})",
+    f"rose from {pc('step1_failed', NO, [Ge])}% to {pc('step1_failed', CO, [Ge])}% while final failures stayed at {pc('final_failed', NO, [Ge])}%", f"rose from {pc('step1_failed', NO, ['ministral-3-8b'])}% to {pc('step1_failed', CO, ['ministral-3-8b'])}%",
+    f"{tier[1]} of {tier[0]} answers to those had a wrong step 1, and {tier[2]} of the {tier[1]}",
+    f"In {PT[True, False][2]} of 1,440 pairs", f"rose from {PT[True, False][0]} to {PT[True, False][1]}", f"In the {PT[False, False][2]} pairs that omitted it both times, failures hardly changed ({PT[False, False][0]} and {PT[False, False][1]})",
+    f"All but {sum(k for a, k in val.items() if a != 'new')} of the {sum(val.values()):,} answers",
+    f"became {n(d5['0.05'][0])} points more common after a compact line ({G_(d5['0.05'])})", f"the increase was {n(d5['0.1'][0])} points ({G_(d5['0.1'])})",
+    f"ranged from {SC['primary']['models'][Q][0]:.0f} to {SC['primary']['models'][Gr][0]:.0f} points",
+]
+assert d5['0.25'][0] < 0 and val['old only'] == 1
 assert f[Q, 'threshold', 'other']['wrong_with_corrected'] == 0
 missing = [c for c in CLAIMS if c not in T]
 print(len(CLAIMS) - len(missing), 'of', len(CLAIMS), 'statements match the saved results')

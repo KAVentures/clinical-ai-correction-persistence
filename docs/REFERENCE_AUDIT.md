@@ -129,41 +129,88 @@ Each cited sentence is listed with the passage it rests on. Passages were matche
 **Read:** abstract and introduction.
 
 - Cited for: Moving the arithmetic to executable tools improves accuracy.
-- Cited for: A calculator would remove this type of arithmetic error, and tools have improved accuracy on medical calculations elsewhere.
+- Cited for: A calculator would remove this type of arithmetic error altogether, and tools have improved accuracy on medical calculations elsewhere.
 - Source passage: “outperforming the one-shot prompting and supervised fine tuning-only baselines by 24.0 and 17.27 percentage points”
 
-## 19. llama.cpp, release b13815. [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13815)
+## 19. Wei J, Wang X, Schuurmans D, Bosma M, Ichter B, Xia F, et al. Chain-of-thought prompting elicits reasoning in large language models. 2022. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
+
+**Read:** abstract.
+
+- Cited for: Worked examples that show intermediate steps improve arithmetic reasoning in large enough models, and the format of examples matters in itself.
+- Cited for: Showing intermediate steps in examples is known to help models reason.
+- Source passage: “chain of thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks”
+
+## 20. Min S, Lyu X, Holtzman A, Artetxe M, Lewis M, Hajishirzi H, et al. Rethinking the role of demonstrations: what makes in-context learning work? 2022. [arXiv:2202.12837](https://arxiv.org/abs/2202.12837)
+
+**Read:** abstract.
+
+- Cited for: Worked examples that show intermediate steps improve arithmetic reasoning in large enough models, and the format of examples matters in itself.
+- Source passage: “we find that other aspects of the demonstrations are the key drivers of end task performance, including the fact that they provide a few examples of (1) the label space, (2) the distribution of the input text, and (3) the overall format of the sequence”
+
+## 21. Huang JY, Choshen L, Sun W, Khattab O, Fernandez Astudillo R, Damani M, et al. Do LLMs benefit from their own words? COLM 2026. [arXiv:2602.24287](https://arxiv.org/abs/2602.24287)
+
+**Read:** abstract, introduction and Section 4.
+
+- Cited for: Models carry errors and features of style over from their own past replies, and earlier problems kept in the conversation can raise or lower accuracy on later ones.
+- Source passage: “when models condition on their own past responses, this can lead to context pollution, a phenomenon in which reasoning errors, hallucinations, or stylistic artifacts propagate across turns”
+
+## 22. He J, Tan W, Yu X, Sangineto E, Parascandolo F, Cucchiara R, et al. Can computation from earlier problems help LLMs solve new ones? 2026. [arXiv:2609.39394](https://arxiv.org/abs/2609.39394)
+
+**Read:** abstract and introduction.
+
+- Cited for: Models carry errors and features of style over from their own past replies, and earlier problems kept in the conversation can raise or lower accuracy on later ones.
+- Source passage: “retained history can raise or lower later-turn accuracy, even within the same domain”
+
+## 23. llama.cpp, release b13815. [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13815)
 
 **Read:** software page.
 
 - Cited for: We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one laptop (Apple M3, 16 GB) with llama.cpp.
 
-## 20. Qwen3.5-9B model card. [huggingface.co/Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B)
+## 24. Qwen3.5-9B model card. [huggingface.co/Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B)
 
 **Read:** page exists.
 
 - Cited for: We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one laptop (Apple M3, 16 GB) with llama.cpp.
 
-## 21. Gemma 4 E4B instruction-tuned model card. [huggingface.co/google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it)
+## 25. Gemma 4 E4B instruction-tuned model card. [huggingface.co/google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it)
 
 **Read:** page exists.
 
 - Cited for: We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one laptop (Apple M3, 16 GB) with llama.cpp.
 
-## 22. Granite 4.2 8B model card. [huggingface.co/ibm-granite/granite-4.2-8b](https://huggingface.co/ibm-granite/granite-4.2-8b)
+## 26. Granite 4.2 8B model card. [huggingface.co/ibm-granite/granite-4.2-8b](https://huggingface.co/ibm-granite/granite-4.2-8b)
 
 **Read:** page exists.
 
 - Cited for: We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one laptop (Apple M3, 16 GB) with llama.cpp.
 
-## 23. Tam ZR, Wu CK, Tsai YL, Lin CY, Lee HY, Chen YN. Let me speak freely? A study on the impact of format restrictions on performance of large language models. 2024. [arXiv:2408.02442](https://arxiv.org/abs/2408.02442)
+## 27. Ministral-3-8B-Instruct-2512 model card. [huggingface.co/mistralai/Ministral-3-8B-Instruct-2512](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512)
+
+**Read:** page exists.
+
+- Cited for: The three models of the main study were joined by Ministral 3 8B, OLMo 3 7B and Llama 3.1 8B.
+
+## 28. Olmo-3-7B-Instruct model card. [huggingface.co/allenai/Olmo-3-7B-Instruct](https://huggingface.co/allenai/Olmo-3-7B-Instruct)
+
+**Read:** page exists.
+
+- Cited for: The three models of the main study were joined by Ministral 3 8B, OLMo 3 7B and Llama 3.1 8B.
+
+## 29. Llama-3.1-8B-Instruct model card. [huggingface.co/meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+
+**Read:** page exists.
+
+- Cited for: The three models of the main study were joined by Ministral 3 8B, OLMo 3 7B and Llama 3.1 8B.
+
+## 30. Tam ZR, Wu CK, Tsai YL, Lin CY, Lee HY, Chen YN. Let me speak freely? A study on the impact of format restrictions on performance of large language models. 2024. [arXiv:2408.02442](https://arxiv.org/abs/2408.02442)
 
 **Read:** abstract and introduction.
 
 - Cited for: Restrictions on output format can reduce reasoning performance.
 - Source passage: “a significant decline in LLMs’ reasoning abilities under format restrictions”
 
-## 24. Shahrabi-Farahani S, Rahmati D. Compress and forget: bitsandbytes quantization amplifies proactive interference in LLMs. 2026. [arXiv:2608.18578](https://arxiv.org/abs/2608.18578)
+## 31. Shahrabi-Farahani S, Rahmati D. Compress and forget: bitsandbytes quantization amplifies proactive interference in LLMs. 2026. [arXiv:2608.18578](https://arxiv.org/abs/2608.18578)
 
 **Read:** abstract and introduction.
 

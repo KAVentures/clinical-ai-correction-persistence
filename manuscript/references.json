@@ -118,5 +118,40 @@
   "entry": "Granite 4.2 8B model card. [huggingface.co/ibm-granite/granite-4.2-8b](https://huggingface.co/ibm-granite/granite-4.2-8b)",
   "quote": "",
   "read": "page exists"
+ },
+ "wei": {
+  "entry": "Wei J, Wang X, Schuurmans D, Bosma M, Ichter B, Xia F, et al. Chain-of-thought prompting elicits reasoning in large language models. 2022. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)",
+  "quote": "chain of thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks",
+  "read": "abstract"
+ },
+ "min": {
+  "entry": "Min S, Lyu X, Holtzman A, Artetxe M, Lewis M, Hajishirzi H, et al. Rethinking the role of demonstrations: what makes in-context learning work? 2022. [arXiv:2202.12837](https://arxiv.org/abs/2202.12837)",
+  "quote": "we find that other aspects of the demonstrations are the key drivers of end task performance, including the fact that they provide a few examples of (1) the label space, (2) the distribution of the input text, and (3) the overall format of the sequence",
+  "read": "abstract"
+ },
+ "huang": {
+  "entry": "Huang JY, Choshen L, Sun W, Khattab O, Fernandez Astudillo R, Damani M, et al. Do LLMs benefit from their own words? COLM 2026. [arXiv:2602.24287](https://arxiv.org/abs/2602.24287)",
+  "quote": "when models condition on their own past responses, this can lead to context pollution, a phenomenon in which reasoning errors, hallucinations, or stylistic artifacts propagate across turns",
+  "read": "abstract, introduction and Section 4"
+ },
+ "he": {
+  "entry": "He J, Tan W, Yu X, Sangineto E, Parascandolo F, Cucchiara R, et al. Can computation from earlier problems help LLMs solve new ones? 2026. [arXiv:2609.39394](https://arxiv.org/abs/2609.39394)",
+  "quote": "retained history can raise or lower later-turn accuracy, even within the same domain",
+  "read": "abstract and introduction"
+ },
+ "ministral": {
+  "entry": "Ministral-3-8B-Instruct-2512 model card. [huggingface.co/mistralai/Ministral-3-8B-Instruct-2512](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512)",
+  "quote": "",
+  "read": "page exists"
+ },
+ "olmo": {
+  "entry": "Olmo-3-7B-Instruct model card. [huggingface.co/allenai/Olmo-3-7B-Instruct](https://huggingface.co/allenai/Olmo-3-7B-Instruct)",
+  "quote": "",
+  "read": "page exists"
+ },
+ "llama": {
+  "entry": "Llama-3.1-8B-Instruct model card. [huggingface.co/meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)",
+  "quote": "",
+  "read": "page exists"
  }
 }

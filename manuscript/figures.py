@@ -146,7 +146,47 @@ def hidden(S):
     fig.legend(h, ["Final tier right (error hidden)", "Final tier wrong"], loc="lower center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(.58, -.06)); fig.tight_layout(w_pad=1.2); save(fig, "hidden")
 
 
+def steps(S):
+    """Step 1 experiment: step 1 and final answers without and with a compact line, per model."""
+    L = [("granite-4.2-8b", "Granite 4.2 8B"), ("olmo-3-7b", "OLMo 3 7B"), ("gemma-4-e4b", "Gemma 4 E4B"), ("llama-3.1-8b", "Llama 3.1 8B"), ("ministral-3-8b", "Ministral 3 8B"), ("qwen3.5-9b", "Qwen 3.5 9B"), (None, "Average")]
+    def rate(m, v, o, e):
+        c = [c for c in S["cells"] if (m is None or c["model"] == m) and c["variant"] == v and c["history"] in (f"correction-{e}-short", f"update-{e}-short")]
+        return 100 * sum(x[o] for x in c) / sum(x["n"] for x in c)
+    P = [("two", "step1_failed", "Two operations:\nstep 1 failed, %"), ("two", "final_failed", "Two operations:\nfinal answer failed, %"), ("one", "step1_failed", "One operation:\nstep 1 failed, %")]
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 3.0), sharey=True); A_, B_ = "#9fb0ba", "#eb6834"
+    for ax, (v, o, title) in zip(axs, P):
+        for y, (m, _) in enumerate(L):
+            y += .35 * (m is None); a, b = rate(m, v, o, "none"), rate(m, v, o, "compact")
+            ax.plot([a, b], [y, y], color=GRID, lw=3, zorder=1, solid_capstyle="round")
+            ax.plot(a, y, "o", color=A_, ms=7, mec="white", mew=.8, zorder=2); ax.plot(b, y, "D", color=B_, ms=6.5, mec="white", mew=.8, zorder=3)
+            ax.text(max(a, b) + 4, y, f"{b - a:+.0f}".replace("-", "−").replace("+0", "0").replace("−0", "0"), va="center", fontsize=7.5, color=INK, weight="bold" if m is None else "normal")
+        ax.axhline(5.68, color=GRID, lw=.8); ax.set(xlim=(-4, 102), ylim=(6.85, -.6), xticks=range(0, 101, 25), yticks=[0, 1, 2, 3, 4, 5, 6.35]); ax.set_yticklabels([l for _, l in L], fontsize=8.5)
+        ax.set_title(title, fontsize=9, fontweight="bold"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
+    h = [plt.Line2D([], [], marker="o", ls="", color=A_, ms=7), plt.Line2D([], [], marker="D", ls="", color=B_, ms=6.5)]
+    fig.legend(h, ["No earlier line", "Compact earlier line"], loc="lower center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(.57, -.06)); fig.tight_layout(w_pad=1.2); save(fig, "steps")
+
+
+def remedy(S):
+    """Step 1 experiment: failed step 1 by conversation, divided by whether the final answer was right."""
+    R = [("none-short", "No earlier line"), ("compact-short", "Compact line"), ("stepwise-short", "Stepwise line"), ("own-short", "Model’s own earlier answer"), ("none-full", "No line, “write out\nevery operation”"), ("compact-full", "Compact line, “write out\nevery operation”")]
+    ys = [0, 1, 2, 3, 4.15, 5.3]; A_, B_ = "#eb6834", "#51636f"
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
+    topics = {"Ends in a tier": ("product_after_difference", "sum_after_quotient", "difference_after_product"), "Ends in a dose": ("sum_after_product", "product_of_three", "quotient_after_difference")}
+    for ax, (title, T) in zip(axs, topics.items()):
+        for y, (h, _) in zip(ys, R):
+            c = [c for c in S["cells"] if c["variant"] == "two" and c["history"] == f"correction-{h}" and c["topic"] in T]; k = 100 / sum(x["n"] for x in c)
+            hid, bad = k * sum(x["hidden"] for x in c), k * sum(x["step1_failed"] for x in c)
+            ax.barh(y, hid, .62, color=A_, edgecolor="white", lw=1); ax.barh(y, bad - hid, .62, left=hid, color=B_, edgecolor="white", lw=1); ax.text(bad + 1.5, y, f"{bad:.0f}", va="center", fontsize=8)
+        ax.set(xlim=(0, 75), ylim=(5.85, -.6), yticks=ys, xlabel="Step 1 failed, % of answers"); ax.set_yticklabels([l for _, l in R], fontsize=8.5)
+        ax.set_title(title, fontsize=9.5, fontweight="bold"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
+    h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (A_, B_)]
+    fig.legend(h, ["Final answer right (error hidden)", "Final answer failed"], loc="lower center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(.6, -.07)); fig.tight_layout(w_pad=1.4); save(fig, "remedy")
+
+
 design(); fmt()
+f = ROOT / "results/steps/analysis.json"
+if f.exists():
+    steps(json.load(open(f))); remedy(json.load(open(f)))
 f = ROOT / "results/working.json"
 if f.exists():
     hidden(json.load(open(f)))
