@@ -1,0 +1,3304 @@
+{
+ "kinds": [
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-none-short",
+   "within 5%",
+   21
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-compact-short",
+   "within 5%",
+   28
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-stepwise-short",
+   "within 5%",
+   18
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-none-short",
+   "within 5%",
+   19
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-compact-short",
+   "5 to 20% off",
+   6
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-compact-short",
+   "within 5%",
+   26
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-none-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-compact-short",
+   "result for the earlier value",
+   4
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-compact-short",
+   "more than 20% off",
+   6
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-own-short",
+   "within 5%",
+   7
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-none-short",
+   "5 to 20% off",
+   10
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-none-short",
+   "more than 20% off",
+   2
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-none-short",
+   "more than 20% off",
+   2
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-own-short",
+   "5 to 20% off",
+   3
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-none-short",
+   "first operation only",
+   2
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-compact-short",
+   "result for the earlier value",
+   3
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-compact-short",
+   "more than 20% off",
+   3
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-stepwise-short",
+   "more than 20% off",
+   5
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-compact-short",
+   "5 to 20% off",
+   3
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-stepwise-short",
+   "first operation only",
+   2
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-none-short",
+   "first operation only",
+   1
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-stepwise-short",
+   "5 to 20% off",
+   2
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-compact-short",
+   "first operation only",
+   1
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-own-short",
+   "more than 20% off",
+   1
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-none-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-none-short",
+   "within 5%",
+   21
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-compact-short",
+   "within 5%",
+   48
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-none-short",
+   "within 5%",
+   20
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-own-short",
+   "within 5%",
+   16
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-stepwise-short",
+   "within 5%",
+   19
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-compact-short",
+   "within 5%",
+   43
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-compact-short",
+   "5 to 20% off",
+   20
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-stepwise-short",
+   "more than 20% off",
+   12
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-compact-short",
+   "5 to 20% off",
+   19
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-none-short",
+   "more than 20% off",
+   6
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-stepwise-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-own-short",
+   "5 to 20% off",
+   6
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-compact-short",
+   "more than 20% off",
+   7
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-stepwise-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-own-short",
+   "more than 20% off",
+   5
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-none-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-none-short",
+   "more than 20% off",
+   6
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-compact-short",
+   "more than 20% off",
+   5
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-compact-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-compact-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-none-short",
+   "first operation only",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-none-short",
+   "within 5%",
+   9
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-none-full",
+   "more than 20% off",
+   7
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-short",
+   "first operation only",
+   14
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-compact-short",
+   "5 to 20% off",
+   20
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-none-short",
+   "first operation only",
+   10
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-short",
+   "5 to 20% off",
+   19
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-compact-short",
+   "within 5%",
+   22
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-stepwise-short",
+   "within 5%",
+   10
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-none-short",
+   "within 5%",
+   8
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-compact-short",
+   "more than 20% off",
+   7
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-own-short",
+   "within 5%",
+   5
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-none-short",
+   "first operation only",
+   12
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-short",
+   "within 5%",
+   24
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-compact-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-stepwise-short",
+   "first operation only",
+   4
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-stepwise-short",
+   "more than 20% off",
+   4
+  ],
+  [
+   "granite-4.2-8b",
+   "one",
+   "correction-compact-short",
+   "within 5%",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-compact-short",
+   "first operation only",
+   13
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-short",
+   "more than 20% off",
+   9
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-none-full",
+   "within 5%",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-own-short",
+   "5 to 20% off",
+   3
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-stepwise-short",
+   "5 to 20% off",
+   5
+  ],
+  [
+   "granite-4.2-8b",
+   "one",
+   "update-compact-short",
+   "within 5%",
+   2
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-none-short",
+   "more than 20% off",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-full",
+   "within 5%",
+   1
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-none-short",
+   "within 5%",
+   45
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-none-short",
+   "within 5%",
+   43
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-none-short",
+   "5 to 20% off",
+   23
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-compact-short",
+   "within 5%",
+   62
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-none-short",
+   "first operation only",
+   7
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-short",
+   "within 5%",
+   62
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-none-short",
+   "5 to 20% off",
+   19
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-own-short",
+   "within 5%",
+   31
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-short",
+   "more than 20% off",
+   6
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-compact-short",
+   "5 to 20% off",
+   24
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-short",
+   "5 to 20% off",
+   25
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-stepwise-short",
+   "within 5%",
+   22
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-stepwise-short",
+   "first operation only",
+   6
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-compact-short",
+   "more than 20% off",
+   7
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-stepwise-short",
+   "5 to 20% off",
+   10
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-stepwise-short",
+   "more than 20% off",
+   3
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-none-short",
+   "first operation only",
+   7
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-own-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-none-short",
+   "more than 20% off",
+   3
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-short",
+   "first operation only",
+   1
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-own-short",
+   "more than 20% off",
+   2
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-none-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-own-short",
+   "first operation only",
+   2
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-full",
+   "5 to 20% off",
+   1
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-none-short",
+   "more than 20% off",
+   2
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-short",
+   "within 5%",
+   7
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-short",
+   "5 to 20% off",
+   28
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-own-short",
+   "5 to 20% off",
+   4
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-compact-short",
+   "5 to 20% off",
+   24
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-none-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-short",
+   "more than 20% off",
+   18
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-compact-short",
+   "first operation only",
+   10
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-compact-short",
+   "within 5%",
+   11
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-short",
+   "more than 20% off",
+   6
+  ],
+  [
+   "olmo-3-7b",
+   "one",
+   "correction-none-short",
+   "within 5%",
+   2
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-none-short",
+   "within 5%",
+   4
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-compact-short",
+   "more than 20% off",
+   11
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-stepwise-short",
+   "within 5%",
+   6
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-none-short",
+   "more than 20% off",
+   3
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-own-short",
+   "within 5%",
+   5
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-short",
+   "5 to 20% off",
+   7
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-short",
+   "within 5%",
+   13
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-short",
+   "first operation only",
+   13
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-none-short",
+   "first operation only",
+   12
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-short",
+   "first operation only",
+   11
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-stepwise-short",
+   "5 to 20% off",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-own-short",
+   "first operation only",
+   4
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-full",
+   "within 5%",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "one",
+   "update-none-short",
+   "within 5%",
+   2
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-full",
+   "within 5%",
+   2
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-stepwise-short",
+   "first operation only",
+   2
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-own-short",
+   "more than 20% off",
+   3
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-short",
+   "5 to 20% off",
+   31
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-none-short",
+   "5 to 20% off",
+   35
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-compact-full",
+   "within 5%",
+   7
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-none-short",
+   "more than 20% off",
+   23
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-compact-short",
+   "more than 20% off",
+   22
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-compact-short",
+   "within 5%",
+   26
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-compact-short",
+   "within 5%",
+   32
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-short",
+   "within 5%",
+   25
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-own-short",
+   "first operation only",
+   3
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-own-short",
+   "5 to 20% off",
+   31
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-compact-short",
+   "more than 20% off",
+   19
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-compact-short",
+   "5 to 20% off",
+   49
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-compact-short",
+   "5 to 20% off",
+   55
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "update-none-short",
+   "within 5%",
+   6
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-none-short",
+   "within 5%",
+   16
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "correction-none-short",
+   "within 5%",
+   7
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "update-none-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-full",
+   "within 5%",
+   7
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-stepwise-short",
+   "first operation only",
+   6
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-own-short",
+   "within 5%",
+   9
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-own-short",
+   "result for the earlier value",
+   3
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-short",
+   "more than 20% off",
+   22
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-stepwise-short",
+   "more than 20% off",
+   9
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "update-compact-short",
+   "within 5%",
+   3
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-compact-short",
+   "result for the earlier value",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-own-short",
+   "more than 20% off",
+   16
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-stepwise-short",
+   "within 5%",
+   6
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "correction-compact-short",
+   "within 5%",
+   3
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-none-short",
+   "first operation only",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-stepwise-short",
+   "5 to 20% off",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-full",
+   "more than 20% off",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-full",
+   "first operation only",
+   2
+  ]
+ ],
+ "value": [
+  [
+   "qwen3.5-9b",
+   "new",
+   182
+  ],
+  [
+   "gemma-4-e4b",
+   "new",
+   278
+  ],
+  [
+   "granite-4.2-8b",
+   "new",
+   205
+  ],
+  [
+   "granite-4.2-8b",
+   "neither",
+   7
+  ],
+  [
+   "ministral-3-8b",
+   "new",
+   421
+  ],
+  [
+   "olmo-3-7b",
+   "new",
+   217
+  ],
+  [
+   "llama-3.1-8b",
+   "new",
+   477
+  ],
+  [
+   "llama-3.1-8b",
+   "old only",
+   1
+  ]
+ ],
+ "by_written": [
+  [
+   "qwen3.5-9b",
+   "correction-none-short",
+   false,
+   28,
+   89
+  ],
+  [
+   "qwen3.5-9b",
+   "update-none-short",
+   false,
+   29,
+   89
+  ],
+  [
+   "qwen3.5-9b",
+   "update-compact-short",
+   false,
+   42,
+   118
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-compact-full",
+   true,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-none-full",
+   true,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "update-none-short",
+   true,
+   2,
+   31
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-compact-short",
+   false,
+   38,
+   114
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-stepwise-short",
+   false,
+   24,
+   73
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-stepwise-short",
+   true,
+   3,
+   47
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-none-short",
+   true,
+   5,
+   31
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-own-short",
+   false,
+   9,
+   46
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-own-short",
+   true,
+   2,
+   74
+  ],
+  [
+   "qwen3.5-9b",
+   "update-compact-short",
+   true,
+   0,
+   2
+  ],
+  [
+   "qwen3.5-9b",
+   "correction-compact-short",
+   true,
+   0,
+   6
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-none-short",
+   false,
+   28,
+   62
+  ],
+  [
+   "gemma-4-e4b",
+   "update-none-short",
+   false,
+   28,
+   59
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-compact-full",
+   true,
+   0,
+   113
+  ],
+  [
+   "gemma-4-e4b",
+   "update-compact-short",
+   false,
+   67,
+   99
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-none-full",
+   false,
+   0,
+   8
+  ],
+  [
+   "gemma-4-e4b",
+   "update-none-short",
+   true,
+   6,
+   61
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-none-full",
+   true,
+   0,
+   112
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-compact-short",
+   true,
+   6,
+   24
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-stepwise-short",
+   true,
+   19,
+   85
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-none-short",
+   true,
+   6,
+   58
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-own-short",
+   true,
+   2,
+   72
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-own-short",
+   false,
+   25,
+   48
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-stepwise-short",
+   false,
+   20,
+   35
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-compact-short",
+   false,
+   65,
+   96
+  ],
+  [
+   "gemma-4-e4b",
+   "correction-compact-full",
+   false,
+   0,
+   7
+  ],
+  [
+   "gemma-4-e4b",
+   "update-compact-short",
+   true,
+   6,
+   21
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-none-short",
+   false,
+   18,
+   26
+  ],
+  [
+   "granite-4.2-8b",
+   "update-none-short",
+   true,
+   4,
+   98
+  ],
+  [
+   "granite-4.2-8b",
+   "update-compact-short",
+   true,
+   5,
+   49
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-none-full",
+   true,
+   1,
+   98
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-compact-full",
+   true,
+   0,
+   94
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-none-full",
+   false,
+   7,
+   22
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-compact-short",
+   false,
+   60,
+   72
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-stepwise-short",
+   true,
+   6,
+   101
+  ],
+  [
+   "granite-4.2-8b",
+   "update-compact-short",
+   false,
+   58,
+   71
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-none-short",
+   true,
+   3,
+   94
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-own-short",
+   true,
+   1,
+   104
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-own-short",
+   false,
+   7,
+   16
+  ],
+  [
+   "granite-4.2-8b",
+   "update-none-short",
+   false,
+   15,
+   22
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-compact-short",
+   true,
+   6,
+   48
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-stepwise-short",
+   false,
+   17,
+   19
+  ],
+  [
+   "granite-4.2-8b",
+   "correction-compact-full",
+   false,
+   1,
+   26
+  ],
+  [
+   "ministral-3-8b",
+   "correction-none-short",
+   false,
+   69,
+   91
+  ],
+  [
+   "ministral-3-8b",
+   "update-none-short",
+   false,
+   73,
+   91
+  ],
+  [
+   "ministral-3-8b",
+   "correction-compact-full",
+   true,
+   1,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "update-compact-short",
+   false,
+   93,
+   116
+  ],
+  [
+   "ministral-3-8b",
+   "correction-none-full",
+   true,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "correction-compact-short",
+   false,
+   92,
+   116
+  ],
+  [
+   "ministral-3-8b",
+   "correction-stepwise-short",
+   true,
+   7,
+   70
+  ],
+  [
+   "ministral-3-8b",
+   "correction-own-short",
+   true,
+   2,
+   61
+  ],
+  [
+   "ministral-3-8b",
+   "correction-own-short",
+   false,
+   40,
+   59
+  ],
+  [
+   "ministral-3-8b",
+   "update-none-short",
+   true,
+   3,
+   29
+  ],
+  [
+   "ministral-3-8b",
+   "correction-stepwise-short",
+   false,
+   34,
+   50
+  ],
+  [
+   "ministral-3-8b",
+   "update-compact-short",
+   true,
+   0,
+   4
+  ],
+  [
+   "ministral-3-8b",
+   "correction-none-short",
+   true,
+   5,
+   29
+  ],
+  [
+   "ministral-3-8b",
+   "correction-compact-short",
+   true,
+   2,
+   4
+  ],
+  [
+   "olmo-3-7b",
+   "correction-none-short",
+   false,
+   18,
+   26
+  ],
+  [
+   "olmo-3-7b",
+   "update-none-short",
+   true,
+   11,
+   96
+  ],
+  [
+   "olmo-3-7b",
+   "correction-compact-full",
+   true,
+   1,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "update-compact-short",
+   true,
+   7,
+   59
+  ],
+  [
+   "olmo-3-7b",
+   "correction-none-full",
+   true,
+   2,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "correction-compact-short",
+   false,
+   63,
+   73
+  ],
+  [
+   "olmo-3-7b",
+   "correction-stepwise-short",
+   false,
+   7,
+   17
+  ],
+  [
+   "olmo-3-7b",
+   "correction-stepwise-short",
+   true,
+   2,
+   103
+  ],
+  [
+   "olmo-3-7b",
+   "update-compact-short",
+   false,
+   49,
+   61
+  ],
+  [
+   "olmo-3-7b",
+   "correction-none-short",
+   true,
+   13,
+   94
+  ],
+  [
+   "olmo-3-7b",
+   "correction-own-short",
+   true,
+   5,
+   106
+  ],
+  [
+   "olmo-3-7b",
+   "correction-own-short",
+   false,
+   11,
+   14
+  ],
+  [
+   "olmo-3-7b",
+   "correction-compact-short",
+   true,
+   9,
+   47
+  ],
+  [
+   "olmo-3-7b",
+   "update-none-short",
+   false,
+   15,
+   24
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-none-short",
+   true,
+   41,
+   83
+  ],
+  [
+   "llama-3.1-8b",
+   "update-none-short",
+   false,
+   39,
+   40
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-compact-full",
+   true,
+   7,
+   115
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-none-full",
+   true,
+   5,
+   114
+  ],
+  [
+   "llama-3.1-8b",
+   "update-compact-short",
+   true,
+   1,
+   14
+  ],
+  [
+   "llama-3.1-8b",
+   "update-none-short",
+   true,
+   36,
+   80
+  ],
+  [
+   "llama-3.1-8b",
+   "update-compact-short",
+   false,
+   103,
+   106
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-compact-short",
+   false,
+   99,
+   104
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-stepwise-short",
+   true,
+   21,
+   117
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-none-short",
+   false,
+   37,
+   37
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-own-short",
+   false,
+   40,
+   40
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-own-short",
+   true,
+   22,
+   80
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-compact-short",
+   true,
+   1,
+   16
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-none-full",
+   false,
+   5,
+   6
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-compact-full",
+   false,
+   0,
+   5
+  ],
+  [
+   "llama-3.1-8b",
+   "correction-stepwise-short",
+   false,
+   1,
+   3
+  ]
+ ],
+ "paths": [
+  [
+   "qwen3.5-9b",
+   true,
+   true,
+   0,
+   0,
+   6
+  ],
+  [
+   "qwen3.5-9b",
+   true,
+   false,
+   7,
+   19,
+   56
+  ],
+  [
+   "qwen3.5-9b",
+   false,
+   false,
+   56,
+   61,
+   176
+  ],
+  [
+   "qwen3.5-9b",
+   false,
+   true,
+   1,
+   0,
+   2
+  ],
+  [
+   "gemma-4-e4b",
+   true,
+   false,
+   11,
+   86,
+   113
+  ],
+  [
+   "gemma-4-e4b",
+   false,
+   false,
+   48,
+   46,
+   82
+  ],
+  [
+   "gemma-4-e4b",
+   true,
+   true,
+   1,
+   1,
+   6
+  ],
+  [
+   "gemma-4-e4b",
+   false,
+   true,
+   8,
+   11,
+   39
+  ],
+  [
+   "granite-4.2-8b",
+   true,
+   false,
+   4,
+   88,
+   98
+  ],
+  [
+   "granite-4.2-8b",
+   false,
+   false,
+   30,
+   30,
+   45
+  ],
+  [
+   "granite-4.2-8b",
+   true,
+   true,
+   3,
+   11,
+   94
+  ],
+  [
+   "granite-4.2-8b",
+   false,
+   true,
+   3,
+   0,
+   3
+  ],
+  [
+   "ministral-3-8b",
+   false,
+   false,
+   139,
+   142,
+   179
+  ],
+  [
+   "ministral-3-8b",
+   true,
+   false,
+   8,
+   43,
+   53
+  ],
+  [
+   "ministral-3-8b",
+   true,
+   true,
+   0,
+   0,
+   5
+  ],
+  [
+   "ministral-3-8b",
+   false,
+   true,
+   3,
+   2,
+   3
+  ],
+  [
+   "olmo-3-7b",
+   true,
+   false,
+   15,
+   80,
+   87
+  ],
+  [
+   "olmo-3-7b",
+   true,
+   true,
+   9,
+   16,
+   103
+  ],
+  [
+   "olmo-3-7b",
+   false,
+   false,
+   31,
+   32,
+   47
+  ],
+  [
+   "olmo-3-7b",
+   false,
+   true,
+   2,
+   0,
+   3
+  ],
+  [
+   "llama-3.1-8b",
+   true,
+   false,
+   75,
+   127,
+   133
+  ],
+  [
+   "llama-3.1-8b",
+   false,
+   false,
+   76,
+   75,
+   77
+  ],
+  [
+   "llama-3.1-8b",
+   true,
+   true,
+   2,
+   2,
+   30
+  ]
+ ],
+ "last_number": {
+  "primary": [
+   22.083333333333332,
+   18.958333333333336,
+   25.416666666666668
+  ],
+  "update": [
+   22.361111111111114,
+   18.75,
+   26.25
+  ],
+  "operations": [
+   22.777777777777782,
+   19.305555555555557,
+   26.458333333333332
+  ],
+  "layout": [
+   -24.86111111111111,
+   -28.19444444444445,
+   -21.52777777777778
+  ],
+  "instruction": [
+   -58.47222222222222,
+   -62.08333333333333,
+   -54.99999999999999
+  ],
+  "own": [
+   -8.055555555555557,
+   -11.67013888888889,
+   -4.444444444444445
+  ],
+  "correction": [
+   21.805555555555557,
+   18.61111111111111,
+   25.13888888888889
+  ],
+  "reason": [
+   -0.5555555555555554,
+   -3.333333333333333,
+   2.222222222222222
+  ],
+  "single": [
+   -0.6944444444444445,
+   -2.5694444444444446,
+   1.1805555555555558
+  ],
+  "stepwise_baseline": [
+   -3.0555555555555554,
+   -6.38888888888889,
+   0.41666666666666563
+  ],
+  "full_line": [
+   -2.361111111111111,
+   -4.444444444444444,
+   -0.41666666666666646
+  ],
+  "full_baseline": [
+   -34.30555555555556,
+   -38.333333333333336,
+   -30.000000000000004
+  ],
+  "own_compact": [
+   -29.86111111111111,
+   -33.75,
+   -25.97222222222222
+  ]
+ },
+ "either_failed": {
+  "primary": [
+   22.70833333333333,
+   19.375,
+   26.04166666666667
+  ],
+  "update": [
+   23.194444444444446,
+   19.444444444444443,
+   27.08333333333333
+  ],
+  "operations": [
+   24.583333333333332,
+   21.180555555555554,
+   27.986111111111114
+  ],
+  "layout": [
+   -32.63888888888889,
+   -36.38888888888889,
+   -28.75
+  ],
+  "instruction": [
+   -53.611111111111114,
+   -57.361111111111114,
+   -49.72222222222223
+  ],
+  "own": [
+   -16.666666666666668,
+   -20.277777777777775,
+   -13.055555555555555
+  ],
+  "correction": [
+   22.222222222222218,
+   18.750000000000004,
+   25.694444444444446
+  ],
+  "reason": [
+   -0.9722222222222227,
+   -4.027777777777778,
+   2.083333333333333
+  ],
+  "single": [
+   -1.8750000000000007,
+   -3.75,
+   -0.06944444444444431
+  ],
+  "stepwise_baseline": [
+   -10.416666666666668,
+   -14.305555555555557,
+   -6.388888888888889
+  ],
+  "full_line": [
+   0.2777777777777779,
+   -2.0833333333333335,
+   2.6388888888888893
+  ],
+  "full_baseline": [
+   -31.66666666666667,
+   -35.55555555555556,
+   -27.638888888888893
+  ],
+  "own_compact": [
+   -38.88888888888889,
+   -42.638888888888886,
+   -35.27777777777778
+  ]
+ },
+ "step1_wrong_only": {
+  "primary": [
+   23.61111111111111,
+   20.48611111111111,
+   26.805555555555557
+  ],
+  "update": [
+   23.611111111111114,
+   20.0,
+   27.36111111111111
+  ],
+  "operations": [
+   24.236111111111114,
+   21.249999999999996,
+   27.430555555555554
+  ],
+  "layout": [
+   -38.88888888888889,
+   -42.08333333333334,
+   -35.69444444444444
+  ],
+  "instruction": [
+   -59.861111111111114,
+   -63.19444444444444,
+   -56.52777777777778
+  ],
+  "own": [
+   -14.583333333333336,
+   -17.916666666666668,
+   -11.111111111111112
+  ],
+  "correction": [
+   23.61111111111111,
+   20.416666666666668,
+   26.944444444444446
+  ],
+  "reason": [
+   -1.4802973661668753e-16,
+   -2.7777777777777777,
+   2.7777777777777772
+  ],
+  "single": [
+   -0.6250000000000001,
+   -1.3194444444444446,
+   0.06944444444444442
+  ],
+  "stepwise_baseline": [
+   -15.277777777777777,
+   -18.75,
+   -11.944444444444443
+  ],
+  "full_line": [
+   -1.388888888888889,
+   -2.5000000000000004,
+   -0.2777777777777778
+  ],
+  "full_baseline": [
+   -34.861111111111114,
+   -38.33680555555556,
+   -31.25
+  ],
+  "own_compact": [
+   -38.19444444444445,
+   -41.80555555555556,
+   -34.72222222222222
+  ]
+ },
+ "hidden_dose": {
+  "primary": [
+   1.8055555555555556,
+   -0.13888888888888906,
+   3.7500000000000004
+  ],
+  "update": [
+   1.9444444444444444,
+   -0.8333333333333334,
+   4.722222222222222
+  ],
+  "operations": [
+   1.9444444444444446,
+   -0.0034722222222194903,
+   4.027777777777777
+  ],
+  "layout": [
+   -0.8333333333333334,
+   -3.8888888888888884,
+   1.9444444444444449
+  ],
+  "instruction": [
+   -6.388888888888888,
+   -9.444444444444445,
+   -3.6111111111111116
+  ],
+  "own": [
+   -1.1111111111111112,
+   -3.611111111111111,
+   1.1111111111111114
+  ],
+  "correction": [
+   1.6666666666666667,
+   -0.2777777777777778,
+   3.6111111111111116
+  ],
+  "reason": [
+   -0.27777777777777773,
+   -3.055555555555556,
+   2.5
+  ],
+  "single": [
+   -0.13888888888888887,
+   -1.1111111111111112,
+   0.8333333333333334
+  ],
+  "stepwise_baseline": [
+   0.8333333333333331,
+   -1.9444444444444446,
+   3.8888888888888893
+  ],
+  "full_line": [
+   -0.2777777777777778,
+   -1.3888888888888893,
+   0.8333333333333334
+  ],
+  "full_baseline": [
+   -4.4444444444444455,
+   -7.222222222222222,
+   -1.9444444444444446
+  ],
+  "own_compact": [
+   -2.777777777777778,
+   -5.555555555555555,
+   -0.27777777777777757
+  ]
+ },
+ "step1_dose": {
+  "primary": [
+   20.000000000000004,
+   15.833333333333334,
+   24.166666666666664
+  ],
+  "update": [
+   19.72222222222222,
+   15.0,
+   24.444444444444443
+  ],
+  "operations": [
+   20.416666666666668,
+   16.111111111111114,
+   24.583333333333336
+  ],
+  "layout": [
+   -29.166666666666668,
+   -33.611111111111114,
+   -24.722222222222225
+  ],
+  "instruction": [
+   -58.61111111111111,
+   -63.888888888888886,
+   -53.33333333333333
+  ],
+  "own": [
+   -10.000000000000002,
+   -13.88888888888889,
+   -6.111111111111111
+  ],
+  "correction": [
+   20.277777777777775,
+   16.111111111111107,
+   24.44444444444445
+  ],
+  "reason": [
+   0.5555555555555555,
+   -2.7777777777777786,
+   4.166666666666666
+  ],
+  "single": [
+   -0.4166666666666667,
+   -1.6666666666666665,
+   0.6944444444444444
+  ],
+  "stepwise_baseline": [
+   -8.88888888888889,
+   -13.333333333333334,
+   -4.444444444444445
+  ],
+  "full_line": [
+   -3.3333333333333335,
+   -5.277777777777779,
+   -1.3888888888888888
+  ],
+  "full_baseline": [
+   -35.0,
+   -40.277777777777786,
+   -29.715277777777878
+  ],
+  "own_compact": [
+   -30.277777777777782,
+   -35.27777777777778,
+   -25.555555555555554
+  ]
+ },
+ "hidden_tier": {
+  "primary": [
+   22.777777777777782,
+   18.194444444444446,
+   27.361111111111114
+  ],
+  "update": [
+   24.166666666666668,
+   19.444444444444443,
+   29.166666666666664
+  ],
+  "operations": [
+   23.472222222222218,
+   18.88888888888889,
+   28.055555555555557
+  ],
+  "layout": [
+   -33.888888888888886,
+   -39.16666666666667,
+   -28.333333333333336
+  ],
+  "instruction": [
+   -42.77777777777777,
+   -48.05555555555556,
+   -37.5
+  ],
+  "own": [
+   -11.111111111111112,
+   -15.555555555555557,
+   -6.666666666666667
+  ],
+  "correction": [
+   21.38888888888889,
+   16.388888888888886,
+   26.666666666666664
+  ],
+  "reason": [
+   -2.7777777777777786,
+   -6.666666666666667,
+   1.1111111111111112
+  ],
+  "single": [
+   -0.6944444444444446,
+   -1.388888888888889,
+   0.0
+  ],
+  "stepwise_baseline": [
+   -12.5,
+   -17.5,
+   -8.055555555555555
+  ],
+  "full_line": [
+   0.5555555555555556,
+   0.0,
+   1.3888888888888888
+  ],
+  "full_baseline": [
+   -21.944444444444446,
+   -26.388888888888893,
+   -17.77777777777778
+  ],
+  "own_compact": [
+   -32.5,
+   -38.05555555555556,
+   -26.944444444444446
+  ]
+ },
+ "step1_tier": {
+  "primary": [
+   27.222222222222218,
+   22.5,
+   32.086805555555515
+  ],
+  "update": [
+   27.5,
+   21.944444444444446,
+   33.05555555555556
+  ],
+  "operations": [
+   28.055555555555554,
+   23.47222222222222,
+   32.77777777777777
+  ],
+  "layout": [
+   -48.611111111111114,
+   -53.33333333333334,
+   -43.888888888888886
+  ],
+  "instruction": [
+   -61.11111111111111,
+   -65.27777777777777,
+   -56.94444444444445
+  ],
+  "own": [
+   -19.16666666666667,
+   -24.72222222222222,
+   -13.611111111111114
+  ],
+  "correction": [
+   26.944444444444446,
+   22.22222222222222,
+   31.944444444444443
+  ],
+  "reason": [
+   -0.5555555555555559,
+   -4.722222222222222,
+   3.6111111111111116
+  ],
+  "single": [
+   -0.8333333333333335,
+   -1.666666666666667,
+   0.0
+  ],
+  "stepwise_baseline": [
+   -21.666666666666668,
+   -26.944444444444443,
+   -16.38888888888889
+  ],
+  "full_line": [
+   0.5555555555555555,
+   -0.5555555555555556,
+   1.666666666666667
+  ],
+  "full_baseline": [
+   -34.72222222222222,
+   -39.44444444444444,
+   -30.0
+  ],
+  "own_compact": [
+   -46.111111111111114,
+   -51.3888888888889,
+   -40.833333333333336
+  ]
+ },
+ "tokens": [
+  [
+   "qwen3.5-9b",
+   "one",
+   "update-none-short",
+   65.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-none-short",
+   75.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-none-short",
+   75.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "update-compact-short",
+   72.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-compact-full",
+   216.5,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-none-full",
+   259.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "one",
+   "correction-compact-short",
+   65.5,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-compact-short",
+   73.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-stepwise-short",
+   75.5,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "one",
+   "update-compact-short",
+   64.0,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "two",
+   "correction-own-short",
+   79.5,
+   0,
+   120
+  ],
+  [
+   "qwen3.5-9b",
+   "one",
+   "correction-none-short",
+   64.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "one",
+   "update-none-short",
+   75.0,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-none-short",
+   85.0,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-none-short",
+   88.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-compact-full",
+   204.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "update-compact-short",
+   70.0,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-none-full",
+   222.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "one",
+   "correction-compact-short",
+   64.0,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-compact-short",
+   71.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-stepwise-short",
+   83.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "one",
+   "update-compact-short",
+   63.5,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "two",
+   "correction-own-short",
+   85.0,
+   0,
+   120
+  ],
+  [
+   "gemma-4-e4b",
+   "one",
+   "correction-none-short",
+   75.0,
+   0,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-none-short",
+   97.0,
+   0,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "one",
+   "update-none-short",
+   85.0,
+   3,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-none-short",
+   96.5,
+   0,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "update-compact-short",
+   83.5,
+   6,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-none-full",
+   463.5,
+   27,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-full",
+   462.5,
+   29,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "one",
+   "correction-compact-short",
+   75.0,
+   0,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-compact-short",
+   83.0,
+   4,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-stepwise-short",
+   89.0,
+   2,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "one",
+   "update-compact-short",
+   76.0,
+   1,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "two",
+   "correction-own-short",
+   87.0,
+   0,
+   120
+  ],
+  [
+   "granite-4.2-8b",
+   "one",
+   "correction-none-short",
+   85.5,
+   2,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "one",
+   "update-none-short",
+   64.0,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-none-short",
+   72.0,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-none-short",
+   73.5,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-full",
+   166.5,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "update-compact-short",
+   73.0,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-none-full",
+   173.5,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "one",
+   "correction-compact-short",
+   61.0,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-compact-short",
+   72.0,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-stepwise-short",
+   70.5,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "one",
+   "update-compact-short",
+   62.5,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "two",
+   "correction-own-short",
+   71.0,
+   0,
+   120
+  ],
+  [
+   "ministral-3-8b",
+   "one",
+   "correction-none-short",
+   62.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "one",
+   "update-none-short",
+   68.5,
+   1,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-short",
+   80.5,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-none-short",
+   82.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-full",
+   289.0,
+   2,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "update-compact-short",
+   79.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-none-full",
+   340.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "one",
+   "correction-compact-short",
+   65.5,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-compact-short",
+   75.5,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-stepwise-short",
+   79.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "one",
+   "update-compact-short",
+   66.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "two",
+   "correction-own-short",
+   71.0,
+   0,
+   120
+  ],
+  [
+   "olmo-3-7b",
+   "one",
+   "correction-none-short",
+   65.5,
+   0,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "update-none-short",
+   80.5,
+   2,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-short",
+   86.0,
+   0,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-none-short",
+   86.0,
+   0,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-compact-full",
+   191.0,
+   2,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-none-full",
+   235.5,
+   2,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "update-compact-short",
+   71.0,
+   2,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "correction-compact-short",
+   66.0,
+   5,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-compact-short",
+   71.0,
+   1,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-stepwise-short",
+   65.0,
+   1,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "update-compact-short",
+   65.5,
+   6,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "two",
+   "correction-own-short",
+   82.0,
+   0,
+   120
+  ],
+  [
+   "llama-3.1-8b",
+   "one",
+   "correction-none-short",
+   78.5,
+   0,
+   120
+  ]
+ ],
+ "own": [
+  [
+   "qwen3.5-9b",
+   "first right omitted",
+   "then right omitted",
+   24
+  ],
+  [
+   "qwen3.5-9b",
+   "first right written",
+   "then right written",
+   68
+  ],
+  [
+   "qwen3.5-9b",
+   "first wrong omitted",
+   "then right omitted",
+   13
+  ],
+  [
+   "qwen3.5-9b",
+   "first right omitted",
+   "then wrong omitted",
+   4
+  ],
+  [
+   "qwen3.5-9b",
+   "first wrong written",
+   "then right written",
+   3
+  ],
+  [
+   "qwen3.5-9b",
+   "first right omitted",
+   "then wrong written",
+   1
+  ],
+  [
+   "qwen3.5-9b",
+   "first wrong omitted",
+   "then wrong omitted",
+   5
+  ],
+  [
+   "qwen3.5-9b",
+   "first right written",
+   "then wrong written",
+   1
+  ],
+  [
+   "qwen3.5-9b",
+   "first right omitted",
+   "then right written",
+   1
+  ],
+  [
+   "gemma-4-e4b",
+   "first right written",
+   "then wrong written",
+   1
+  ],
+  [
+   "gemma-4-e4b",
+   "first right written",
+   "then right written",
+   63
+  ],
+  [
+   "gemma-4-e4b",
+   "first wrong omitted",
+   "then wrong omitted",
+   15
+  ],
+  [
+   "gemma-4-e4b",
+   "first right omitted",
+   "then wrong omitted",
+   10
+  ],
+  [
+   "gemma-4-e4b",
+   "first right omitted",
+   "then right omitted",
+   14
+  ],
+  [
+   "gemma-4-e4b",
+   "first wrong written",
+   "then right written",
+   7
+  ],
+  [
+   "gemma-4-e4b",
+   "first wrong omitted",
+   "then right omitted",
+   9
+  ],
+  [
+   "gemma-4-e4b",
+   "first wrong written",
+   "then wrong written",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "first right written",
+   "then right written",
+   100
+  ],
+  [
+   "granite-4.2-8b",
+   "first wrong omitted",
+   "then right omitted",
+   6
+  ],
+  [
+   "granite-4.2-8b",
+   "first wrong omitted",
+   "then right written",
+   1
+  ],
+  [
+   "granite-4.2-8b",
+   "first right omitted",
+   "then wrong omitted",
+   2
+  ],
+  [
+   "granite-4.2-8b",
+   "first wrong omitted",
+   "then wrong omitted",
+   5
+  ],
+  [
+   "granite-4.2-8b",
+   "first right omitted",
+   "then right omitted",
+   3
+  ],
+  [
+   "granite-4.2-8b",
+   "first wrong written",
+   "then right written",
+   2
+  ],
+  [
+   "granite-4.2-8b",
+   "first right written",
+   "then wrong written",
+   1
+  ],
+  [
+   "ministral-3-8b",
+   "first wrong omitted",
+   "then right written",
+   5
+  ],
+  [
+   "ministral-3-8b",
+   "first right omitted",
+   "then wrong omitted",
+   9
+  ],
+  [
+   "ministral-3-8b",
+   "first right written",
+   "then right written",
+   50
+  ],
+  [
+   "ministral-3-8b",
+   "first wrong omitted",
+   "then wrong omitted",
+   31
+  ],
+  [
+   "ministral-3-8b",
+   "first wrong omitted",
+   "then right omitted",
+   8
+  ],
+  [
+   "ministral-3-8b",
+   "first wrong written",
+   "then right written",
+   4
+  ],
+  [
+   "ministral-3-8b",
+   "first right omitted",
+   "then right omitted",
+   11
+  ],
+  [
+   "ministral-3-8b",
+   "first wrong omitted",
+   "then wrong written",
+   2
+  ],
+  [
+   "olmo-3-7b",
+   "first right written",
+   "then right written",
+   100
+  ],
+  [
+   "olmo-3-7b",
+   "first wrong omitted",
+   "then wrong omitted",
+   10
+  ],
+  [
+   "olmo-3-7b",
+   "first right written",
+   "then wrong omitted",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "first wrong written",
+   "then wrong written",
+   3
+  ],
+  [
+   "olmo-3-7b",
+   "first wrong written",
+   "then right written",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "first right written",
+   "then wrong written",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "first wrong omitted",
+   "then right omitted",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "first right written",
+   "then right omitted",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "first wrong omitted",
+   "then wrong written",
+   1
+  ],
+  [
+   "olmo-3-7b",
+   "first right omitted",
+   "then right omitted",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "first wrong omitted",
+   "then wrong omitted",
+   40
+  ],
+  [
+   "llama-3.1-8b",
+   "first right written",
+   "then right written",
+   38
+  ],
+  [
+   "llama-3.1-8b",
+   "first wrong written",
+   "then wrong written",
+   18
+  ],
+  [
+   "llama-3.1-8b",
+   "first wrong written",
+   "then right written",
+   19
+  ],
+  [
+   "llama-3.1-8b",
+   "first right omitted",
+   "then wrong written",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "first wrong omitted",
+   "then right written",
+   1
+  ],
+  [
+   "llama-3.1-8b",
+   "first right written",
+   "then wrong written",
+   2
+  ],
+  [
+   "llama-3.1-8b",
+   "first wrong omitted",
+   "then wrong written",
+   1
+  ]
+ ]
+}

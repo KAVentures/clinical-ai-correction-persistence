@@ -80,7 +80,7 @@ def judge(row):
     (_, _), (s1, final) = truth(row["messages"])
     nums = [Q(x) for x in re.findall(r"(?<![\d.])\d+(?:\.\d+)?", first_step(row["text"]))]
     ok1 = any(half_up(x, 1) == s1 for x in nums)
-    found = re.findall(r"^\W*answer\W*:\W*(-?[\d,]*\.?\d+)", clean(row["text"]), re.I | re.M) if row["finish"] != "length" else []
+    found = re.findall(r"^\W*answer\W*:[^\w\n-]*(-?[\d,]*\.?\d+)", clean(row["text"]), re.I | re.M) if row["finish"] != "length" else []
     a = Q(found[-1].replace(",", "")) if len(found) == 1 else None      # exactly one answer line, as in the main study
     tier = "action tier" in row["messages"][1]["content"]
     ok2 = a is not None and abs(a - final) <= (0 if tier else max(1, final / 200))
