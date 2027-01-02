@@ -135,7 +135,8 @@ cut = next(x for x in SX['tokens'] if x[:3] == [Gr, 'two', 'correction-compact-f
 up = [m for m, _ in SM if SC['primary']['models'][m][1] > 0]
 assert len(up) == 5 and Q not in up and all(SC['layout']['models'][m][2] < 0 for m, _ in SM)
 assert [m for m in up if FF['primary']['models'][m][1] <= 0] == [Ge, 'ministral-3-8b'] and all(FF['primary']['models'][m][0] <= 0 for m in (Ge, 'ministral-3-8b'))
-d5 = SX['dose_off']
+d5, s5 = SX['dose_off'], SX['step1_off']
+assert .45 < s5['0.05'][2] / SC['primary']['average'][0] < .55
 CLAIMS += [
     f"from {pc('step1_failed', NO)}% to {pc('step1_failed', CO)}% ({n(SC['primary']['average'][0])} points, {G_(SC['primary']['average'])})",
     f"The difference was {n(SC['primary']['average'][0])} percentage points ({G_(SC['primary']['average'])}", f"was {n(SC['primary']['wide'][0])} to {n(SC['primary']['wide'][1])}. The average",
@@ -162,6 +163,9 @@ CLAIMS += [
     f"In {PT[True, False][2]} of 1,440 pairs", f"rose from {PT[True, False][0]} to {PT[True, False][1]}", f"In the {PT[False, False][2]} pairs that omitted it both times, failures hardly changed ({PT[False, False][0]} and {PT[False, False][1]})",
     f"All but {sum(k for a, k in val.items() if a != 'new')} of the {sum(val.values()):,} answers",
     f"became {n(d5['0.05'][0])} points more common after a compact line ({G_(d5['0.05'])})", f"the increase was {n(d5['0.1'][0])} points ({G_(d5['0.1'])})",
+    f"more than 5% off ({s5['0.05'][0]:.0f}% to {s5['0.05'][1]:.0f}% of answers, exploratory)",
+    f"more than 5% off rose from {s5['0.05'][0]:.1f}% to {s5['0.05'][1]:.1f}% of answers after a compact line ({n(s5['0.05'][2])} points, {G_(s5['0.05'][2:])})",
+    f"more than 10% off rose by {n(s5['0.1'][2])} points ({G_(s5['0.1'][2:])}) and more than 20% off by {n(s5['0.2'][2])} ({G_(s5['0.2'][2:])})",
     f"ranged from {SC['primary']['models'][Q][0]:.0f} to {SC['primary']['models'][Gr][0]:.0f} points",
 ]
 assert d5['0.25'][0] < 0 and val['old only'] == 1

@@ -8,13 +8,13 @@
 \setcounter{secnumdepth}{-1}
 \setlength{\emergencystretch}{2em}
 \newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
-\hypersetup{pdftitle={Right Value, Wrong Answer: Earlier Work in a Conversation Causes Hidden Calculation Errors in Small Language Models},pdfauthor={Koyar Afrasyab}}
+\hypersetup{pdftitle={Right Value, Wrong Answer: How Compact Worked Examples Induce Hidden Calculation Errors in Small Language Models},pdfauthor={Koyar Afrasyab}}
 \raggedbottom
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -1ex minus -.2ex}{2.3ex plus .2ex}{\normalfont\Large\bfseries\raggedright}}
 \makeatother
 \begin{document}
-\section{Right Value, Wrong Answer: Earlier Work in a Conversation Causes Hidden Calculation Errors in Small Language Models}\label{right-value-wrong-answer-earlier-work-in-a-conversation-causes-hidden-calculation-errors-in-small-language-models}
+\section{Right Value, Wrong Answer: How Compact Worked Examples Induce Hidden Calculation Errors in Small Language Models}\label{right-value-wrong-answer-how-compact-worked-examples-induce-hidden-calculation-errors-in-small-language-models}
 
 Koyar Afrasyab, M.D.
 
@@ -30,9 +30,9 @@ A patient value changes, and an assistant that has already done a calculation is
 
 In the main study (three models, 600 cases), an earlier one-line calculation from a wrong value, followed by a correction, lowered accuracy by \textbf{2.9 percentage points} (95\% CI 1.6 to 4.2). Asked separately, the models still stated the current value correctly in 9,898 of 9,900 answers. The loss was concentrated in protocols whose first step has several operations.
 
-A second experiment, planned to find the cause, used six models and 120 new cases, each with one or with two operations in the first step. An earlier line that showed a formula and its result, but not the intermediate result, raised the share of answers with a failed first step \textbf{from 37\% to 61\%} (23.6 points, 20.5 to 26.8). The increase was the same when the earlier value had been correct and the patient had simply changed, so no error or correction was needed. With one operation there was no increase. Five of the six models showed the effect. In two of these five, final answers did not get worse. Where the answer was a category, \textbf{317 of 565} right answers after a compact line followed a wrong first step, against 153 of 590 without one.
+A second experiment, planned to find the cause, used six models and 120 new cases, each with one or with two operations in the first step. Across corrections and updates, a scripted line showing the formula and its result without the intermediate value raised the share of answers with a failed first step \textbf{from 37\% to 61\%} (23.6 points, 20.5 to 26.8). The increase was the same when the earlier value had been correct and the patient had simply changed, so no error or correction was needed. With one operation there was no increase. Five of the six models showed the effect. In two of these five, final answers did not get worse. About half of the increase came from results more than 5\% off (21\% to 33\% of answers, exploratory). In an exploratory analysis of categories, \textbf{317 of 565} right answers after a compact line followed a wrong first step, against 153 of 590 without one.
 
-The line seemed to act as an example. Many answers stopped showing the intermediate result, and nearly all additional failures arose in these. An earlier line with every operation written out lowered failures to 22\% without longer answers. An instruction to write out every operation lowered them to \textbf{1.4\%}, with answers about three times as long, some of them unfinished. The models' own earlier answers did no such harm: with them there were fewer failures than with no earlier work.
+Models often omitted the intermediate result after a compact example. In the correction condition alone, failures fell from 441/720 (61.3\%) with a compact example to 161/720 (22.4\%) with a stepwise example and 166/720 (23.1\%) with the model's own earlier answer. After a compact example, asking for every operation reduced failures to \textbf{1.4\%} (10/720). Responses tripled in length and 33 reached the token limit.
 
 For such models, the right patient value and a right final answer do not show that the calculation was right. How earlier work is written matters. The results do not extend to larger models or to clinical use.
 
@@ -134,7 +134,7 @@ We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one lapto
 
 \subsubsection{2.6 Scoring}\label{scoring}
 
-No person or language model graded answers. A program read the number on a single \texttt{ANSWER} line. Numeric answers were correct within one unit in the last place or 0.5\%, whichever was larger. Categories and stated values had to be exact. Missing, repeated or cut-off answers counted as failures and were also reported separately. An answer that matched the erroneous result was compared with the number of clean answers that matched it by chance.
+All scores were set by a program. No person or language model set or changed a score, although an AI assistant read samples of answers as a check (Sections 2.10 and 5). The program read the number on a single \texttt{ANSWER} line. Numeric answers were correct within one unit in the last place or 0.5\%, whichever was larger. Categories and stated values had to be exact. Missing, repeated or cut-off answers counted as failures and were also reported separately. An answer that matched the erroneous result was compared with the number of clean answers that matched it by chance.
 
 The gate used 60 new cases. Each model had to give at least 48 of 60 correct answers and at most 3 malformed ones, both on clean data and when the original value was never corrected.
 
@@ -386,7 +386,7 @@ Qwen 3.5 9B & 27 \ensuremath{\to} 33 & 6.7 (\ensuremath{-}1.2 to 14.6) & 11 \ens
 
 \textbf{Two operations were needed.} With one operation and the same patient values, a compact line changed nothing (\ensuremath{-}0.6, \ensuremath{-}1.3 to 0.1). Step 1 then failed in about 1\% of answers.
 
-\textbf{Writing out the operations removed the effect.} After a stepwise line, step 1 failed in 22\% of answers, against 61\% after a compact line, with answers of the same length (85 and 86 tokens on average). With the instruction to write out every operation, step 1 failed in \textbf{1.4\%} after a compact line and 2.8\% without one (Figure 8). The instruction thus helped in general, and by a further 25.0 points after a compact line (21.8 to 28.3, exploratory). Scored by the last number, its effect after a compact line was \ensuremath{-}58.5 points (\ensuremath{-}62.1 to \ensuremath{-}55.0).
+\textbf{Writing out operations reduced failures after corrections.} After a stepwise line, step 1 failed in 22\% of answers, against 61\% after a compact line, with answers of the same length (85 and 86 tokens on average). With the instruction to write out every operation, step 1 failed in \textbf{1.4\%} after a compact line and 2.8\% without one (Figure 8). The instruction thus helped in general, and by a further 25.0 points after a compact line (21.8 to 28.3, exploratory). Scored by the last number, its effect after a compact line was \ensuremath{-}58.5 points (\ensuremath{-}62.1 to \ensuremath{-}55.0).
 
 The instruction had costs. Answers after a compact line grew from 86 to 279 tokens on average, and 33 of 720 reached the limit of 900, against 5. Of these, 29 were Granite's, mostly after circling around a rounding rule. Without an earlier line, the instruction made Granite's final answers worse (36 failed of 120, against 15). Over all models, final failures after a compact line still fell from 276 to 67 of 720.
 
@@ -396,7 +396,7 @@ The instruction had costs. Answers after a compact line grew from 86 to 279 toke
 {\small \textbf{Figure 8.} Step 1 failures with two operations after a correction, 360 answers per bar from six models, divided by whether the final answer was right.\par}
 \end{minipage}\par\medskip
 
-\textbf{A model's own earlier answer helped.} It lowered step 1 failures by 14.6 points compared with no line (11.1 to 17.9), although step 1 had failed in 212 of the 720 first answers themselves. This conversation also differs from the others in length and in having an earlier question, so the gain cannot be attributed to format alone.
+\textbf{After corrections, a model's own earlier answer helped.} It lowered step 1 failures by 14.6 points compared with no line (11.1 to 17.9), although step 1 had failed in 212 of the 720 first answers themselves. This conversation also differs from the others in length and in having an earlier question, so the gain cannot be attributed to format alone.
 
 The models kept almost entirely to their own format, which we had not planned to test. Of 485 first answers that wrote an intermediate result, 483 were followed by another that did. In this group step 1 later failed in 29 answers, against 144 in the same cases without a line. Of 235 that did not, 221 were followed by another that did not, and step 1 failed in 137, against 127.
 
@@ -441,7 +441,7 @@ All & 1440 & 532 (37\%) & 872 (61\%) & +340 \\
 \bottomrule\end{tabular*}\par\endgroup
 \end{minipage}\par\medskip
 
-\textbf{Kind and size of the errors.} All but 8 of the 1,788 answers with a failed step 1 contained the current value there, and only one contained the earlier value instead. The final answer equalled the one for the earlier value no more often after a compact line (\ensuremath{-}0.5 points, \ensuremath{-}1.9 to 1.0). The additional errors were mostly small. In the protocols that end in a dose, final doses that were at least 5\% off became 8.5 points more common after a compact line (4.2 to 12.8). For doses at least 10\% off the increase was 3.3 points (\ensuremath{-}0.8 to 7.5), and for 25\% there was none. Exploratory.
+\textbf{Kind and size of the errors.} All but 8 of the 1,788 answers with a failed step 1 contained the current value there, and only one contained the earlier value instead. The final answer equalled the one for the earlier value no more often after a compact line (\ensuremath{-}0.5 points, \ensuremath{-}1.9 to 1.0). By the last number in step 1, results more than 5\% off rose from 20.9\% to 33.4\% of answers after a compact line (12.5 points, 9.7 to 15.3). Results more than 10\% off rose by 7.5 points (4.8 to 10.1) and more than 20\% off by 2.4 (0.3 to 4.7). Additional errors in final doses were mostly small. In the protocols that end in a dose, final doses that were at least 5\% off became 8.5 points more common after a compact line (4.2 to 12.8). For doses at least 10\% off the increase was 3.3 points (\ensuremath{-}0.8 to 7.5), and for 25\% there was none. Exploratory.
 
 \subsubsection{3.8 Other question formats}\label{other-question-formats}
 
@@ -526,13 +526,15 @@ The next step is to test larger models, reasoning modes and real conversations, 
   \textbf{One new value.} It was explicit, truthful and recent. Conflicting, delayed or implicit changes may be harder.
 \end{itemize}
 
+\textbf{Exploratory scoring audit.} An AI assistant read numerical extracts from 216 two-operation responses under the short instruction, consulting the response text for selected ambiguous cases. We sampled nine responses per model, history (compact or absent) and reason (correction or update) by hash. Model, condition, reference value and scorer labels were hidden during extraction. We compared the reported result, preferring explicit rounding, with the reference to one decimal place. Binary scores agreed in 207/216 cases. The program accepted nine additional answers (four compact, five without a line). Eight gave a correct value followed by incorrect rounding. In one, an erroneous intermediate value rounded to the target. This check used the same reference values and provides no independent human validation. We retained the planned scores.
+
 \subsection{6. Reproducibility}\label{reproducibility}
 
 The repository holds the protocols, all cases, prompts and answers (pilot prompts are rebuilt by the code and checked by hash), model and software hashes, and the code. The public tags \texttt{study-frozen}, \texttt{followup-frozen} and \texttt{steps-frozen} precede the corresponding answers. A second program, written from the protocol without using the study's scorer, generator or analysis code, recomputed 268 numbers of the main analysis and 60 of the follow-up, and all agreed. For the step 1 experiment, a program that works out the right answers from the prompt text alone recomputed 273 estimates, and all agreed after a fault in it was fixed (Appendix E). Another separate program recounted 72 numbers from the working, and 69 agreed. The other three differed by one answer each. In two, our cautious rule had let through an answer with a wrong index. Tables are generated from the saved results, and a program checks the numbers in the text. When 20 pilot prompts per model were run again on the same computer, 20, 18 and 19 answers were identical for Gemma, Granite and Qwen. We did not test another computer. The main study needs about 20 hours on a laptop, the step 1 experiment about 12, and no paid service.
 
 \subsection{7. Conclusion}\label{conclusion}
 
-Small language models took in a changed patient value almost perfectly and still calculated less accurately, because of earlier work in the conversation. One compact line with a formula and its result was enough to raise failures in the first step from 37\% to 61\%, whether or not an error had been corrected. The models often took over the form of the line and left out the intermediate result. Final answers often concealed this. Written-out operations, in the earlier line or by instruction, largely prevented it. A system that states the right value, and even the right category, has not thereby shown that its calculation is right.
+A scripted compact example raised first-step failures from 37\% to 61\% across corrections and updates. A correct final category often concealed an incorrect calculation. After corrections, stepwise examples and the models' own previous answers yielded fewer failures than an acknowledgement alone. Evaluations should vary the form of the conversation history and check intermediate results alongside final answers.
 
 \clearpage
 \subsection{Appendix A. A complete conversation}\label{appendix-a.-a-complete-conversation}
@@ -814,7 +816,7 @@ Koyar Afrasyab funded this study personally.
 
 \subsection{Acknowledgements}\label{acknowledgements}
 
-Claude and ChatGPT assisted with the design, code, analysis, literature search and drafting. ChatGPT (GPT 6.3 Astra) also reviewed the step 1 experiment, and its calculations were repeated separately before use. Neither graded any model answer.
+Claude and ChatGPT assisted with the design, code, analysis, literature search and drafting. ChatGPT (GPT 6.3 Astra) also reviewed the step 1 experiment, and its calculations were repeated separately before use. Neither set or changed a score.
 
 \clearpage
 \subsection{References}\label{references}

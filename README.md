@@ -1,6 +1,6 @@
 # Right Value, Wrong Answer
 
-**Earlier work in a conversation causes hidden calculation errors in small language models**
+**How compact worked examples induce hidden calculation errors in small language models**
 
 Koyar Afrasyab, M.D., Kinvectum AB, Sweden · [Paper (PDF)](PAPER.pdf) · [Text](manuscript/DRAFT.md)
 
@@ -8,7 +8,7 @@ A patient value changes, and an assistant that has already done a calculation is
 
 - **Models:** six small open models, run locally as 4-bit files: Granite 4.2 8B, Gemma 4 E4B and Qwen 3.5 9B (all parts), OLMo 3 7B, Llama 3.1 8B and Ministral 3 8B (step 1 experiment)
 - **Material:** invented patients and fictional protocols with exact answers. **Not for clinical use.**
-- **Scoring:** by program, without physicians or AI judges
+- **Scoring:** by program. AI read samples of the answers as a check and changed no score. No physician took part
 
 ## Main findings
 
@@ -18,12 +18,12 @@ A patient value changes, and an assistant that has already done a calculation is
 
 | Step 1 experiment, 120 cases, six models | Failed first step (95% interval) |
 |:---|:---|
-| Compact earlier line, compared with none | **37% → 61%**, +23.6 points (20.5 to 26.8). Above 0 in five of six models |
+| Compact earlier line compared with none, corrections and updates pooled | **37% → 61%**, +23.6 points (20.5 to 26.8). Above 0 in five of six models |
 | The same when the earlier value was correct and only updated | +23.6 points (20.0 to 27.4) |
 | The same with a single operation in the first step | −0.6 points (−1.3 to 0.1) |
-| Earlier line with every operation written out | 22% |
-| Compact line, with the instruction to write out every operation | **1.4%**, with answers about three times as long |
-| The model’s own earlier answer | 23%, fewer than with no earlier work |
+| Correction only, earlier line with every operation written out | 22% |
+| Correction only, compact line with the instruction to write out every operation | **1.4%**, with answers about three times as long |
+| Correction only, the model’s own earlier answer | 23%, fewer than with no earlier work |
 | *Exploratory:* right final categories that followed a wrong first step | **317 of 565** after a compact line, 153 of 590 without one |
 
 | Main study, 600 cases, three models | Result (95% interval) |
@@ -32,7 +32,7 @@ A patient value changes, and an assistant that has already done a calculation is
 | Correction alone | 0.8 points (−0.2 to 1.8) |
 | Current value stated correctly when asked separately | **9,898 of 9,900** answers |
 
-**What this does not show.** The scripted line did harm, but the models’ own earlier answers did not. The additional dose errors were mostly small. The effect in the main study rests largely on one model and differed in two other question formats. The findings do not extend to larger models or to clinical use.
+**What this does not show.** The scripted line did harm, but the models’ own earlier answers did not. About half of the additional first-step failures were more than 5% off, and the additional errors in final doses were mostly small. The effect in the main study rests largely on one model and differed in two other question formats. The findings do not extend to larger models or to clinical use.
 
 ## Study parts
 
@@ -74,6 +74,7 @@ uv run python -m ccp.report3 main && uv run python analysis/recount.py main --ch
 uv run python -m ccp.followup analyse && uv run python analysis/recount_followup.py
 uv run python -m ccp.steps analyse && uv run python analysis/recount_steps.py
 uv run python analysis/explore_steps.py
+uv run python analysis/audit_sample.py  # compare 216 masked AI readings with planned scores
 uv run python analysis/errors.py
 uv run python analysis/working.py && uv run python analysis/recount_working.py
 uv run python manuscript/figures.py && uv run python manuscript/build.py && uv run python manuscript/check_numbers.py
@@ -94,6 +95,6 @@ uv run python -m ccp.steps_queue        # about 12 hours, gate and main run
 
 ## Citation and license
 
-Afrasyab K. *Right Value, Wrong Answer: Earlier Work in a Conversation Causes Hidden Calculation Errors in Small Language Models.* 2027. https://github.com/KAVentures/clinical-ai-correction-persistence
+Afrasyab K. *Right Value, Wrong Answer: How Compact Worked Examples Induce Hidden Calculation Errors in Small Language Models.* 2027. https://github.com/KAVentures/clinical-ai-correction-persistence
 
 Code: [MIT](LICENSE). Paper and data: [CC BY 4.0](LICENSE-CC-BY-4.0.md).
