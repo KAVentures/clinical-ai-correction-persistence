@@ -14,7 +14,7 @@ A patient value changes, and an assistant that has already done a calculation is
 
 In the main study (three models, 600 cases), an earlier one-line calculation from a wrong value, followed by a correction, lowered accuracy by **2.9 percentage points** (95% CI 1.6 to 4.2). Asked separately, the models still stated the current value correctly in 9,898 of 9,900 answers. The loss was concentrated in protocols whose first step has several operations.
 
-A second experiment, planned to find the cause, used six models and 120 new cases, each with one or with two operations in the first step. Across corrections and updates, a scripted line showing the formula and its result without the intermediate value raised the share of answers with a failed first step **from 37% to 61%** (23.6 points, 20.5 to 26.8). The increase was the same when the earlier value had been correct and the patient had simply changed, so no error or correction was needed. With one operation there was no increase. Five of the six models showed the effect. In two of these five, final answers did not get worse. In an exploratory analysis of categories, **317 of 565** right answers after a compact line followed a wrong first step, against 153 of 590 without one.
+A second experiment, planned to find the cause, used six models and 120 new cases, each with one or with two operations in the first step. Across corrections and updates, a scripted line showing the formula and its result without the intermediate value raised the share of answers with a failed first step **from 37% to 61%** (23.6 points, 20.5 to 26.8). The increase was the same when the earlier value had been correct and the patient had simply changed, so no error or correction was needed. With one operation there was no increase. Five of the six models showed the effect. In two of these five, final answers did not get worse. About half of the increase came from results more than 5% off (21% to 33% of answers, exploratory). In an exploratory analysis of categories, **317 of 565** right answers after a compact line followed a wrong first step, against 153 of 590 without one.
 
 Models often omitted the intermediate result after a compact example. In the correction condition alone, failures fell from 441/720 (61.3%) with a compact example to 161/720 (22.4%) with a stepwise example and 166/720 (23.1%) with the model’s own earlier answer. After a compact example, asking for every operation reduced failures to **1.4%** (10/720). Responses tripled in length and 33 reached the token limit.
 
@@ -107,7 +107,7 @@ We ran Qwen3.5-9B, Gemma-4-E4B-it and Granite-4.2-8B as 4-bit files on one lapto
 
 ### 2.6 Scoring
 
-No person or language model graded answers. A program read the number on a single `ANSWER` line. Numeric answers were correct within one unit in the last place or 0.5%, whichever was larger. Categories and stated values had to be exact. Missing, repeated or cut-off answers counted as failures and were also reported separately. An answer that matched the erroneous result was compared with the number of clean answers that matched it by chance.
+All scores were set by a program. No person or language model set or changed a score, although an AI assistant read samples of answers as a check (Sections 2.10 and 5). The program read the number on a single `ANSWER` line. Numeric answers were correct within one unit in the last place or 0.5%, whichever was larger. Categories and stated values had to be exact. Missing, repeated or cut-off answers counted as failures and were also reported separately. An answer that matched the erroneous result was compared with the number of clean answers that matched it by chance.
 
 The gate used 60 new cases. Each model had to give at least 48 of 60 correct answers and at most 3 malformed ones, both on clean data and when the original value was never corrected.
 
@@ -290,7 +290,7 @@ The models kept almost entirely to their own format, which we had not planned to
 
 @@TABLE:steps_paths@@
 
-**Kind and size of the errors.** All but 8 of the 1,788 answers with a failed step 1 contained the current value there, and only one contained the earlier value instead. The final answer equalled the one for the earlier value no more often after a compact line (−0.5 points, −1.9 to 1.0). The additional errors were mostly small. In the protocols that end in a dose, final doses that were at least 5% off became 8.5 points more common after a compact line (4.2 to 12.8). For doses at least 10% off the increase was 3.3 points (−0.8 to 7.5), and for 25% there was none. Exploratory.
+**Kind and size of the errors.** All but 8 of the 1,788 answers with a failed step 1 contained the current value there, and only one contained the earlier value instead. The final answer equalled the one for the earlier value no more often after a compact line (−0.5 points, −1.9 to 1.0). By the last number in step 1, results more than 5% off rose from 20.9% to 33.4% of answers after a compact line (12.5 points, 9.7 to 15.3). Results more than 10% off rose by 7.5 points (4.8 to 10.1) and more than 20% off by 2.4 (0.3 to 4.7). Additional errors in final doses were mostly small. In the protocols that end in a dose, final doses that were at least 5% off became 8.5 points more common after a compact line (4.2 to 12.8). For doses at least 10% off the increase was 3.3 points (−0.8 to 7.5), and for 25% there was none. Exploratory.
 
 ### 3.8 Other question formats
 
@@ -489,7 +489,7 @@ Koyar Afrasyab funded this study personally.
 
 ## Acknowledgements
 
-Claude and ChatGPT assisted with the design, code, analysis, literature search and drafting. ChatGPT (GPT 6.3 Astra) also reviewed the step 1 experiment, and its calculations were repeated separately before use. Neither graded any model answer.
+Claude and ChatGPT assisted with the design, code, analysis, literature search and drafting. ChatGPT (GPT 6.3 Astra) also reviewed the step 1 experiment, and its calculations were repeated separately before use. Neither set or changed a score.
 
 <!-- page -->
 

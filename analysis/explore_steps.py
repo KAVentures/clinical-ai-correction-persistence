@@ -80,6 +80,19 @@ if split == "main":
     for q in ("0.05", "0.1", "0.25"):
         off = {(m, i, h): share(R[m, i, "two", h], i) >= D(q) for m in models for i in dose for h in s.MULTI}
         out["dose_off"][q] = boot(np.array([np.mean([50 * (off[m, i, b] - off[m, i, a]) for m in models for a, b in ((s.CN, s.CC), (s.UN, s.UC))]) * 2 for i in dose]), td)
+    # size of wrong step 1 results, two operations: last number in step 1 more than q off the exact result, or no number (both kinds of protocol)
+    def far(q):
+        def f(r):
+            x = stated(r["text"])
+            return x is None or abs(x / r["exact1"] - 1) > D(q)
+        return f
+    for (m, i, v, h), r in R.items():
+        r["exact1"] = D(K[i][v]["new"]["exact"])
+    out["step1_off"] = {}
+    for q in ("0.05", "0.1", "0.2"):
+        rate = [float(np.mean([100 * far(q)(R[m, i, "two", h]) for m in models for i in K for h in hs])) for hs in ((s.CN, s.UN), (s.CC, s.UC))]
+        out["step1_off"][q] = [*rate, *boot(s.table(K, R, models, far(q), s.CONTRASTS["primary"]).mean(1), tp)]
+
     # final answer among failed step 1 results, by kind of protocol; all failed answers and the value they used
     tier = [(r, h) for (m, i, v, h), r in R.items() if v == "two" and i not in dose and h in (s.CC, s.UC)]
     out["tier_after_line"] = [len(tier), sum(r["step1"] == "wrong" for r, _ in tier), sum(r["step1"] == "wrong" and r["final"] == "right" for r, _ in tier)]
@@ -150,6 +163,6 @@ for k, x in out.items():
     if isinstance(x, (list, tuple)) and not any(isinstance(q, (list, tuple)) for q in x):
         print("  ", *x)
     elif isinstance(x, dict):
-        for a, b in x.items(): print("  ", a, "%.1f (%.1f to %.1f)" % tuple(b))
+        for a, b in x.items(): print("  ", a, *("%.1f" % z for z in b[:-3]), "%.1f (%.1f to %.1f)" % tuple(b[-3:]))
     else:
         for a in sorted(x, key=str): print("  ", *a)

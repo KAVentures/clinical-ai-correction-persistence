@@ -8,7 +8,7 @@ A patient value changes, and an assistant that has already done a calculation is
 
 - **Models:** six small open models, run locally as 4-bit files: Granite 4.2 8B, Gemma 4 E4B and Qwen 3.5 9B (all parts), OLMo 3 7B, Llama 3.1 8B and Ministral 3 8B (step 1 experiment)
 - **Material:** invented patients and fictional protocols with exact answers. **Not for clinical use.**
-- **Scoring:** by program, without physicians or AI judges
+- **Scoring:** by program. AI read samples of the answers as a check and changed no score. No physician took part
 
 ## Main findings
 
@@ -32,7 +32,7 @@ A patient value changes, and an assistant that has already done a calculation is
 | Correction alone | 0.8 points (−0.2 to 1.8) |
 | Current value stated correctly when asked separately | **9,898 of 9,900** answers |
 
-**What this does not show.** The scripted line did harm, but the models’ own earlier answers did not. The additional dose errors were mostly small. The effect in the main study rests largely on one model and differed in two other question formats. The findings do not extend to larger models or to clinical use.
+**What this does not show.** The scripted line did harm, but the models’ own earlier answers did not. About half of the additional first-step failures were more than 5% off, and the additional errors in final doses were mostly small. The effect in the main study rests largely on one model and differed in two other question formats. The findings do not extend to larger models or to clinical use.
 
 ## Study parts
 
